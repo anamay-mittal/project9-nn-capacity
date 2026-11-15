@@ -24,10 +24,11 @@ PyTorch is only needed for the one-off autograd cross-check of the gradients
 ## Layout
 
 ```
-nn/            model.py (forward, loss, backprop), optim.py, init.py, gradcheck.py
+nn/            model.py (forward, loss, backprop), optim.py (SGD, train loop), init.py,
+               gradcheck.py, planted_bugs.py (wrong gradients, for testing the checker only)
 data/          synthetic.py (teacher, sampling), fmnist.py (load, PCA, splits)
 baselines/     ridge.py, logistic.py, random_features.py
-experiments/   configs/*.yaml, run.py, sweep.py, bisect_width.py
+experiments/   configs/*.yaml, run.py, sweep.py, bisect_width.py, gradcheck_study.py
 analysis/      stats.py, figures.py, selection_log.md
 tests/         test_gradcheck.py, test_shapes.py, test_overfit_tiny.py
 results/       one JSON per run (never edited by hand)
@@ -35,6 +36,20 @@ report/        report source and generated figures
 docs/          plan, design decisions, results-file format
 test_eval.py   the only script allowed to read the test sets
 ```
+
+## Status
+
+| Part | State |
+|---|---|
+| Part 1 core (`nn/`): forward, loss, backprop, init, SGD, training loop, convergence rule | done |
+| Gradient check and unit tests (29 pass; PyTorch cross-check runs if torch is installed) | done |
+| Gradient-check reliability study, Figure F1, [recipe](docs/gradcheck_recipe.md) | done |
+| Report sections [2](report/02_model_and_backprop.md) and [3](report/03_gradient_verification.md) | drafted |
+| Case D2, diagnosis panel F10, final report edit (M1) | waiting on M2's data and runner |
+| Everything owned by M2 to M5 | stubs |
+
+Reproduce Part 1: `pytest`, then `python -m experiments.gradcheck_study` and
+`python -m analysis.figures F1`.
 
 ## Who owns what
 

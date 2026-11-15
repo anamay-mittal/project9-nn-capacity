@@ -39,6 +39,20 @@ log at the bottom, with its reason.
 
 Cut order if time runs short: H2, then D5 and D6, then the second budget level.
 
+## Findings from Part 1 that affect other parts
+
+- **Cost model (for M2).** The plan's 3·m·(d + k) multiply-adds per example is an upper
+  bound. The code does m·d + k·m forward and 2·k·m + m·d backward, i.e. m·(2d + 3k)
+  exactly, because the backward pass never needs the gradient with respect to the input.
+  Derivation: `report/02_model_and_backprop.md`. Decide which count the budgets use.
+- **ReLU kink rule.** The fixed 1e-3 threshold at step 1e-5 is safe but about 33× stricter
+  than needed; the measured rule is "reject if min |pre-activation| < c × step" with
+  c = max(1, max |X|). Kept at 1e-3 for now (it rejected no draws). See
+  `docs/gradcheck_recipe.md`.
+- **Training loop.** `nn.optim.train` is the shared loop (full-batch or minibatch,
+  convergence criterion of section 7.2, `trainable=` for random features, `callback=` for
+  early stopping). The runner should call it rather than reimplement it.
+
 ## Open questions
 
 - Submission date and page limit?
