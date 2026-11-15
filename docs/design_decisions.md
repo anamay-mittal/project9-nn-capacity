@@ -1,0 +1,52 @@
+# Locked design decisions
+
+Locked in the first hour (plan section 2). Any later change goes in the change
+log at the bottom, with its reason.
+
+## Tasks
+
+| Item | Synthetic | Fashion-MNIST |
+|---|---|---|
+| Inputs | x ~ N(0, I), d = 20 | standardized, 64 PCA components (fitted on train only) |
+| Targets | teacher with 16 tanh units + Gaussian noise, Var(f*)/noise = 10 | 10 classes |
+| Loss | half mean squared error | cross-entropy |
+| Reported metric | excess risk = test MSE − noise variance | test accuracy, test cross-entropy |
+| Linear baseline | ridge, closed form | multinomial logistic regression, L2 |
+| Validation | 1,000 fresh samples | 5,000 held out from official train |
+| Test | 20,000 fresh samples | official 10,000 |
+
+## Model and optimizer
+
+- Activations: tanh (main), ReLU (gradient check only in the two-day plan).
+- Init: Glorot uniform (tanh), He normal (ReLU), zero biases, scale multiplier kept for D3.
+- Minibatch SGD, momentum 0.9, batch size 64. Full-batch GD for the gradient check.
+- Learning rate: constant, one per width, from {0.3, 0.1, 0.03, 0.01, 0.003} by validation loss at a pilot budget.
+- Convergence: loss improved < 0.01% over 50 epochs AND gradient norm < 1e-3 × initial.
+- Early stopping patience: 20.
+
+## Two-day scope (plan section 11.1 — overrides the full grids)
+
+| Item | Value |
+|---|---|
+| Seeds | 3 data × 2 init = 6 runs per configuration |
+| Widths | 1, 4, 16, 64, 256, plus 4 widths near m*(n) |
+| Synthetic n | 100, 1,000, 10,000 |
+| Fashion-MNIST | one width sweep at n = 1,000, the overfitting cell, one random-label run, D5, D6 |
+| Part 3 | arms A, B, C; overfitting and balanced cells; 4 values of λ |
+| Part 4 | E4.1, E4.2 with ρ in {0, 0.5, 1}, E4.3 |
+| Part 5 | two budgets; cases D1, D2, D4, D5, D6 |
+| Section 8 | H1 and H2; n in {100, 300, 1,000}; pass rule 5 of 6 |
+
+Cut order if time runs short: H2, then D5 and D6, then the second budget level.
+
+## Open questions
+
+- Submission date and page limit?
+- Is PyTorch allowed for the independent gradient cross-check?
+- Is Fashion-MNIST acceptable as the real dataset?
+- Who takes M2 to M5?
+
+## Change log
+
+| Date | Change | Reason | Agreed by |
+|---|---|---|---|

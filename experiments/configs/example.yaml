@@ -1,0 +1,27 @@
+# One run = one config file. DRAFT: agree the keys in the hour-0 design lock,
+# together with docs/results_format.md.
+experiment: example        # groups runs, e.g. E2.1, E4.2, D2
+task: synthetic            # synthetic | fmnist
+n: 1000                    # training-set size
+width: 64
+activation: tanh           # tanh | relu
+init_scale: 1.0            # control for case D3
+
+optimizer: sgd             # sgd | gd (full batch)
+lr: 0.03                   # one per width, from the pilot
+momentum: 0.9
+batch_size: 64
+
+weight_decay: 0.0
+early_stopping: false
+patience: 20
+
+rho: 0.0                   # fraction of training targets randomized (Part 4)
+random_features: false     # freeze W1, b1 (baseline)
+
+stopping: convergence      # convergence | budget
+max_epochs: 1000           # maximum budget
+budget_madds: null         # multiply-add budget when stopping = budget
+
+data_seed: 0
+init_seed: 0

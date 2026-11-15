@@ -1,0 +1,67 @@
+# Project 9: Neural-Network Capacity and Generalization
+
+One-hidden-layer networks written from scratch in NumPy, trained on a teacher–student
+regression task (known noise floor) and on Fashion-MNIST. Every claim about capacity or
+generalization is backed by a controlled change, repeated over data seeds and init seeds.
+
+The full plan is in [docs/project_plan.pdf](docs/project_plan.pdf). The locked design
+choices are in [docs/design_decisions.md](docs/design_decisions.md).
+
+## Setup
+
+```bash
+git clone <repo-url>
+cd project9-nn-capacity
+python -m venv .venv
+.venv\Scripts\activate        # Windows  (macOS/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+pytest
+```
+
+PyTorch is only needed for the one-off autograd cross-check of the gradients
+(`pip install -r requirements-dev.txt`). It is never used for training.
+
+## Layout
+
+```
+nn/            model.py (forward, loss, backprop), optim.py, init.py, gradcheck.py
+data/          synthetic.py (teacher, sampling), fmnist.py (load, PCA, splits)
+baselines/     ridge.py, logistic.py, random_features.py
+experiments/   configs/*.yaml, run.py, sweep.py, bisect_width.py
+analysis/      stats.py, figures.py, selection_log.md
+tests/         test_gradcheck.py, test_shapes.py, test_overfit_tiny.py
+results/       one JSON per run (never edited by hand)
+report/        report source and generated figures
+docs/          plan, design decisions, results-file format
+test_eval.py   the only script allowed to read the test sets
+```
+
+## Who owns what
+
+| Member | Role | Owns | Part 5 cases |
+|---|---|---|---|
+| M1 | Theory and core | `nn/`, `tests/`, gradient-check study (plan §3.6), diagnosis panel F10, final report edit | D2 |
+| M2 | Infrastructure, test-set custodian | `data/`, `baselines/`, `experiments/run.py`, `experiments/sweep.py`, `test_eval.py`, cost counter, budget runs | budget accounting |
+| M3 | Capacity | Part 2 configs and figures, learning-rate pilot | D1, D5 |
+| M4 | Regularization and statistics | Part 3 arms, `analysis/stats.py`, `analysis/selection_log.md` | D4, D6 |
+| M5 | Memorization and extension | Part 4 runs, `experiments/bisect_width.py`, section 8 figures | none |
+
+Fill in names here once roles are assigned:
+M1 = Anamay, M2 = ?, M3 = ?, M4 = ?, M5 = ?
+
+## Working rules
+
+- Work on a branch, open a pull request, run `pytest` before merging. CI reruns the tests on every push.
+- Nothing after the hour-6 gate starts until the gradient check passes below 1e-7 and one end-to-end run writes a results file.
+- Training code never reads the test sets. Only `test_eval.py` does, and only after `analysis/selection_log.md` is committed.
+- Every run is one config file in, one JSON results file out ([docs/results_format.md](docs/results_format.md)). Results files are never edited by hand. Failed or diverged runs are kept.
+- Any change to a locked design decision is logged in `docs/design_decisions.md` with its reason.
+
+## Commands (once implemented)
+
+```bash
+python -m experiments.run experiments/configs/example.yaml     # one run
+python -m experiments.sweep experiments/configs/<sweep>.yaml   # a grid of runs
+python -m analysis.figures                                     # regenerate every figure
+python test_eval.py                                            # M2 only, after the selection log is committed
+```
