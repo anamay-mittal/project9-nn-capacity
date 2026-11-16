@@ -64,3 +64,9 @@ Cut order if time runs short: H2, then D5 and D6, then the second budget level.
 
 | Date | Change | Reason | Agreed by |
 |---|---|---|---|
+| 2026-11-16 | M3 diagnostic configs hold LR at the narrow model's pilot choice and use fixed epoch budgets, including a 10x step control. Main sweeps retain per-width LR and convergence stopping. | Isolate widening from LR changes and ensure the extra-steps control actually receives extra training. Budget completion alone is not convergence; diagnosis still requires full-training convergence evidence. | M3 implementation; scientific runs not yet launched |
+
+M3 pilot and main budgets are required CLI inputs rather than new locked
+numeric choices. M2's pilot must establish the real maximum compute ceiling;
+main/dense manifests can carry it via `--budget-madds`. See
+[the runbook](m3_capacity.md) for the selection and result-consumer contract.

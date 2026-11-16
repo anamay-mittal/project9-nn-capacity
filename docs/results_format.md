@@ -39,3 +39,20 @@ never edited by hand. Failed or diverged runs are written too, with `status` set
 
 Open points to settle: curve logging frequency for long runs, whether weights
 are saved (needed by `test_eval.py` and the stretch goal), and file naming.
+
+## M3 consumer requirements
+
+M3's exact additive metric/tag contract is documented in
+[the capacity runbook](m3_capacity.md#handoff-contract-for-m2). In particular,
+synthetic records carry the fixed teacher's `noise_variance`; regression
+`train_metric` and `val_metric` are MSE (not half-MSE); test dictionaries use
+`mse`, or `accuracy` and `cross_entropy`. Accuracy is a fraction. A penalized
+baseline must expose unpenalized cross-entropy separately from its objective.
+Tag linear/constant baselines explicitly and random features with the existing
+`random_features` flag.
+
+The sample `run_id` above is only illustrative: it is insufficient for pilots
+because it omits LR and budget. Production IDs must distinguish **all config
+fields**, including experiment, LR, epoch/compute budget and both seeds.
+`experiments.capacity.config_id` supplies a deterministic SHA-256 prefix of
+the full sorted config for M3-generated config names.
