@@ -127,8 +127,14 @@ def f1_gradcheck(path="results/gradcheck_study/study.json"):
     return out
 
 
-def f2_width():          raise NotImplementedError("M3: F2 train/test error vs width")
-def f3_learning_curve(): raise NotImplementedError("M3: F3 test error vs n")
+def f2_width():
+    from analysis.capacity import plot_capacity
+    return plot_capacity("F2", RESULTS_DIR, FIGURES_DIR)
+
+
+def f3_learning_curve():
+    from analysis.capacity import plot_capacity
+    return plot_capacity("F3", RESULTS_DIR, FIGURES_DIR)
 def f4_heatmap():        raise NotImplementedError("M3: F4 width x n heatmap (full plan only)")
 def f5_reg_curves():     raise NotImplementedError("M4: F5 train/val curves per arm")
 def f6_paired_diffs():   raise NotImplementedError("M4: F6 paired test differences")

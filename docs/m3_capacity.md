@@ -1,0 +1,220 @@
+# M3: capacity implementation and runbook
+
+M3 owns the learning-rate pilot, Part 2 configs, F2/F3, D1/D5 evidence,
+the dense synthetic sweep supplied to M5, and report section 5.
+This implements the reduced scope in plan 11.1, not the full grid.
+
+## Current boundary
+
+M3's planning, selection, plotting and diagnosis-summary code is implemented.
+M2's `experiments.run.run`, data loaders, baselines, and test evaluation are
+still stubs. No capacity results, selected learning rates, test metrics or
+scientific conclusions have been manufactured. Unit-test fixtures are only
+software checks. Main runs wait for the gradient-check/end-to-end runner gate.
+
+Files:
+
+* `experiments/configs/m3_capacity.yaml`: widths, sizes, seeds, and optimizer.
+* `experiments/capacity.py`: configs, validation-only selection and runner dispatch.
+* `analysis/capacity.py`: F2/F3, seed-aware CSV summaries and paired diagnosis results.
+* `report/05_capacity.md`: report scaffold with the exact evidence still needed.
+* `tests/test_capacity.py`: selection, coverage, controls, metrics and plotting checks.
+
+## Scope and counts
+
+* Widths: 1, 4, 16, 64, 256; n=1000; synthetic and Fashion-MNIST.
+* Synthetic size curve: n=100, 1000, 10000 at m=64.
+* Three data seeds (0,1,2), two initialization seeds (0,1) per cell.
+* One learning rate per task/width, shared across n.
+* Tanh, momentum SGD (0.9), batch size 64, true targets, no regularization.
+* 72 main network runs: 60 width-sweep runs plus 12 new size-sweep runs.
+  F3 reuses the six synthetic n=1000/m=64 runs from E2.1.
+* Pilot: 360 runs including synthetic m=32 for D1 and Fashion-MNIST m=2 for D5.
+  All five candidate rates get all six seed attempts at the same epoch budget.
+* D1/D5: 42 runs, plus six if the optional D1 more-data control is requested.
+* F4 heatmap and ReLU comparison are excluded. H2 is optional and waits on M5.
+
+The pilot and maximum budgets are intentionally required CLI inputs: the group
+must size them with M2's cost pilot. The commands below use illustrative
+numbers, not locked scientific choices. D1/D5 use epoch caps; main/dense configs
+also accept M2's multiply-add ceiling. M2 must enforce that ceiling even when
+`stopping: convergence`, and flag runs capped by either resource limit.
+
+## Commands
+
+Use the project's Python environment. On this checkout the test environment is
+`.venv`; replace `python` below with `.\.venv\Scripts\python.exe` if it is not
+activated. Run commands from the repository root.
+
+### 1. Generate and run the pilot
+
+```powershell
+python -m experiments.capacity plan pilot --max-epochs 100 --output experiments/generated/m3/pilot
+python -m experiments.capacity run experiments/generated/m3/pilot/manifest.json
+```
+
+Planning only writes YAML configs and a JSON manifest. The run command dispatches
+to M2's shared runner and currently reports its missing implementation clearly.
+It does not implement an alternate teacher, data split, optimizer or test loader.
+Pass a modified `--spec` if the group changes the seed or width grid; retain it
+with the project. Config identities include experiment, LR, budget and both
+seeds, so different pilot rates cannot collide in generated YAML filenames.
+M2's result IDs must have the same uniqueness property.
+
+### 2. Freeze the selected rates
+
+```powershell
+python -m experiments.capacity select --manifest experiments/generated/m3/pilot/manifest.json --results results
+```
+
+This writes `analysis/m3_learning_rates.json` and a bounded M3 section of
+`analysis/selection_log.md`; other members' log text is preserved. Commit both
+files before M2 opens the test set. No log commit is made automatically.
+
+Selection requires one result for every config in the pilot manifest. Duplicate
+or missing results are errors. A rate is eligible only if every seed finished
+the full pilot budget with finite validation loss and status `ok`; divergent,
+failed or short runs disqualify it. If every rate fails for a width, investigate
+training rather than selecting from the survivors. Initialization seeds are
+averaged within each data seed, then data-seed means are averaged. Ties choose
+the smaller LR. Test values are never used. The selection JSON retains trial
+scores, pilot configs, source-file hashes and source code commits for audit.
+
+### 3. Generate the main runs and diagnostics
+
+```powershell
+python -m experiments.capacity plan main --selection analysis/m3_learning_rates.json --max-epochs 1000 --output experiments/generated/m3/main
+python -m experiments.capacity run experiments/generated/m3/main/manifest.json
+python -m experiments.capacity plan diagnostics --selection analysis/m3_learning_rates.json --max-epochs 1000 --extra-n 20000 --output experiments/generated/m3/diagnostics
+python -m experiments.capacity run experiments/generated/m3/diagnostics/manifest.json
+```
+
+Add `--budget-madds <M2-approved-ceiling>` to the **main** command when that
+ceiling is fixed. `max_epochs` is still a safety limit, not proof of convergence.
+
+Diagnostic variants are:
+
+| Case | Variants |
+|---|---|
+| D1 | Synthetic n=10000, m=4 base; m=16 and 32 interventions; m=4 with 10x epoch budget; optional m=4 with larger n |
+| D5 | Fashion-MNIST n=1000, m=2 base; m=16 intervention; m=2 with 10x epoch budget |
+
+Diagnostic runs use fixed epoch budgets (`stopping: budget`) to isolate the
+width/step intervention. All variants share the **narrow model's** pilot LR
+and the same seed pairs; the main sweeps retain per-width rates. This avoids
+changing both LR and width in a diagnostic comparison. A more-steps control
+really gets a longer duration instead of stopping at the same earlier point.
+These budget runs must not be described as converged merely because they finish.
+Inspect full-training loss/gradient traces against the plan's criterion before
+claiming a representation limitation. Summaries deliberately do not assign a cause.
+For the more-data control, M2 should use nested training samples for the same
+data seed and preserve the validation set; the config alone cannot ensure that.
+
+### 4. Preview and finalize figures
+
+```powershell
+python -m analysis.capacity F2 --split val --allow-partial
+python -m analysis.capacity F3 --split val --allow-partial
+python -m analysis.capacity diagnoses --split val
+```
+
+Validation/partial figures are prominently labeled PRELIMINARY. Final test figures
+refuse missing test metrics, incomplete planned grids, missing baselines,
+duplicate seed pairs and mixed network budgets/protocols. After M2 freezes
+selections, commits the log and evaluates the test sets:
+
+```powershell
+python -m analysis.figures F2 F3
+python -m analysis.capacity diagnoses --split test
+```
+
+Outputs are `report/figures/F2_test.png`, `F3_test.png`, their CSVs, and
+`M3_diagnoses_test.json`. The CSVs include mean, between-data SD, within-data
+initialization SD, per-point counts, failures, convergence and budget counts.
+F2 shows synthetic MSE, Fashion-MNIST error (1-accuracy) and cross-entropy.
+F3 uses log-log axes for synthetic test MSE against n. The known noise variance
+is drawn on the MSE scale; half-MSE training objectives are never relabeled MSE.
+Bands show +/-1 sample SD across data-seed means, **not** 95% confidence intervals.
+Failed attempts are counted, not hidden; means use successful runs, so explain
+survivor bias if any fail. Baselines must use matching samples/preprocessing.
+
+Diagnosis JSON contains paired loss differences relative to the narrow base,
+95% t intervals over data-seed means (3 or 5 seeds, plus intermediate counts),
+the configs, and counts. Failed or unpaired variants are refused. The negative
+control must also be examined; a confidence interval alone cannot identify a cause.
+M1 consumes this evidence for F10. M4 still owns report-wide statistical methods.
+
+### 5. Supply the H2 dense sweep if retained
+
+Wait for M5's m*(n) brackets. Add the four chosen near-threshold widths to a
+copy of the spec, run their LR pilot, and select rates before using test data.
+The command refuses widths without a frozen rate. For example, if these widths
+have actually been piloted:
+
+```powershell
+python -m experiments.capacity plan dense --selection analysis/m3_learning_rates.json --max-epochs 1000 --widths 4 16 32 64 --sizes 100 300 1000 --output experiments/generated/m3/dense
+python -m experiments.capacity run experiments/generated/m3/dense/manifest.json
+```
+
+The numbers above illustrate syntax; use widths around the **measured** threshold.
+M5 owns the m/m*(n) figure and the scientific interpretation of H2.
+
+## Handoff contract for M2
+
+1. `experiments.run.run(config)` must use the existing shared network/optimizer,
+   persist one result per unique full config, retain failed/diverged runs and
+   save model checkpoints for the later test script. Resuming is M2's runner concern.
+2. Keep the draft `docs/results_format.md` fields, including config, status,
+   epochs, stop_reason, both seeds, final metrics and training curves. Main
+   convergence uses both loss improvement and full-training gradient norm.
+3. Synthetic results need top-level `noise_variance` from the fixed teacher.
+   Final `train_metric`/`val_metric` mean MSE, not half-MSE. Fashion-MNIST metrics
+   are accuracy fractions in [0,1]. For regularized baselines, supply explicit
+   `train_cross_entropy`/`val_cross_entropy`, excluding the penalty.
+4. Test evaluation adds `test: {mse: ...}` for synthetic and
+   `test: {accuracy: ..., cross_entropy: ...}` for Fashion-MNIST. No test result
+   is required to select learning rates. An absent test field is an error for
+   final figures, never a reason to substitute validation.
+5. Tag baseline configs with `baseline: linear` (or ridge/logistic),
+   `baseline: constant`, or `random_features: true`; keep `experiment: E2.1`
+   or `E2.2` for the corresponding Part 2 cells. Linear penalties may be
+   nonzero and are selected on validation. Include both seed fields.
+6. Linear/constant width references need only one run per seed pair at n=1000,
+   not duplicates at every width. For F3, provide one per seed pair at each n.
+   Random features need every width at n=1000 and m=64 at every synthetic n.
+7. Final figures use the reduced default grid, three data seeds and two init
+   seeds. A changed grid requires adapting figure coverage checks deliberately;
+   `--allow-partial` is for previews, not a final-scope override.
+
+## Validation
+
+```powershell
+python -m pytest -q -rs
+```
+
+M3 tests use artificial result fixtures to exercise validation-only selection,
+missing/duplicate runs, failed rates, seed-level aggregation, MSE scaling,
+paired controls, final-figure completeness and renderer output. They do not
+train the unfinished M2 pipeline or establish any research hypothesis.
+
+## Presentation checklist
+
+* Show controlled variables and the six-run design before interpreting curves.
+* Explain width vs sample size; p=22m+1 for the synthetic network.
+* Explain linear vs random-features vs learned-features comparisons.
+* Separate optimization failure, representation limitations and overfitting.
+* Show the test MSE/noise-floor distinction and define the error bands.
+* D1: m=16 can express the teacher; this does not prove m<16 always fails.
+* D5: m=2 does not mathematically restrict the output to two classes.
+* Present observed trends rather than promising a crossover or double descent.
+* State failed/capped runs and the uncertainty from only three data samples.
+
+## Workload comparison (judgment, not an assigned grade)
+
+From hardest to easiest overall: M2 > M1 > M5 > M4 > M3.
+M2 owns the broadest integration surface and the critical path. M1 has the
+heaviest mathematical correctness burden. M5 has noisy search, memorization
+experiments and uncertain extension results. M4 combines training interventions
+with report-wide statistics. M3 uses existing machinery for controlled sweeps,
+but still needs careful scientific interpretation. For pure mathematics,
+M1 is the hardest; for runtime, M5 and the sweeps can dominate.

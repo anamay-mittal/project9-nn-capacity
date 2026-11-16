@@ -1,0 +1,26 @@
+# M3's reduced two-day scope (plan 11.1). Budgets are supplied explicitly
+# on the command line after the group pilot; no budget is silently selected.
+data_seeds: [0, 1, 2]
+init_seeds: [0, 1]
+widths: [1, 4, 16, 64, 256]
+synthetic_sizes: [100, 1000, 10000]
+fixed_n: 1000
+fixed_width: 64
+learning_rates: [0.3, 0.1, 0.03, 0.01, 0.003]
+tasks: [synthetic, fmnist]
+# Extra widths required by D1 (32) and D5 (2) also need pilot rates.
+diagnostic_widths:
+  synthetic: [32]
+  fmnist: [2]
+common:
+  activation: tanh
+  init_scale: 1.0
+  optimizer: sgd
+  momentum: 0.9
+  batch_size: 64
+  weight_decay: 0.0
+  early_stopping: false
+  patience: 20
+  rho: 0.0
+  random_features: false
+  budget_madds: null

@@ -45,8 +45,9 @@ test_eval.py   the only script allowed to read the test sets
 | Gradient check and unit tests (29 pass; PyTorch cross-check runs if torch is installed) | done |
 | Gradient-check reliability study, Figure F1, [recipe](docs/gradcheck_recipe.md) | done |
 | Report sections [2](report/02_model_and_backprop.md) and [3](report/03_gradient_verification.md) | drafted |
+| M3 capacity configs, LR selection, F2/F3, D1/D5 summaries and [runbook](docs/m3_capacity.md) | implemented and fixture-tested; scientific runs wait on M2 |
 | Case D2, diagnosis panel F10, final report edit (M1) | waiting on M2's data and runner |
-| Everything owned by M2 to M5 | stubs |
+| M2 infrastructure, M4 regularization/statistics, M5 memorization | stubs |
 
 Reproduce Part 1: `pytest`, then `python -m experiments.gradcheck_study` and
 `python -m analysis.figures F1`.
