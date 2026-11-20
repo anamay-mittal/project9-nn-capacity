@@ -30,12 +30,13 @@ function page(title,subtitle=''){
   if(subtitle)text(s,subtitle,68,120,1140,60,22,false,color.sub);
   return s;
 }
-function note(s,body){s.speakerNotes.text=body+'\nSources: report/m3_summary.json; report/05_capacity.md; results/m3_complete. Freeze commit: '+data.audit.freeze_commit+'\nFashion-MNIST publisher: https://github.com/zalandoresearch/fashion-mnist';}
+function note(s,body){s.speakerNotes.text=body+'\nEditable chart values use ten significant figures; source JSON retains full float64 precision.\nSources: report/m3_summary.json; report/05_capacity.md; results/m3_complete. Freeze commit: '+data.audit.freeze_commit+'\nFashion-MNIST publisher: https://github.com/zalandoresearch/fashion-mnist';}
 function footer(s,value){text(s,value,70,642,1140,58,18,false,color.sub);}
-function series(name,values,fill){return {name,values,fill,line:{fill,width:3},marker:{symbol:'circle',size:6,fill}};}
+// Excel chart snapshots use ten significant figures; source JSON keeps float64.
+function series(name,values,fill){return {name,values:values.map(v=>Number(v.toPrecision(10))),smooth:false,fill,line:{fill,width:3},marker:{symbol:'circle',size:6,fill}};}
 function chart(s,categories,seriesData,yTitle,{percent=false}={}){
   const c=s.charts.add('line',{position:{left:64,top:184,width:1150,height:430},categories,
-    series:seriesData,hasLegend:true,legend:{position:'bottom',overlay:false,textStyle:{typeface:'Arial',fontSize:18}},
+    series:seriesData,lineOptions:{smooth:false},hasLegend:true,legend:{position:'bottom',overlay:false,textStyle:{typeface:'Arial',fontSize:18}},
     titlePlacement:'none',chartFill:color.paper,plotAreaFill:color.paper,
     xAxis:{textStyle:{typeface:'Arial',fontSize:20},title:{text:'Hidden width m',textStyle:{typeface:'Arial',fontSize:20}}},
     yAxis:{title:{text:yTitle,textStyle:{typeface:'Arial',fontSize:20}},numberFormatCode:percent?'0%':'0.000',
@@ -99,8 +100,10 @@ const t=diagnosis.tables.add({rows:values.length,columns:3,left:72,top:205,width
   columnWidths:[490,260,386],values});
 t.cells.block({row:0,column:0,rowCount:values.length,columnCount:3}).assign({textStyle:{fontFamily:'Arial',fontSize:25,color:color.ink},margins:{left:12,right:12,top:10,bottom:10}});
 t.cells.block({row:0,column:0,rowCount:1,columnCount:3}).assign({fill:'#DEE9E1',textStyle:{fontFamily:'Arial',fontSize:25,bold:true,color:color.ink}});
+const da=data.diagnoses.cases;
+text(diagnosis,`D5 test accuracy: ${(100*da.D5_base.accuracy.test.mean).toFixed(1)}% → ${(100*da.D5_width16.accuracy.test.mean).toFixed(1)}%; higher accuracy did not lower test cross-entropy`,72,585,1136,45,23,true,color.green);
 footer(diagnosis,'Negative means lower loss. D1 uses MSE; D5 uses cross-entropy. Capped runs do not prove representation failure.');
-note(diagnosis,'Each interval uses three paired data-seed differences after averaging initialization seeds. The narrow-model rate is held fixed when widening, and additional steps are a negative control. Inspect gradient traces before accepting a representation diagnosis. Two hidden units can feed ten logits, so class count alone is not evidence for D5. See report/figures/M3_diagnoses_test.json for train/test means and exact configs.');
+note(diagnosis,'Each interval uses three paired data-seed differences after averaging initialization seeds. The narrow-model rate is held fixed when widening, and additional steps are a negative control. D1 widening improves test MSE, while both negative-control intervals include zero. D5 improves training fit and test accuracy despite higher mean test cross-entropy; accuracy does not describe the full quality of predicted probabilities. Inspect gradient traces before accepting a representation-only diagnosis. Two hidden units can feed ten logits, so class count alone is not evidence for D5. See report/figures/M3_diagnoses_test.json for train/test means and exact configs.');
 
 const limits=page('Findings and limits');
 let y=188;

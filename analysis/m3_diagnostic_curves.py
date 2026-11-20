@@ -31,7 +31,8 @@ def plot(results_dir="results/m3_complete", output="report/figures/M3_diagnostic
                 epochs = np.arange(1, len(mean))
                 ax = axes[row, column]
                 ax.plot(epochs, mean[1:], color=color, label=name[len(case) + 1:].replace("_", " "), lw=1.4)
-                ax.fill_between(epochs, np.maximum(mean[1:] - sd[1:], 1e-15), mean[1:] + sd[1:], color=color, alpha=.09)
+                lower = mean[1:] - sd[1:]
+                ax.fill_between(epochs, np.where(lower > 0, lower, np.nan), mean[1:] + sd[1:], color=color, alpha=.09)
         for column in (0, 1):
             ax = axes[row, column]
             ax.set_xscale("log")
@@ -47,7 +48,7 @@ def plot(results_dir="results/m3_complete", output="report/figures/M3_diagnostic
     axes[0, 0].axhline(synth["noise_variance"], color="black", ls=":")
     fig.suptitle("M3 diagnostic optimization traces — fixed epoch budgets", fontsize=15)
     fig.text(.02, .015, "Means after averaging init seeds within each data seed; bands = ±1 data-seed SD. Dotted lines: known MSE noise floor (top left),\n"
-             "gradient threshold 0.001 (right). Passing the gradient condition alone does not establish convergence; budget completion never does.", fontsize=9)
+             "gradient threshold 0.001 (right). SD bands crossing zero are omitted on log axes. Passing the gradient condition alone does not establish convergence.", fontsize=9)
     fig.tight_layout(rect=(0, .07, 1, .95))
     path = Path(output)
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -5060,8 +5060,17 @@
     "val_metric": 0.7756,
     "dead_unit_share": null
   },
-  "test": null,
+  "test": {
+    "loss": 0.6406998321586087,
+    "cross_entropy": 0.6406998321586087,
+    "accuracy": 0.7835,
+    "metric": 0.7835
+  },
   "checkpoint": "results\\m3_complete\\checkpoints\\E2.1\\3f50a3e225e461763b3e.npz",
   "checkpoint_sha256": "8b7a69d9664ec799b860e8a7b3ea118bc9f653fc0130cc65246c7facc084af59",
-  "wall_seconds": 9.522219399997994
+  "wall_seconds": 9.522219399997994,
+  "test_evaluation": {
+    "freeze_commit": "e103591766beb729ace85ebb1f16f462a45c75d2",
+    "timestamp_utc": "2026-11-20T12:38:42.226197+00:00"
+  }
 }

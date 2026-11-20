@@ -64,6 +64,27 @@ results root for a new implementation rather than overwriting old evidence.
 The generic commands below illustrate custom budgets and scopes, separately
 from the exact execution driver above.
 
+## Completed deliverables
+
+* `report/05_capacity.md`: measured findings, paired intervals, controls and limitations.
+* `report/figures/F2_test.png` and `F3_test.png`, with per-point CSVs.
+* `report/figures/M3_diagnostic_training.png`: training/gradient traces for M1's F10.
+* `report/figures/M3_diagnoses_test.json`: paired diagnostic evidence and D5 accuracy.
+* `report/m3_summary.json`: full-precision numerical source for the deck.
+* `report/slides/m3_capacity.pptx`: seven editable slides with speaker notes.
+* `analysis/m3_test_audit.json`: the selection-freeze commit and test-data hashes.
+
+The core M3 experiments are complete at the frozen budgets. None of the 72
+main network runs met the strict convergence rule, so pure-capacity conclusions
+remain limited. H2 is still conditional on M5's measured threshold brackets.
+
+The live presentation runtime failed, so the local Artifact Tool fallback
+generates the PowerPoint. `report/build_m3_slides.mjs` takes the bundled paths
+via `M3_NODE_MODULES`, `M3_RUNTIME_PYTHON`, and `M3_PRESENTATION_SKILL` and writes
+private validation files under `tmp/m3_deck`. Native chart workbooks use ten
+significant figures to stay within Excel precision; the source JSON retains
+the original float64 values. The deck's charts and diagnosis table are editable.
+
 ## Scope and counts
 
 * Widths: 1, 4, 16, 64, 256; n=1000; synthetic and Fashion-MNIST.

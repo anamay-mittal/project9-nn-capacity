@@ -1,0 +1,13 @@
+{
+  "freeze_commit": "e103591766beb729ace85ebb1f16f462a45c75d2",
+  "timestamp_utc": "2026-11-20T12:38:42.226197+00:00",
+  "runs_evaluated": 240,
+  "manifest": "analysis\\m3_frozen_runs.json",
+  "synthetic_test_size": 20000,
+  "fmnist_test_size": 10000,
+  "synthetic_holdout_sha256": "f26a2a475c52d1e49fbcc425cec444895c0f0c9d29c158846f7c12a1e277ad99",
+  "fashion_mnist_test_md5": {
+    "t10k-images-idx3-ubyte.gz": "bef4ecab320f06d8554ea6380940ec79",
+    "t10k-labels-idx1-ubyte.gz": "bb300cfdad3c16e7a12a480ee83cd310"
+  }
+}

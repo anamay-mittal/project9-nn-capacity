@@ -198,3 +198,34 @@ absence of a peak on five widths does not settle that broader hypothesis.
 **What remains outside your completed core?** M4's regularization experiments,
 M5's memorization-threshold search and H2, M1's assembled F10, the raw-pixel
 sensitivity check and any additional seeds beyond the reduced scope.
+
+## Measured findings to remember
+
+These figures describe the frozen 50-epoch tuning pilot and the recorded main
+budgets. They do not establish what a different optimizer or longer budget would do.
+
+* **Synthetic width sweep, n=1000:** increasing m from 1 to 256 reduced mean
+  training MSE from 0.0837 to 0.0017 but increased test MSE from 0.0874 to
+  0.1436. Better fitting did not imply better generalization.
+* **Synthetic size sweep, m=64:** test MSE was 0.1442, 0.1753 and 0.0567 at
+  n=100, 1000 and 10000. The middle point matters: the measured curve was
+  not monotonically decreasing. At n=10000 the network beat ridge's mean
+  MSE 0.0835; actual training work and stopping limits also differed across n.
+* **Fashion-MNIST width sweep:** the highest observed network mean test
+  accuracy was 79.76% at m=256; logistic regression gave 78.60%. These means
+  alone do not establish a statistically clear accuracy advantage.
+* **D1:** widening 4 to 16 lowered test MSE by 0.01832, with paired 95% CI
+  [-0.01937,-0.01728]. More steps and more data had intervals including zero.
+  This supports a width limitation, but the strict convergence check remains unmet.
+* **D5:** widening 2 to 16 improved training CE from 1.2611 to 0.2144 and
+  test accuracy from 36.3% to 72.9%. Mean test CE rose from 1.4693 to 1.5880;
+  its difference interval included zero. Explain both decision accuracy and
+  the probability-sensitive loss.
+* **Convergence:** zero of the 72 main network runs met both strict criteria.
+  Say: "These are finite-budget comparisons. We report the stopping failures
+  and limit capacity-only conclusions accordingly."
+
+The study contains 792 retained attempts: 360 network pilot, 192 baseline pilot
+and 240 final attempts. One network pilot diverged and remains in the evidence;
+all final attempts completed without training failures. Test evaluation followed
+the committed selection freeze recorded in `analysis/m3_test_audit.json`.

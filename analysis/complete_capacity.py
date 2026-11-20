@@ -86,13 +86,17 @@ def main():
                 convergence_rows.append([task, n, width, counts["converged"], counts["max_budget"],
                                          sum(r["status"] != "ok" for r in runs),
                                          f"{np.mean([r['epochs'] for r in runs]):.1f}"])
-    diagnosis_rows, optimization_rows = [], []
+    diagnosis_rows, optimization_rows, diagnostic_accuracy_rows = [], [], []
     for experiment, case in diagnostic["cases"].items():
         diff = case["paired_difference_from_base"]
         ci = diff["ci95"]
         diagnosis_rows.append([experiment, number(case["train"]), number(case["evaluation"]),
                                f"{diff['mean']:.5f}", f"[{ci[0]:.5f}, {ci[1]:.5f}]" if ci else "not available"])
         runs = [r for r in records if r["config"]["experiment"] == experiment and r["status"] == "ok"]
+        if experiment.startswith("D5"):
+            case["accuracy"] = {split: summarize(runs, split, "accuracy") for split in ("train", "test")}
+            diagnostic_accuracy_rows.append([experiment, number(case["accuracy"]["train"], 100),
+                                              number(case["accuracy"]["test"], 100)])
         ratios, changes = [], []
         for r in runs:
             g, loss = r["curves"]["grad_norm"], r["curves"]["train_loss"]
@@ -119,8 +123,8 @@ def main():
     conclusions = [
         f"Synthetic n=1000: widening 1 to 256 changed mean train MSE {width_data['synthetic']['network'][0]['train']['mean']:.4f} to {width_data['synthetic']['network'][-1]['train']['mean']:.4f}, and mean test MSE {width_data['synthetic']['network'][0]['test']['mean']:.4f} to {width_data['synthetic']['network'][-1]['test']['mean']:.4f}.",
         f"At n=1000, the highest observed Fashion-MNIST network accuracy was {100 * best_f['test']['mean']:.2f}% at m={best_f['width']}.",
-        f"At m=64, synthetic test MSE changed from {small['network']['mean']:.5f} at n=100 to {large['network']['mean']:.5f} at n=10000.",
-        f"Only {net_converged}/{len(main_net)} main network runs met both convergence conditions. Width effects are therefore budget-conditioned observations, not isolated proofs of representation capacity."]
+        f"Synthetic m=64: mean test MSE was {learning[0]['network']['mean']:.4f}, {learning[1]['network']['mean']:.4f}, {learning[2]['network']['mean']:.4f} at n=100, 1000, 10000; the curve was not monotonic.",
+        f"{net_converged}/{len(main_net)} main network runs met both convergence conditions. Width effects are therefore budget-conditioned observations, not isolated proofs of representation capacity."]
     payload["takeaways"] = conclusions
     Path("report/m3_summary.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     text = f"""# 5. Width and training size against baselines
@@ -217,6 +221,23 @@ corresponding narrow base, paired by both data and initialization seeds.
 
 """ + table(["Variant", "Train loss metric", "Test loss metric", "Difference from base", "Paired 95% CI"], diagnosis_rows) + """
 
+D5 accuracy (percent; mean ± data-seed SD):
+
+""" + table(["Variant", "Train accuracy", "Test accuracy"], diagnostic_accuracy_rows) + """
+
+D1 widening reduced test MSE relative to the narrow base; both widening
+intervals exclude zero. The more-data and more-steps intervals include zero,
+so their effects are not distinguishable at this replication count. This
+supports a width limitation, subject to the unresolved convergence criterion.
+It does not prove the negative controls have exactly zero effect.
+
+D5 widening substantially improved training fit and test accuracy, while test
+cross-entropy rose and its paired interval includes zero. Accuracy and
+cross-entropy describe different aspects of prediction; improved classification
+accuracy does not imply better probability estimates. The longer narrow-model
+control did not establish a test-loss improvement. The held narrow-model rate
+and capped optimization prevent a definitive representation-only diagnosis.
+
 ![Diagnostic training and gradient traces](figures/M3_diagnostic_training.png)
 
 Final optimization checks, averaged over runs; the per-run curves remain the
@@ -262,6 +283,8 @@ brackets and remains outside the completed core M3 results.
 M3 supplies the pilot, width/size comparisons, baseline analysis, F2/F3 and
 D1/D5 evidence. The shared infrastructure implemented here unblocks these
 experiments. M1 still assembles F10; M4 and M5 retain their own project sections.
+
+Dataset source: [Fashion-MNIST publisher repository](https://github.com/zalandoresearch/fashion-mnist).
 """
     Path("report/05_capacity.md").write_text(text, encoding="utf-8")
     print("\n".join(conclusions))
