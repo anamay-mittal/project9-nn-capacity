@@ -7,4 +7,5 @@ Must reuse nn.model for the forward pass and gradients.
 
 
 def train(config):
-    raise NotImplementedError("M2: random_features.train")
+    from experiments.run import run
+    return run(dict(config, random_features=True))

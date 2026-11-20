@@ -9,8 +9,13 @@ import numpy as np
 
 def fit(X, Y, lam, **optim_kwargs):
     """Return (W, b)."""
-    raise NotImplementedError("M2: logistic.fit")
+    from nn.init import init_linear
+    from nn.optim import train
+    params = init_linear(X.shape[1], Y.shape[1])
+    train(params, X, Y, "classification", weight_decay=lam, **optim_kwargs)
+    return params["W2"], params["b2"]
 
 
 def predict_proba(W, b, X):
-    raise NotImplementedError("M2: logistic.predict_proba")
+    from nn.model import log_softmax
+    return np.exp(log_softmax(X @ W.T + b))
