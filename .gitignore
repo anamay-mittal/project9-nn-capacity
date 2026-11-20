@@ -18,3 +18,4 @@ results/**/checkpoints/
 *.log
 tmp/
 experiments/generated/
+/.chart-data-*/
