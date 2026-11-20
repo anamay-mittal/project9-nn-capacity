@@ -42,15 +42,24 @@ test_eval.py   the only script allowed to read the test sets
 | Part | State |
 |---|---|
 | Part 1 core (`nn/`): forward, loss, backprop, init, SGD, training loop, convergence rule | done |
-| Gradient check and unit tests (29 pass; PyTorch cross-check runs if torch is installed) | done |
+| Unit and integration tests (46 pass, 5 skipped: optional PyTorch and one shape-specific case) | done |
 | Gradient-check reliability study, Figure F1, [recipe](docs/gradcheck_recipe.md) | done |
 | Report sections [2](report/02_model_and_backprop.md) and [3](report/03_gradient_verification.md) | drafted |
-| M3 capacity configs, LR selection, F2/F3, D1/D5 summaries and [runbook](docs/m3_capacity.md) | implemented and fixture-tested; scientific runs wait on M2 |
-| Case D2, diagnosis panel F10, final report edit (M1) | waiting on M2's data and runner |
-| M2 infrastructure, M4 regularization/statistics, M5 memorization | stubs |
+| M3 capacity: pilot, width/size sweeps, baselines, D1/D5, F2/F3 and [measured report](report/05_capacity.md) | complete within the recorded budgets; 792 attempts, 240 frozen models evaluated |
+| Shared data, PCA, baselines, runner, checkpoints, compute accounting and guarded test evaluation | implemented to complete M3 |
+| M3 [runbook](docs/m3_capacity.md), [viva guide](docs/m3_viva.md), report and editable slides | supplied; see the report and `report/slides/` |
+| Case D2, assembled F10 and final report edit (M1); F9 budget study; M4/M5 studies | pending their owners |
 
 Reproduce Part 1: `pytest`, then `python -m experiments.gradcheck_study` and
 `python -m analysis.figures F1`.
+
+Regenerate the completed M3 figures, paired tables and report directly from the
+tracked raw results: `python -m analysis.complete_capacity`. This does not
+download data, retrain models or open test datasets. The [M3 runbook](docs/m3_capacity.md)
+describes training from scratch and the selection-commit gate. Checkpoints,
+downloaded images, transformed splits and holdout caches stay local and are
+git-ignored. **None of the 72 main network runs met the strict convergence
+criterion**; the report treats their rankings as budget-conditioned results.
 
 ## Who owns what
 

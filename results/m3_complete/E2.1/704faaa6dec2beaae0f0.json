@@ -1,0 +1,76 @@
+{
+  "config": {
+    "activation": "tanh",
+    "init_scale": 1.0,
+    "optimizer": "sgd",
+    "momentum": 0.9,
+    "batch_size": 64,
+    "weight_decay": 0.0,
+    "early_stopping": false,
+    "patience": 20,
+    "rho": 0.0,
+    "random_features": false,
+    "budget_madds": 80936448000,
+    "experiment": "E2.1",
+    "task": "fmnist",
+    "n": 1000,
+    "width": 64,
+    "lr": 0.003,
+    "max_epochs": 1000,
+    "stopping": "convergence",
+    "data_seed": 0,
+    "init_seed": 0,
+    "baseline": "constant"
+  },
+  "git_commit": "d06a288bb10393c2a47e2bd6db325fa5b92b0ded",
+  "source_fingerprint": "4dc2da9fcc8c28ebdfc5a249179ca4d252977affe885145bd887309ab0fd77b7",
+  "data_seed": 0,
+  "init_seed": 0,
+  "status": "ok",
+  "stop_reason": "constant",
+  "epochs": 0,
+  "madds": 0,
+  "curves": {
+    "val_loss": [
+      2.30549048956238
+    ],
+    "w1_sqnorm": [
+      0.0
+    ],
+    "w2_sqnorm": [
+      0.0
+    ],
+    "train_loss": [
+      2.2994271839645446
+    ],
+    "grad_norm": [
+      0.0
+    ]
+  },
+  "final": {
+    "best_epoch": 0,
+    "fit_epoch": null,
+    "train_loss": 2.2994271839645446,
+    "train_cross_entropy": 2.2994271839645446,
+    "train_accuracy": 0.112,
+    "train_metric": 0.112,
+    "val_loss": 2.30549048956238,
+    "val_cross_entropy": 2.30549048956238,
+    "val_accuracy": 0.0988,
+    "val_metric": 0.0988,
+    "dead_unit_share": null
+  },
+  "test": {
+    "loss": 2.305746752345959,
+    "cross_entropy": 2.305746752345959,
+    "accuracy": 0.1,
+    "metric": 0.1
+  },
+  "checkpoint": "results\\m3_complete\\checkpoints\\E2.1\\704faaa6dec2beaae0f0.npz",
+  "checkpoint_sha256": "5ed4b8a512c028a8f8b43aa564d7690a8190afb5d19190e8e6c1b3bca938db36",
+  "wall_seconds": 0.18624500000078115,
+  "test_evaluation": {
+    "freeze_commit": "e103591766beb729ace85ebb1f16f462a45c75d2",
+    "timestamp_utc": "2026-11-20T12:38:42.226197+00:00"
+  }
+}

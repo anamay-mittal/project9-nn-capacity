@@ -1,0 +1,77 @@
+{
+  "config": {
+    "activation": "tanh",
+    "init_scale": 1.0,
+    "optimizer": "sgd",
+    "momentum": 0.9,
+    "batch_size": 64,
+    "weight_decay": 0.01,
+    "early_stopping": false,
+    "patience": 20,
+    "rho": 0.0,
+    "random_features": false,
+    "budget_madds": 22027008000,
+    "experiment": "E2.2",
+    "task": "synthetic",
+    "n": 10000,
+    "width": 64,
+    "lr": 0.03,
+    "max_epochs": 1000,
+    "stopping": "convergence",
+    "data_seed": 1,
+    "init_seed": 0,
+    "baseline": "linear"
+  },
+  "git_commit": "d06a288bb10393c2a47e2bd6db325fa5b92b0ded",
+  "source_fingerprint": "4dc2da9fcc8c28ebdfc5a249179ca4d252977affe885145bd887309ab0fd77b7",
+  "data_seed": 1,
+  "init_seed": 0,
+  "status": "ok",
+  "stop_reason": "closed_form",
+  "epochs": 0,
+  "madds": 0,
+  "curves": {
+    "val_loss": [
+      0.038760526901060785
+    ],
+    "w1_sqnorm": [
+      0.0
+    ],
+    "w2_sqnorm": [
+      0.4365131150491449
+    ],
+    "train_loss": [
+      0.04300379702083154
+    ],
+    "grad_norm": [
+      0.0
+    ]
+  },
+  "final": {
+    "best_epoch": 0,
+    "fit_epoch": null,
+    "train_loss": 0.04082123144558582,
+    "train_mse": 0.08164246289117164,
+    "train_metric": 0.08164246289117164,
+    "val_loss": 0.038760526901060785,
+    "val_mse": 0.07752105380212157,
+    "val_metric": 0.07752105380212157,
+    "dead_unit_share": null
+  },
+  "test": {
+    "loss": 0.04177628754940521,
+    "mse": 0.08355257509881042,
+    "metric": 0.08355257509881042,
+    "excess_risk": 0.03557991691722269,
+    "noise_variance": 0.04797265818158773
+  },
+  "noise_variance": 0.04797265818158773,
+  "teacher_seed": 2026,
+  "checkpoint": "results\\m3_complete\\checkpoints\\E2.2\\c008fd612fe896afb837.npz",
+  "checkpoint_sha256": "27eaa06c9b000590f722e854bf013991f9b9441973fc589af9427d568b3234f9",
+  "wall_seconds": 0.16794790000130888,
+  "test_evaluation": {
+    "freeze_commit": "e103591766beb729ace85ebb1f16f462a45c75d2",
+    "timestamp_utc": "2026-11-20T12:38:42.226197+00:00"
+  }
+}

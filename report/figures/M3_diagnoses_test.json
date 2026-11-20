@@ -1,0 +1,1344 @@
+{
+  "split": "test",
+  "cases": {
+    "D1_base": {
+      "config": {
+        "activation": "tanh",
+        "init_scale": 1.0,
+        "optimizer": "sgd",
+        "momentum": 0.9,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "patience": 20,
+        "rho": 0.0,
+        "random_features": false,
+        "budget_madds": null,
+        "experiment": "D1_base",
+        "task": "synthetic",
+        "n": 10000,
+        "width": 4,
+        "lr": 0.03,
+        "max_epochs": 1000,
+        "stopping": "budget",
+        "data_seed": 0,
+        "init_seed": 0
+      },
+      "train": {
+        "mean": 0.06930550310952371,
+        "data_sd": 0.000759305120244985,
+        "init_sd": 0.001354267818339497,
+        "data_seed_means": {
+          "0": 0.06889126143542128,
+          "1": 0.06884341012259348,
+          "2": 0.07018183777055637
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "evaluation": {
+        "mean": 0.07114913062613022,
+        "data_sd": 0.0010117126897376842,
+        "init_sd": 0.0014789512543777598,
+        "data_seed_means": {
+          "0": 0.07010729725722364,
+          "1": 0.07121233562168883,
+          "2": 0.07212775899947821
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "paired_difference_from_base": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "direction": "negative means lower loss",
+        "n_data": 3
+      },
+      "optimization_evidence": {
+        "mean_gradient_ratio": 0.07030114772632329,
+        "mean_50_epoch_relative_improvement": -0.009326066651186979,
+        "stop_reasons": {
+          "max_budget": 6
+        }
+      }
+    },
+    "D1_more_data": {
+      "config": {
+        "activation": "tanh",
+        "init_scale": 1.0,
+        "optimizer": "sgd",
+        "momentum": 0.9,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "patience": 20,
+        "rho": 0.0,
+        "random_features": false,
+        "budget_madds": null,
+        "experiment": "D1_more_data",
+        "task": "synthetic",
+        "n": 20000,
+        "width": 4,
+        "lr": 0.03,
+        "max_epochs": 1000,
+        "stopping": "budget",
+        "data_seed": 1,
+        "init_seed": 1
+      },
+      "train": {
+        "mean": 0.06858511183355442,
+        "data_sd": 0.00047000496046575337,
+        "init_sd": 0.0007460519370382379,
+        "data_seed_means": {
+          "0": 0.06903564789026252,
+          "1": 0.0686218888567981,
+          "2": 0.06809779875360265
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "evaluation": {
+        "mean": 0.069759763053654,
+        "data_sd": 0.0006614786906586653,
+        "init_sd": 0.0007049600630882049,
+        "data_seed_means": {
+          "0": 0.06919211898449004,
+          "1": 0.07048617882548577,
+          "2": 0.06960099135098619
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "paired_difference_from_base": {
+        "mean": -0.0013893675724762262,
+        "ci95": [
+          -0.0038475237991816647,
+          0.0010687886542292125
+        ],
+        "direction": "negative means lower loss",
+        "n_data": 3
+      },
+      "optimization_evidence": {
+        "mean_gradient_ratio": 0.05770399967545464,
+        "mean_50_epoch_relative_improvement": 0.011131632083674847,
+        "stop_reasons": {
+          "max_budget": 6
+        }
+      }
+    },
+    "D1_more_steps": {
+      "config": {
+        "activation": "tanh",
+        "init_scale": 1.0,
+        "optimizer": "sgd",
+        "momentum": 0.9,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "patience": 20,
+        "rho": 0.0,
+        "random_features": false,
+        "budget_madds": null,
+        "experiment": "D1_more_steps",
+        "task": "synthetic",
+        "n": 10000,
+        "width": 4,
+        "lr": 0.03,
+        "max_epochs": 10000,
+        "stopping": "budget",
+        "data_seed": 1,
+        "init_seed": 1
+      },
+      "train": {
+        "mean": 0.06883433756846932,
+        "data_sd": 0.0004238407154642398,
+        "init_sd": 0.0008811564593269227,
+        "data_seed_means": {
+          "0": 0.0692557721749677,
+          "1": 0.06840813103945836,
+          "2": 0.0688391094909819
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "evaluation": {
+        "mean": 0.07041778044493689,
+        "data_sd": 0.00023174775667124888,
+        "init_sd": 0.0011511453706015402,
+        "data_seed_means": {
+          "0": 0.07034205029771906,
+          "1": 0.07067791951910352,
+          "2": 0.07023337151798809
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "paired_difference_from_base": {
+        "mean": -0.0007313501811933391,
+        "ci95": [
+          -0.0034096113794059623,
+          0.0019469110170192844
+        ],
+        "direction": "negative means lower loss",
+        "n_data": 3
+      },
+      "optimization_evidence": {
+        "mean_gradient_ratio": 0.06224134184935267,
+        "mean_50_epoch_relative_improvement": -0.004018680320097796,
+        "stop_reasons": {
+          "max_budget": 6
+        }
+      }
+    },
+    "D1_width16": {
+      "config": {
+        "activation": "tanh",
+        "init_scale": 1.0,
+        "optimizer": "sgd",
+        "momentum": 0.9,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "patience": 20,
+        "rho": 0.0,
+        "random_features": false,
+        "budget_madds": null,
+        "experiment": "D1_width16",
+        "task": "synthetic",
+        "n": 10000,
+        "width": 16,
+        "lr": 0.03,
+        "max_epochs": 1000,
+        "stopping": "budget",
+        "data_seed": 1,
+        "init_seed": 1
+      },
+      "train": {
+        "mean": 0.048915115289770515,
+        "data_sd": 0.0008552100163478497,
+        "init_sd": 0.0009773660024913224,
+        "data_seed_means": {
+          "0": 0.048536462820726205,
+          "1": 0.04831459919646598,
+          "2": 0.04989428385211935
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "evaluation": {
+        "mean": 0.052828586619142893,
+        "data_sd": 0.000838318230014532,
+        "init_sd": 0.0008872608267946386,
+        "data_seed_means": {
+          "0": 0.05221839103474441,
+          "1": 0.05248289760572902,
+          "2": 0.053784471216955274
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "paired_difference_from_base": {
+        "mean": -0.018320544006987325,
+        "ci95": [
+          -0.019365688330461147,
+          -0.017275399683513503
+        ],
+        "direction": "negative means lower loss",
+        "n_data": 3
+      },
+      "optimization_evidence": {
+        "mean_gradient_ratio": 0.03303957727754934,
+        "mean_50_epoch_relative_improvement": -0.00894374801781813,
+        "stop_reasons": {
+          "max_budget": 6
+        }
+      }
+    },
+    "D1_width32": {
+      "config": {
+        "activation": "tanh",
+        "init_scale": 1.0,
+        "optimizer": "sgd",
+        "momentum": 0.9,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "patience": 20,
+        "rho": 0.0,
+        "random_features": false,
+        "budget_madds": null,
+        "experiment": "D1_width32",
+        "task": "synthetic",
+        "n": 10000,
+        "width": 32,
+        "lr": 0.03,
+        "max_epochs": 1000,
+        "stopping": "budget",
+        "data_seed": 0,
+        "init_seed": 1
+      },
+      "train": {
+        "mean": 0.04570896140677161,
+        "data_sd": 0.0012332090335780417,
+        "init_sd": 0.0015659931556432272,
+        "data_seed_means": {
+          "0": 0.04485945791206931,
+          "1": 0.04514398471668908,
+          "2": 0.047123441591556445
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "evaluation": {
+        "mean": 0.056781977434680664,
+        "data_sd": 0.001341800723398232,
+        "init_sd": 0.0016096039717754845,
+        "data_seed_means": {
+          "0": 0.055840046996583396,
+          "1": 0.05618757676885621,
+          "2": 0.0583183085386024
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "paired_difference_from_base": {
+        "mean": -0.014367153191449558,
+        "ci95": [
+          -0.015891873671685774,
+          -0.012842432711213343
+        ],
+        "direction": "negative means lower loss",
+        "n_data": 3
+      },
+      "optimization_evidence": {
+        "mean_gradient_ratio": 0.051358203736222054,
+        "mean_50_epoch_relative_improvement": -0.004903319367724526,
+        "stop_reasons": {
+          "max_budget": 6
+        }
+      }
+    },
+    "D5_base": {
+      "config": {
+        "activation": "tanh",
+        "init_scale": 1.0,
+        "optimizer": "sgd",
+        "momentum": 0.9,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "patience": 20,
+        "rho": 0.0,
+        "random_features": false,
+        "budget_madds": null,
+        "experiment": "D5_base",
+        "task": "fmnist",
+        "n": 1000,
+        "width": 2,
+        "lr": 0.3,
+        "max_epochs": 1000,
+        "stopping": "budget",
+        "data_seed": 2,
+        "init_seed": 1
+      },
+      "train": {
+        "mean": 1.2610990814339795,
+        "data_sd": 0.04478954303406986,
+        "init_sd": 0.10509642343876834,
+        "data_seed_means": {
+          "0": 1.2412547209695675,
+          "1": 1.3123825259544015,
+          "2": 1.2296599973779694
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "evaluation": {
+        "mean": 1.4693334187141236,
+        "data_sd": 0.03943162595047388,
+        "init_sd": 0.12158596767393519,
+        "data_seed_means": {
+          "0": 1.4346580294836173,
+          "1": 1.512226272522439,
+          "2": 1.4611159541363143
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "paired_difference_from_base": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "direction": "negative means lower loss",
+        "n_data": 3
+      },
+      "accuracy": {
+        "train": {
+          "mean": 0.3915,
+          "data_sd": 0.009041570660012573,
+          "init_sd": 0.023169664074676043,
+          "data_seed_means": {
+            "0": 0.401,
+            "1": 0.39049999999999996,
+            "2": 0.383
+          },
+          "n_data": 3,
+          "init_counts": {
+            "0": 2,
+            "1": 2,
+            "2": 2
+          },
+          "valid_seed_pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "total_runs": 6,
+          "failed": 0,
+          "converged": 0,
+          "max_budget": 6
+        },
+        "test": {
+          "mean": 0.36256666666666665,
+          "data_sd": 0.009264493150374364,
+          "init_sd": 0.015827297094998024,
+          "data_seed_means": {
+            "0": 0.3728,
+            "1": 0.36014999999999997,
+            "2": 0.35475
+          },
+          "n_data": 3,
+          "init_counts": {
+            "0": 2,
+            "1": 2,
+            "2": 2
+          },
+          "valid_seed_pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "total_runs": 6,
+          "failed": 0,
+          "converged": 0,
+          "max_budget": 6
+        }
+      },
+      "optimization_evidence": {
+        "mean_gradient_ratio": 0.19638146716510282,
+        "mean_50_epoch_relative_improvement": 0.007019762540213854,
+        "stop_reasons": {
+          "max_budget": 6
+        }
+      }
+    },
+    "D5_more_steps": {
+      "config": {
+        "activation": "tanh",
+        "init_scale": 1.0,
+        "optimizer": "sgd",
+        "momentum": 0.9,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "patience": 20,
+        "rho": 0.0,
+        "random_features": false,
+        "budget_madds": null,
+        "experiment": "D5_more_steps",
+        "task": "fmnist",
+        "n": 1000,
+        "width": 2,
+        "lr": 0.3,
+        "max_epochs": 10000,
+        "stopping": "budget",
+        "data_seed": 0,
+        "init_seed": 0
+      },
+      "train": {
+        "mean": 1.2396756605230905,
+        "data_sd": 0.03572686039747694,
+        "init_sd": 0.08449903965184252,
+        "data_seed_means": {
+          "0": 1.2096076828851148,
+          "1": 1.2791707632666822,
+          "2": 1.2302485354174744
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "evaluation": {
+        "mean": 1.4980168340075914,
+        "data_sd": 0.061873183147062444,
+        "init_sd": 0.15943972819576696,
+        "data_seed_means": {
+          "0": 1.4307050153531655,
+          "1": 1.552412321315689,
+          "2": 1.5109331653539193
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "paired_difference_from_base": {
+        "mean": 0.028683415293467778,
+        "ci95": [
+          -0.04253998912129643,
+          0.099906819708232
+        ],
+        "direction": "negative means lower loss",
+        "n_data": 3
+      },
+      "accuracy": {
+        "train": {
+          "mean": 0.3961666666666666,
+          "data_sd": 0.015671098663888654,
+          "init_sd": 0.008803408430829513,
+          "data_seed_means": {
+            "0": 0.4135,
+            "1": 0.392,
+            "2": 0.383
+          },
+          "n_data": 3,
+          "init_counts": {
+            "0": 2,
+            "1": 2,
+            "2": 2
+          },
+          "valid_seed_pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "total_runs": 6,
+          "failed": 0,
+          "converged": 0,
+          "max_budget": 6
+        },
+        "test": {
+          "mean": 0.36033333333333334,
+          "data_sd": 0.008232911595136528,
+          "init_sd": 0.014558731629735703,
+          "data_seed_means": {
+            "0": 0.36835,
+            "1": 0.36075,
+            "2": 0.3519
+          },
+          "n_data": 3,
+          "init_counts": {
+            "0": 2,
+            "1": 2,
+            "2": 2
+          },
+          "valid_seed_pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "total_runs": 6,
+          "failed": 0,
+          "converged": 0,
+          "max_budget": 6
+        }
+      },
+      "optimization_evidence": {
+        "mean_gradient_ratio": 0.149131501986874,
+        "mean_50_epoch_relative_improvement": 0.005306136083906135,
+        "stop_reasons": {
+          "max_budget": 6
+        }
+      }
+    },
+    "D5_width16": {
+      "config": {
+        "activation": "tanh",
+        "init_scale": 1.0,
+        "optimizer": "sgd",
+        "momentum": 0.9,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "patience": 20,
+        "rho": 0.0,
+        "random_features": false,
+        "budget_madds": null,
+        "experiment": "D5_width16",
+        "task": "fmnist",
+        "n": 1000,
+        "width": 16,
+        "lr": 0.3,
+        "max_epochs": 1000,
+        "stopping": "budget",
+        "data_seed": 1,
+        "init_seed": 0
+      },
+      "train": {
+        "mean": 0.21441460411765215,
+        "data_sd": 0.02242945961571628,
+        "init_sd": 0.03932360131717381,
+        "data_seed_means": {
+          "0": 0.22089127301147102,
+          "1": 0.18945945064301845,
+          "2": 0.23289308869846698
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "evaluation": {
+        "mean": 1.5880214059575046,
+        "data_sd": 0.1697243298602749,
+        "init_sd": 0.0901371998709828,
+        "data_seed_means": {
+          "0": 1.42464356029931,
+          "1": 1.7634499031806898,
+          "2": 1.5759707543925143
+        },
+        "n_data": 3,
+        "init_counts": {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        "valid_seed_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "total_runs": 6,
+        "failed": 0,
+        "converged": 0,
+        "max_budget": 6
+      },
+      "paired_difference_from_base": {
+        "mean": 0.11868798724338118,
+        "ci95": [
+          -0.20589249376463253,
+          0.44326846825139493
+        ],
+        "direction": "negative means lower loss",
+        "n_data": 3
+      },
+      "accuracy": {
+        "train": {
+          "mean": 0.9238333333333334,
+          "data_sd": 0.0068251984098144,
+          "init_sd": 0.01438170133653643,
+          "data_seed_means": {
+            "0": 0.925,
+            "1": 0.93,
+            "2": 0.9165000000000001
+          },
+          "n_data": 3,
+          "init_counts": {
+            "0": 2,
+            "1": 2,
+            "2": 2
+          },
+          "valid_seed_pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "total_runs": 6,
+          "failed": 0,
+          "converged": 0,
+          "max_budget": 6
+        },
+        "test": {
+          "mean": 0.7293666666666666,
+          "data_sd": 0.0022969182252168294,
+          "init_sd": 0.008232658541848225,
+          "data_seed_means": {
+            "0": 0.7303,
+            "1": 0.72675,
+            "2": 0.73105
+          },
+          "n_data": 3,
+          "init_counts": {
+            "0": 2,
+            "1": 2,
+            "2": 2
+          },
+          "valid_seed_pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "total_runs": 6,
+          "failed": 0,
+          "converged": 0,
+          "max_budget": 6
+        }
+      },
+      "optimization_evidence": {
+        "mean_gradient_ratio": 0.06859545656541284,
+        "mean_50_epoch_relative_improvement": 0.030711569322947153,
+        "stop_reasons": {
+          "max_budget": 6
+        }
+      }
+    }
+  },
+  "warning": "A diagnosis requires converged narrow-model evidence, interventions, and negative controls; no cause is assigned automatically."
+}

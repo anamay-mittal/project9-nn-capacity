@@ -65,6 +65,9 @@ Cut order if time runs short: H2, then D5 and D6, then the second budget level.
 | Date | Change | Reason | Agreed by |
 |---|---|---|---|
 | 2026-11-16 | M3 diagnostic configs hold LR at the narrow model's pilot choice and use fixed epoch budgets, including a 10x step control. Main sweeps retain per-width LR and convergence stopping. | Isolate widening from LR changes and ensure the extra-steps control actually receives extra training. Budget completion alone is not convergence; diagnosis still requires full-training convergence evidence. | M3 implementation; scientific runs not yet launched |
+| 2026-11-20 | Complete the missing shared infrastructure using the existing NumPy model and training loop. Fixed teacher seed 2026; nested sample streams; publisher-verified Fashion-MNIST files and per-sample train-only PCA. | User explicitly authorized implementing the missing infrastructure to complete M3. | User authorization in chat |
+| 2026-11-20 | Use m(2d+3k) training matrix-product MAdds per example, including initial/per-epoch full-gradient checks; exclude validation/scalar operations and I/O. | Matches the actual shared forward/backward matrix products; avoids presenting wall-clock time as equal compute. | Implementation decision |
+| 2026-11-20 | Freeze a 50-epoch validation pilot and 1000-epoch main cap, with task-specific MAdd ceilings equivalent to the width-256 n=1000 run at that cap. Diagnostic step controls use 10000 epochs; include D1's n=20000 control. | Twenty-epoch timing runs completed in about 0.47s synthetic / 1.01s Fashion-MNIST on the widest model before the real pilot. Capped runs remain explicitly unconverged. | Implementation decision, before test access |
 
 M3 pilot and main budgets are required CLI inputs rather than new locked
 numeric choices. M2's pilot must establish the real maximum compute ceiling;

@@ -15,7 +15,9 @@ FIGURES_DIR = "report/figures"
 
 def load_results(experiment=None):
     """Read all results JSON files (optionally one experiment) into a list of dicts."""
-    raise NotImplementedError("M2: load_results")
+    from experiments.capacity import read_results
+    return [r for r in read_results(RESULTS_DIR)
+            if experiment is None or r["config"].get("experiment") == experiment]
 
 
 def f1_gradcheck(path="results/gradcheck_study/study.json"):

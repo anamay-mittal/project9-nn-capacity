@@ -62,7 +62,7 @@ def has_converged(train_losses, grad_norm_now, grad_norm_init,
 
 def train(params, X, Y, task, activation="tanh", weight_decay=0.0,
           lr=0.03, momentum=0.9, batch_size=64, max_epochs=1000, rng=None,
-          stop_on_convergence=True, trainable=None, callback=None):
+          stop_on_convergence=True, trainable=None, callback=None, budget_madds=None):
     """Train `params` in place and return a history dict.
 
     batch_size=None is full-batch gradient descent. `trainable` restricts the
@@ -75,6 +75,11 @@ def train(params, X, Y, task, activation="tanh", weight_decay=0.0,
     "callback", "diverged"}.
     """
     n = X.shape[0]
+    d, k = X.shape[1], Y.shape[1] if Y.ndim > 1 else 1
+    cost = params["W1"].shape[0] * (2 * d + 3 * k) if "W1" in params else 2 * d * k
+    initial_madds, epoch_madds = n * cost, 2 * n * cost
+    if budget_madds is not None and budget_madds < initial_madds:
+        raise ValueError("Compute budget is smaller than the initial full-training gradient")
     rng = np.random.default_rng() if rng is None else rng
     opt = SGD(lr, momentum)
     names = tuple(params) if trainable is None else tuple(trainable)
@@ -84,10 +89,13 @@ def train(params, X, Y, task, activation="tanh", weight_decay=0.0,
         return float(loss), grad_norm({k: grads[k] for k in names}), grads
 
     loss, gnorm, grads = full_batch_stats()
-    history = {"train_loss": [loss], "grad_norm": [gnorm], "epochs": 0, "stop_reason": "max_budget"}
+    history = {"train_loss": [loss], "grad_norm": [gnorm], "epochs": 0,
+               "stop_reason": "max_budget", "madds": initial_madds}
     gnorm_init = gnorm
 
     for epoch in range(1, max_epochs + 1):
+        if budget_madds is not None and history["madds"] + epoch_madds > budget_madds:
+            break
         if batch_size is None:
             opt.step({k: params[k] for k in names}, grads)
         else:
@@ -99,6 +107,7 @@ def train(params, X, Y, task, activation="tanh", weight_decay=0.0,
         history["train_loss"].append(loss)
         history["grad_norm"].append(gnorm)
         history["epochs"] = epoch
+        history["madds"] += epoch_madds
 
         if not np.isfinite(loss):
             history["stop_reason"] = "diverged"

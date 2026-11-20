@@ -218,14 +218,16 @@ def plot_capacity(kind, results_dir="results", output_dir="report/figures", spli
             ax.set_title(task + ("; n=1000" if kind == "F2" else ""))
             ax.grid(alpha=0.2)
             ax.legend(fontsize=8)
-            successful = [r for r in records if r.get("status") == "ok"]
+            network_runs = [r for r in records if model_name(r["config"]) == "network"]
+            successful = [r for r in network_runs if r.get("status") == "ok"]
             converged = sum(r.get("stop_reason") == "converged" for r in successful)
-            capped = sum(r.get("stop_reason") == "max_budget" for r in records)
-            failed = len(records) - len(successful)
+            capped = sum(r.get("stop_reason") == "max_budget" for r in network_runs)
+            failed = len(network_runs) - len(successful)
             network = next((r["config"] for r in records if model_name(r["config"]) == "network"), {})
             note = (f"{task}: activation={network.get('activation')}, network lambda=0, "
-                    f"max_epochs={network.get('max_epochs')}, stopping={network.get('stopping')}; "
-                    f"converged {converged}/{len(records)}, max-budget {capped}/{len(records)}, failed {failed}/{len(records)}")
+                    f"max_epochs={network.get('max_epochs')}, MAdd ceiling={network.get('budget_madds')}, "
+                    f"stopping={network.get('stopping')}; "
+                    f"network converged {converged}/{len(network_runs)}, max-budget {capped}/{len(network_runs)}, failed {failed}/{len(network_runs)}")
             if note not in notes:
                 notes.append(note)
             if missing:
