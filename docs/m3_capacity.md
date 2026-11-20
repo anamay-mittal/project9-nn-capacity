@@ -7,10 +7,10 @@ This implements the reduced scope in plan 11.1, not the full grid.
 ## Current boundary
 
 M3's planning, selection, plotting and diagnosis-summary code is implemented.
-M2's `experiments.run.run`, data loaders, baselines, and test evaluation are
-still stubs. No capacity results, selected learning rates, test metrics or
-scientific conclusions have been manufactured. Unit-test fixtures are only
-software checks. Main runs wait for the gradient-check/end-to-end runner gate.
+The shared data loaders, baselines, runner, checkpoints, compute counter and
+guarded test evaluation are now implemented too, under the user's authorization
+to complete the missing infrastructure. Unit-test fixtures remain separate from
+the real experimental results under `results/m3_complete`.
 
 Files:
 
@@ -19,6 +19,50 @@ Files:
 * `analysis/capacity.py`: F2/F3, seed-aware CSV summaries and paired diagnosis results.
 * `report/05_capacity.md`: report scaffold with the exact evidence still needed.
 * `tests/test_capacity.py`: selection, coverage, controls, metrics and plotting checks.
+* `tests/test_infrastructure.py`: data isolation, real-run checkpoints and budgets.
+* `experiments/complete_capacity.py`: exact experimental stage driver.
+* `analysis/complete_capacity.py`: report, summaries and figures from evaluated runs.
+* `docs/m3_viva.md`: methods, derivations and answers for the viva.
+* `report/build_m3_slides.mjs`: editable slides from the measured summary JSON.
+
+## Exact execution workflow
+
+Run with one BLAS thread per worker. In PowerShell:
+
+```powershell
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+python -m experiments.complete_capacity prepare
+python -m experiments.complete_capacity pilot
+python -m experiments.sweep experiments/generated/m3_complete/pilot/manifest.json --workers 6 --results results/m3_complete
+python -m experiments.sweep experiments/generated/m3_complete/baseline_pilot/manifest.json --workers 6 --results results/m3_complete
+python -m experiments.complete_capacity select
+python -m experiments.complete_capacity final
+python -m experiments.sweep experiments/generated/m3_complete/final/manifest.json --workers 6 --results results/m3_complete
+python -m experiments.complete_capacity freeze
+```
+
+Before test evaluation, commit `analysis/selection_log.md`, both M3 selection
+JSONs and `analysis/m3_frozen_runs.json`. The evaluator refuses untracked or
+modified selections and checks checkpoint hashes and immutable training digests
+before opening either holdout. Then:
+
+```powershell
+python test_eval.py --manifest analysis/m3_frozen_runs.json
+python -m analysis.complete_capacity
+```
+
+This execution uses a 50-epoch pilot, a 1000-epoch main cap, task-specific
+training-MAdd ceilings, and the optional D1 n=20000 control. There are 360 network
+pilot attempts, 192 baseline pilot attempts, and 240 final attempts, including
+baselines and diagnostics. Trained checkpoint/cache directories are ignored
+by Git; raw results, the fixed teacher and audit selections are retained.
+Interrupted sweeps resume the same full configs. They refuse stale results
+if the normalized training-source fingerprint changed; use a separately named
+results root for a new implementation rather than overwriting old evidence.
+
+The generic commands below illustrate custom budgets and scopes, separately
+from the exact execution driver above.
 
 ## Scope and counts
 
@@ -54,8 +98,8 @@ python -m experiments.capacity run experiments/generated/m3/pilot/manifest.json
 ```
 
 Planning only writes YAML configs and a JSON manifest. The run command dispatches
-to M2's shared runner and currently reports its missing implementation clearly.
-It does not implement an alternate teacher, data split, optimizer or test loader.
+to the shared runner. It uses the shared fixed teacher, data splits, optimizer
+and guarded evaluator.
 Pass a modified `--spec` if the group changes the seed or width grid; retain it
 with the project. Config identities include experiment, LR, budget and both
 seeds, so different pilot rates cannot collide in generated YAML filenames.

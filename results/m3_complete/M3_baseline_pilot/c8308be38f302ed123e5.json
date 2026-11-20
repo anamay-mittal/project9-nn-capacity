@@ -1,0 +1,67 @@
+{
+  "config": {
+    "activation": "tanh",
+    "init_scale": 1.0,
+    "optimizer": "sgd",
+    "momentum": 0.9,
+    "batch_size": 64,
+    "weight_decay": 0.0,
+    "early_stopping": false,
+    "patience": 20,
+    "rho": 0.0,
+    "random_features": false,
+    "budget_madds": null,
+    "experiment": "M3_baseline_pilot",
+    "task": "synthetic",
+    "n": 10000,
+    "width": 64,
+    "lr": 0.03,
+    "max_epochs": 50,
+    "stopping": "budget",
+    "data_seed": 1,
+    "init_seed": 0,
+    "baseline": "linear"
+  },
+  "git_commit": "d06a288bb10393c2a47e2bd6db325fa5b92b0ded",
+  "source_fingerprint": "4dc2da9fcc8c28ebdfc5a249179ca4d252977affe885145bd887309ab0fd77b7",
+  "data_seed": 1,
+  "init_seed": 0,
+  "status": "ok",
+  "stop_reason": "closed_form",
+  "epochs": 0,
+  "madds": 0,
+  "curves": {
+    "val_loss": [
+      0.038731953875236265
+    ],
+    "w1_sqnorm": [
+      0.0
+    ],
+    "w2_sqnorm": [
+      0.4452488572162934
+    ],
+    "train_loss": [
+      0.040799500421235244
+    ],
+    "grad_norm": [
+      0.0
+    ]
+  },
+  "final": {
+    "best_epoch": 0,
+    "fit_epoch": null,
+    "train_loss": 0.040799500421235244,
+    "train_mse": 0.08159900084247049,
+    "train_metric": 0.08159900084247049,
+    "val_loss": 0.038731953875236265,
+    "val_mse": 0.07746390775047253,
+    "val_metric": 0.07746390775047253,
+    "dead_unit_share": null
+  },
+  "test": null,
+  "noise_variance": 0.04797265818158773,
+  "teacher_seed": 2026,
+  "checkpoint": "results\\m3_complete\\checkpoints\\M3_baseline_pilot\\c8308be38f302ed123e5.npz",
+  "checkpoint_sha256": "4646c5ea3a0cee3bb114711bc9a2cccf0c2f73c417c0f0cd9914fdc3f00d4d47",
+  "wall_seconds": 0.23267979999945965
+}

@@ -224,7 +224,8 @@ def plot_capacity(kind, results_dir="results", output_dir="report/figures", spli
             failed = len(records) - len(successful)
             network = next((r["config"] for r in records if model_name(r["config"]) == "network"), {})
             note = (f"{task}: activation={network.get('activation')}, network lambda=0, "
-                    f"max_epochs={network.get('max_epochs')}, stopping={network.get('stopping')}; "
+                    f"max_epochs={network.get('max_epochs')}, MAdd ceiling={network.get('budget_madds')}, "
+                    f"stopping={network.get('stopping')}; "
                     f"converged {converged}/{len(records)}, max-budget {capped}/{len(records)}, failed {failed}/{len(records)}")
             if note not in notes:
                 notes.append(note)

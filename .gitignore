@@ -12,7 +12,7 @@ venv/
 data/raw/
 data/cache/
 data/holdout/
-results/checkpoints/
+results/**/checkpoints/
 
 # Scratch output
 *.log

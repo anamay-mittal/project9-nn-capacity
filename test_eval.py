@@ -49,18 +49,18 @@ def require_committed(paths):
 def evaluate(manifest_path="analysis/m3_frozen_runs.json"):
     manifest_path = Path(manifest_path)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    require_committed([manifest_path, SELECTION_LOG] + manifest["selection_files"])
+    require_committed([manifest_path, SELECTION_LOG, "data/teacher.npz"] + manifest["selection_files"])
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     # Validate every checkpoint and immutable training record before opening any holdout.
     records = []
     for item in manifest["runs"]:
-        path = Path(item["path"])
+        path = Path(item["path"].replace("\\", "/"))
         record = json.loads(path.read_text(encoding="utf-8"))
         if training_digest(record) != item["training_sha256"]:
             raise ValueError(f"Training result changed after selection freeze: {path}")
         if record["status"] != "ok":
             continue
-        checkpoint = Path(record["checkpoint"])
+        checkpoint = Path(record["checkpoint"].replace("\\", "/"))
         if hashlib.sha256(checkpoint.read_bytes()).hexdigest() != record["checkpoint_sha256"]:
             raise ValueError(f"Checkpoint changed after training: {checkpoint}")
         records.append((path, record))
@@ -69,7 +69,7 @@ def evaluate(manifest_path="analysis/m3_frozen_runs.json"):
     timestamp = datetime.now(timezone.utc).isoformat()
     for path, record in records:
         config = record["config"]
-        with np.load(record["checkpoint"], allow_pickle=False) as saved:
+        with np.load(record["checkpoint"].replace("\\", "/"), allow_pickle=False) as saved:
             params = {key[6:]: saved[key].copy() for key in saved.files if key.startswith("param_")}
             prep = {key[5:]: saved[key].copy() for key in saved.files if key.startswith("prep_")}
         if config["task"] == "synthetic":
@@ -103,6 +103,9 @@ def evaluate(manifest_path="analysis/m3_frozen_runs.json"):
         path.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     audit = dict(freeze_commit=commit, timestamp_utc=timestamp, runs_evaluated=len(records),
                  manifest=str(manifest_path), synthetic_test_size=20000, fmnist_test_size=10000)
+    if teacher is not None:
+        audit["synthetic_holdout_sha256"] = hashlib.sha256(Path("data/holdout/synthetic_test.npz").read_bytes()).hexdigest()
+    audit["fashion_mnist_test_md5"] = {k: v for k, v in fmnist.CHECKSUMS.items() if k.startswith("t10k")}
     Path("analysis/m3_test_audit.json").write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
     return audit
 

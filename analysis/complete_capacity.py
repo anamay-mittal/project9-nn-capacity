@@ -1,0 +1,271 @@
+"""Generate M3 report, slide data and diagnosis evidence from frozen test results."""
+from collections import Counter
+import json
+from pathlib import Path
+import numpy as np
+
+from analysis.capacity import model_name, summarize, plot_capacity, diagnosis_summary
+from experiments.capacity import read_results
+
+ROOT = "results/m3_complete"
+
+
+def table(headers, rows):
+    return "\n".join(["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)] +
+                     ["| " + " | ".join(map(str, row)) + " |" for row in rows])
+
+
+def number(summary, scale=1):
+    return f"{summary['mean'] * scale:.4f} ± {(summary['data_sd'] or 0) * scale:.4f}"
+
+
+def group(records, task, n, width, model):
+    return [r for r in records if r["config"]["task"] == task and r["config"]["n"] == n
+            and model_name(r["config"]) == model
+            and (model in ("linear", "constant") or r["config"]["width"] == width)]
+
+
+def paired(a, b, measure):
+    sa, sb = summarize(a, "test", measure), summarize(b, "test", measure)
+    if sa["valid_seed_pairs"] != sb["valid_seed_pairs"]:
+        raise ValueError("Unpaired comparison")
+    diffs = np.array([sa["data_seed_means"][key] - sb["data_seed_means"][key] for key in sa["data_seed_means"]])
+    half = 4.30265272975 * np.std(diffs, ddof=1) / np.sqrt(3)
+    return [float(diffs.mean()), float(diffs.mean() - half), float(diffs.mean() + half)]
+
+
+def main():
+    records = read_results(ROOT)
+    final = [r for r in records if r["config"]["experiment"] in ("E2.1", "E2.2")]
+    if any(r["status"] == "ok" and not r.get("test") for r in final):
+        raise ValueError("Run the guarded test evaluator before generating final report")
+    plot_capacity("F2", ROOT)
+    plot_capacity("F3", ROOT)
+    diagnostic_path = diagnosis_summary(ROOT, "report/figures/M3_diagnoses_test.json", "test")
+    diagnostic = json.loads(diagnostic_path.read_text())
+    width_data, rows_s, rows_f, rows_n, comparison_rows = {}, [], [], [], []
+    for task in ("synthetic", "fmnist"):
+        measure = "mse" if task == "synthetic" else "accuracy"
+        models = {}
+        for model in ("network", "random_features", "linear", "constant"):
+            points = []
+            for width in (1, 4, 16, 64, 256):
+                runs = group(final, task, 1000, width, model)
+                train = summarize(runs, "train", measure)
+                test = summarize(runs, "test", measure)
+                points.append(dict(width=width, train=train, test=test))
+            models[model] = points
+        width_data[task] = models
+        for j, width in enumerate((1, 4, 16, 64, 256)):
+            net, rf, linear = (models[m][j] for m in ("network", "random_features", "linear"))
+            if task == "synthetic":
+                rows_s.append([width, number(net["train"]), number(net["test"]), number(rf["test"]), number(linear["test"])])
+            else:
+                ce = summarize(group(final, task, 1000, width, "network"), "test", "cross_entropy")
+                rows_f.append([width, number(net["train"], 100), number(net["test"], 100),
+                               number(rf["test"], 100), number(linear["test"], 100), number(ce)])
+            loss_measure = "mse" if task == "synthetic" else "cross_entropy"
+            interval = paired(group(final, task, 1000, width, "network"), group(final, task, 1000, width, "linear"), loss_measure)
+            comparison_rows.append([task, width, f"{interval[0]:.5f}", f"[{interval[1]:.5f}, {interval[2]:.5f}]"])
+    learning = []
+    for n in (100, 1000, 10000):
+        point = dict(n=n)
+        for model in ("network", "random_features", "linear"):
+            point[model] = summarize(group(final, "synthetic", n, 64, model), "test", "mse")
+        rows_n.append([n] + [number(point[m]) for m in ("network", "random_features", "linear")])
+        learning.append(point)
+    convergence_rows = []
+    for task in ("synthetic", "fmnist"):
+        for n in sorted({r["config"]["n"] for r in final if r["config"]["task"] == task}):
+            widths = sorted({r["config"]["width"] for r in final
+                             if r["config"]["task"] == task and r["config"]["n"] == n
+                             and model_name(r["config"]) == "network"})
+            for width in widths:
+                runs = group(final, task, n, width, "network")
+                counts = Counter(r["stop_reason"] for r in runs)
+                convergence_rows.append([task, n, width, counts["converged"], counts["max_budget"],
+                                         sum(r["status"] != "ok" for r in runs),
+                                         f"{np.mean([r['epochs'] for r in runs]):.1f}"])
+    diagnosis_rows, optimization_rows = [], []
+    for experiment, case in diagnostic["cases"].items():
+        diff = case["paired_difference_from_base"]
+        ci = diff["ci95"]
+        diagnosis_rows.append([experiment, number(case["train"]), number(case["evaluation"]),
+                               f"{diff['mean']:.5f}", f"[{ci[0]:.5f}, {ci[1]:.5f}]" if ci else "not available"])
+        runs = [r for r in records if r["config"]["experiment"] == experiment and r["status"] == "ok"]
+        ratios, changes = [], []
+        for r in runs:
+            g, loss = r["curves"]["grad_norm"], r["curves"]["train_loss"]
+            ratios.append(g[-1] / g[0])
+            changes.append((loss[-51] - loss[-1]) / abs(loss[-51]))
+        case["optimization_evidence"] = dict(mean_gradient_ratio=float(np.mean(ratios)),
+                                             mean_50_epoch_relative_improvement=float(np.mean(changes)),
+                                             stop_reasons=dict(Counter(r["stop_reason"] for r in runs)))
+        optimization_rows.append([experiment, f"{np.mean(ratios):.6g}", f"{np.mean(changes):.6g}", "fixed budget"])
+    diagnostic_path.write_text(json.dumps(diagnostic, indent=2) + "\n", encoding="utf-8")
+    from analysis.m3_diagnostic_curves import plot
+    plot(ROOT)
+    noise = next(r["noise_variance"] for r in final if r["config"]["task"] == "synthetic")
+    audit = json.loads(Path("analysis/m3_test_audit.json").read_text())
+    status = Counter(r["status"] for r in records)
+    payload = dict(width=width_data, learning=learning, diagnoses=diagnostic, noise_variance=noise,
+                   status_counts=dict(status), total_attempts=len(records), audit=audit)
+    Path("report/m3_summary.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    best_s = min(width_data["synthetic"]["network"], key=lambda p: p["test"]["mean"])
+    best_f = max(width_data["fmnist"]["network"], key=lambda p: p["test"]["mean"])
+    small, large = learning[0], learning[-1]
+    main_net = [r for r in final if model_name(r["config"]) == "network"]
+    net_converged = sum(r["stop_reason"] == "converged" for r in main_net)
+    conclusions = [
+        f"Synthetic n=1000: widening 1 to 256 changed mean train MSE {width_data['synthetic']['network'][0]['train']['mean']:.4f} to {width_data['synthetic']['network'][-1]['train']['mean']:.4f}, and mean test MSE {width_data['synthetic']['network'][0]['test']['mean']:.4f} to {width_data['synthetic']['network'][-1]['test']['mean']:.4f}.",
+        f"At n=1000, the highest observed Fashion-MNIST network accuracy was {100 * best_f['test']['mean']:.2f}% at m={best_f['width']}.",
+        f"At m=64, synthetic test MSE changed from {small['network']['mean']:.5f} at n=100 to {large['network']['mean']:.5f} at n=10000.",
+        f"Only {net_converged}/{len(main_net)} main network runs met both convergence conditions. Width effects are therefore budget-conditioned observations, not isolated proofs of representation capacity."]
+    payload["takeaways"] = conclusions
+    Path("report/m3_summary.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    text = f"""# 5. Width and training size against baselines
+
+## Findings
+
+""" + "\n\n".join(conclusions) + f"""
+
+Observed best widths describe this frozen sweep; they were not selected for deployment or used to rerun experiments after test inspection.
+
+## Experimental design
+
+The reduced design uses tanh widths {{1,4,16,64,256}} at n=1000 on both tasks,
+and synthetic n in {{100,1000,10000}} at m=64. Every cell uses three data seeds
+and two initialization/minibatch-order seeds. The shared n=1000,m=64 cell is reused.
+The synthetic teacher has 16 tanh units in d=20; Fashion-MNIST uses 64 PCA
+components fitted after standardization on each training sample only. Validation
+sets contain 1000 synthetic samples or 5000 training images; holdouts contain
+20000 synthetic samples or the official 10000 Fashion-MNIST test images.
+
+The 50-epoch pilot selects a constant learning rate per task/width from
+{{0.3,0.1,0.03,0.01,0.003}}, averaging initializations within data seeds first.
+All six attempts must finish successfully for a rate to be eligible. Linear
+penalties come from {{0,0.0001,0.01,0.1}}; Fashion-MNIST also tunes the baseline
+learning rate. All tuning uses validation loss. Frozen choices and source hashes
+are in the selection JSONs and selection log.
+
+Main networks and random features use momentum SGD (0.9), batches of 64, no
+weight decay and no early stopping. Their safety cap is 1000 epochs and they
+also have task-specific common training-MAdd ceilings: 22027008000 synthetic
+and 80936448000 Fashion-MNIST. A training gradient pass costs m(2d+3k) MAdds per
+example; counts include the initial and per-epoch full-training gradient checks,
+but exclude validation, checkpoint I/O, scalar/activation operations and test evaluation.
+Reaching either ceiling is not convergence. The convergence rule requires both
+less than 0.01% improvement over 50 epochs and gradient norm below 0.001 of its
+initial value. The ridge baseline uses its closed-form solution; its cubic solve
+cost is not represented by the training-matrix-product counter.
+
+## Width sweep
+
+![Train and test performance against width](figures/F2_test.png)
+
+Synthetic MSE at n=1000; entries are mean ± sample SD over the three data-seed means.
+The noise variance is **{noise:.8f}**. Excess risk equals each test MSE minus this
+value; the optimization objective is half-MSE.
+
+""" + table(["Width", "Network train MSE", "Network test MSE", "Random-features test MSE", "Ridge test MSE"], rows_s) + """
+
+Fashion-MNIST at n=1000; accuracy entries are percentages, with SD in percentage points.
+
+""" + table(["Width", "Network train accuracy", "Network test accuracy", "Random-features test accuracy", "Logistic test accuracy", "Network test CE"], rows_f) + """
+
+## Training size sweep
+
+![Synthetic learning curve](figures/F3_test.png)
+
+Synthetic test MSE at m=64, using log-log figure axes.
+
+""" + table(["n", "Network", "Random features", "Ridge"], rows_n) + """
+
+Three sizes do not establish a 1/n scaling law. A crossing between observed
+points is a bracketed crossover, not an accurately located sample threshold.
+
+## Paired baseline comparisons
+
+Network minus linear test loss: negative means lower network loss. Intervals are
+computed using MSE for synthetic regression and cross-entropy for Fashion-MNIST.
+They are
+two-sided 95% t intervals over three paired data-seed differences (2 degrees of
+freedom). These are exploratory comparisons without a multiple-comparison correction.
+Figure bands show one data-seed SD, not these intervals. Within-data
+initialization SD and counts are in the companion CSVs.
+
+""" + table(["Task", "Width", "Mean loss difference", "Paired 95% CI"], comparison_rows) + """
+
+## Convergence and budgets
+
+""" + table(["Task", "n", "Width", "Converged / 6", "Budget cap / 6", "Failed / 6", "Mean epochs"], convergence_rows) + """
+
+Stochastic training can retain a small training loss without meeting the strict
+full-gradient threshold. A capped model's remaining error may reflect optimization;
+low training loss alone cannot rule that out. Failures are retained in the raw results.
+
+## D1 and D5 evidence for section 8
+
+D1 compares synthetic n=10000, m=4 with m=16 and 32, a tenfold step control and
+an n=20000 data control. D5 compares Fashion-MNIST m=2 with m=16 and a tenfold
+step control. Width interventions hold the narrow model's pilot learning rate
+fixed. Diagnostic runs use fixed 1000-epoch budgets, or 10000 for the step
+control, and do not claim convergence from budget completion.
+
+The table uses MSE for D1 and cross-entropy for D5. Differences are from the
+corresponding narrow base, paired by both data and initialization seeds.
+
+""" + table(["Variant", "Train loss metric", "Test loss metric", "Difference from base", "Paired 95% CI"], diagnosis_rows) + """
+
+![Diagnostic training and gradient traces](figures/M3_diagnostic_training.png)
+
+Final optimization checks, averaged over runs; the per-run curves remain the
+evidence for individual convergence checks. The required gradient ratio is
+below 0.001 and relative improvement over 50 epochs must be below 0.0001.
+
+""" + table(["Variant", "Final gradient / initial", "50-epoch relative improvement", "Stopping"], optimization_rows) + f"""
+
+The evidence requires the widening intervention and negative controls together.
+If the narrow model lacks convergence evidence, these cases remain consistent
+with a representation limitation but do not establish that diagnosis. A 16-unit
+student can express the synthetic teacher, but a narrower model can still
+approximate it. A two-unit hidden layer can feed ten output logits; class count
+alone does not prove the D5 bottleneck hypothesis.
+
+## Test isolation and reproducibility
+
+The evaluator opened holdouts only after the selection log, both selection
+JSONs and the frozen-run manifest were committed. The audit records freeze
+commit **{audit['freeze_commit']}**, evaluation time **{audit['timestamp_utc']}**
+and **{audit['runs_evaluated']}** evaluated models. Every checkpoint checksum and
+training-record digest was verified before opening either holdout. The official
+Fashion-MNIST files were checked against the publisher's MD5 values.
+
+The complete run contains {len(records)} attempts: {dict(status)}. Raw JSON curves,
+configs, source fingerprints and seeds are under `results/m3_complete/`; trained
+checkpoints and data caches remain local and are git-ignored. Regenerate figures
+and this section with `python -m analysis.complete_capacity` after evaluation.
+The execution driver is `python -m experiments.complete_capacity`; exact stage
+commands are in `docs/m3_capacity.md`.
+
+## Limitations and contribution
+
+Only three independent data samples support the intervals. Random features use
+the network's selected learning rate and equal nominal epoch/compute ceilings;
+they have no independent LR pilot, so their optimization quality is a limitation
+of the feature-learning comparison. The 50-epoch pilot may prefer rates that
+are not optimal at the longer main budget. PCA results apply to this compressed
+representation; no raw-pixel sensitivity run is included. SGD stopping failures
+limit capacity-only conclusions. H2's dense sweep awaits M5's measured m*(n)
+brackets and remains outside the completed core M3 results.
+
+M3 supplies the pilot, width/size comparisons, baseline analysis, F2/F3 and
+D1/D5 evidence. The shared infrastructure implemented here unblocks these
+experiments. M1 still assembles F10; M4 and M5 retain their own project sections.
+"""
+    Path("report/05_capacity.md").write_text(text, encoding="utf-8")
+    print("\n".join(conclusions))
+
+
+if __name__ == "__main__":
+    main()
