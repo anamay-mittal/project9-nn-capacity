@@ -8,14 +8,18 @@ import re
 from tempfile import TemporaryDirectory
 
 from data.synthetic import D
-from experiments.capacity import load_spec, read_results, select_learning_rates, selected_lr
+from experiments.capacity import config_id, load_spec, read_results, select_learning_rates, selected_lr
 from experiments.run import run
 from nn.optim import training_madds
+from test_eval import SELECTION_LOG, training_digest
 
 
 PILOT_PATH = Path("experiments/generated/m2/pilot.json")
 DESIGN_PATH = Path("docs/design_decisions.md")
 GD_SELECTION_PATH = Path("analysis/m2_gd_learning_rates.json")
+M3_RATES_PATH = Path("analysis/m3_learning_rates.json")
+M3_BASELINES_PATH = Path("analysis/m3_baseline_selection.json")
+FROZEN_PATH = Path("analysis/m2_frozen_runs.json")
 BUDGET_START = "<!-- M2 compute budgets begin -->"
 BUDGET_END = "<!-- M2 compute budgets end -->"
 REFERENCE_EPOCHS = (50, 200)
@@ -23,8 +27,8 @@ GD_PILOT = "M2_gd_lr_pilot"
 
 
 def load_m3_choices(n):
-    rates = json.loads(Path("analysis/m3_learning_rates.json").read_text(encoding="utf-8"))
-    baselines = json.loads(Path("analysis/m3_baseline_selection.json").read_text(encoding="utf-8"))
+    rates = json.loads(M3_RATES_PATH.read_text(encoding="utf-8"))
+    baselines = json.loads(M3_BASELINES_PATH.read_text(encoding="utf-8"))
     linear = next(choice for choice in baselines["choices"] if choice["task"] == "synthetic" and choice["n"] == n)
     return rates, linear
 
@@ -213,6 +217,11 @@ def smoke_configs(cells, widths, seed):
     return configs
 
 
+def expand_seeds(cells, seeds):
+    return [dict(cell, data_seed=data_seed, init_seed=init_seed)
+            for cell, (data_seed, init_seed) in product(cells, seeds)]
+
+
 def plan():
     low, high = recorded_ceilings()
     spec = load_spec()
@@ -222,8 +231,7 @@ def plan():
     output = PILOT_PATH.parent
     gd_rates = tune_gd(models, high, spec["learning_rates"], seeds, output / "gd_tuning")
     cells = sweep_configs(models, low, high, sgd_rates, gd_rates, linear)
-    full = [dict(cell, data_seed=data_seed, init_seed=init_seed)
-            for cell, (data_seed, init_seed) in product(cells, seeds)]
+    full = expand_seeds(cells, seeds)
     smoke = smoke_configs(cells, spec["widths"], seeds[0])
     GD_SELECTION_PATH.write_text(json.dumps(gd_rates, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(f"Saved GD learning rates to {GD_SELECTION_PATH}")
@@ -233,11 +241,68 @@ def plan():
         print(f"Saved {len(configs)} runs to {path}")
 
 
+def freeze():
+    low, high = recorded_ceilings()
+    spec = load_spec()
+    sgd_rates, linear = load_m3_choices(spec["fixed_n"])
+    gd_rates = json.loads(GD_SELECTION_PATH.read_text(encoding="utf-8"))
+    cells = sweep_configs(model_configs(spec, linear), low, high, sgd_rates, gd_rates, linear)
+    seeds = list(product(spec["data_seeds"], spec["init_seeds"]))
+    configs = expand_seeds(cells, seeds)
+    planned = json.loads(PILOT_PATH.with_name("full.json").read_text(encoding="utf-8"))
+    if planned["configs"] != configs:
+        raise ValueError("Full sweep manifest differs from the current budget and learning-rate selections")
+
+    runs = []
+    for config in configs:
+        path = Path("results/m2_budgets") / config["experiment"] / f"{config_id(config)}.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if record["config"] != config or record["status"] not in ("ok", "failed", "diverged"):
+            raise ValueError(f"Invalid training record: {path}")
+        if record["test"] is not None or "test_evaluation" in record:
+            raise ValueError(f"Cannot freeze after holdout evaluation: {path}")
+        runs.append(dict(path=path.as_posix(), training_sha256=training_digest(record)))
+
+    created = datetime.now(timezone.utc).isoformat()
+    selections = (DESIGN_PATH, M3_RATES_PATH, M3_BASELINES_PATH, GD_SELECTION_PATH)
+    payload = dict(created_utc=created, runs=runs, budget_madds=dict(low=low, high=high),
+                   selection_files=[path.as_posix() for path in selections])
+    log = Path(SELECTION_LOG)
+    text = log.read_text(encoding="utf-8")
+    start, end = "<!-- M2 frozen selections begin -->", "<!-- M2 frozen selections end -->"
+    rows = [start, "## Frozen M2 budget sweep", "", f"Frozen at {created} using training and validation only.", "",
+            f"Synthetic regression with n = {spec['fixed_n']:,} and {len(seeds)} seed pairs per configuration.",
+            f"SGD uses two fixed ceilings of {low:,} and {high:,} MAdds. Full-batch GD checks convergence",
+            f"under the {high:,}-MAdd ceiling. The linear variants share the M3 penalty {linear['weight_decay']:g}.",
+            "", "| Model | SGD rate (M3) | GD rate | Mean GD validation loss |", "|---|---:|---:|---:|"]
+    gd_choices = {choice["width"]: choice for choice in gd_rates["choices"]}
+    for width in [*sorted(spec["widths"]), 0]:
+        model = f"Width {width}" if width else "Iterative linear"
+        sgd = selected_lr(sgd_rates, "synthetic", width) if width else linear["lr"]
+        gd = gd_choices[width]
+        rows.append(f"| {model} | {sgd:g} | {gd['lr']:g} | {gd['mean_val_loss']:.8g} |")
+    rows.extend(["", f"Frozen {len(runs)} attempts, including closed-form ridge.", end])
+    block = "\n".join(rows)
+    before, marker, rest = text.partition(start)
+    if marker:
+        _, marker, after = rest.partition(end)
+        if not marker:
+            raise ValueError(f"Missing M2 selection end marker in {log}")
+        text = before + block + after
+    else:
+        text = text.rstrip() + "\n\n" + block + "\n"
+
+    FROZEN_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    log.write_text(text, encoding="utf-8")
+    print(f"Frozen {len(runs)} attempts in {FROZEN_PATH}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("pilot", help="Measure training and validation timing and print candidate ceilings")
     commands.add_parser("plan", help="Tune GD on validation loss and write sweep manifests")
+    commands.add_parser("freeze", help="Record M2 selections and freeze the full sweep before test evaluation")
     estimate = commands.add_parser("estimate", help="Review ceilings using the saved timing pilot")
     estimate.add_argument("--low-epochs", type=int, default=REFERENCE_EPOCHS[0])
     estimate.add_argument("--high-epochs", type=int, default=REFERENCE_EPOCHS[1])
@@ -246,10 +311,10 @@ def main(argv=None):
     if args.command == "pilot":
         print(budget_summary(pilot(), *REFERENCE_EPOCHS))
         return
-    if args.command == "plan":
+    if args.command in ("plan", "freeze"):
         try:
-            plan()
-        except ValueError as exc:
+            (plan if args.command == "plan" else freeze)()
+        except (OSError, ValueError) as exc:
             parser.error(str(exc))
         return
     if not 0 < args.low_epochs < args.high_epochs:

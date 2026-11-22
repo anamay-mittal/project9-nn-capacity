@@ -20,6 +20,7 @@ from data import synthetic, fmnist
 from experiments.run import metrics
 
 SELECTION_LOG = "analysis/selection_log.md"
+DEFAULT_AUDIT = "analysis/m3_test_audit.json"
 
 
 def selection_log_is_committed():
@@ -46,8 +47,9 @@ def require_committed(paths):
             raise ValueError(f"Commit frozen selections before test evaluation: {path}")
 
 
-def evaluate(manifest_path="analysis/m3_frozen_runs.json"):
+def evaluate(manifest_path="analysis/m3_frozen_runs.json", audit_path=DEFAULT_AUDIT):
     manifest_path = Path(manifest_path)
+    audit_path = Path(audit_path)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     require_committed([manifest_path, SELECTION_LOG, "data/teacher.npz"] + manifest["selection_files"])
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -64,6 +66,7 @@ def evaluate(manifest_path="analysis/m3_frozen_runs.json"):
         if hashlib.sha256(checkpoint.read_bytes()).hexdigest() != record["checkpoint_sha256"]:
             raise ValueError(f"Checkpoint changed after training: {checkpoint}")
         records.append((path, record))
+    audit_path.parent.mkdir(parents=True, exist_ok=True)
     test_cache = {}
     teacher = None
     timestamp = datetime.now(timezone.utc).isoformat()
@@ -100,25 +103,31 @@ def evaluate(manifest_path="analysis/m3_frozen_runs.json"):
             values = metrics(params, test_cache[key], Y, "classification", config["activation"])
         record["test"] = values
         record["test_evaluation"] = dict(freeze_commit=commit, timestamp_utc=timestamp)
-        path.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        temporary = path.with_suffix(".test.tmp")
+        temporary.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        temporary.replace(path)
     audit = dict(freeze_commit=commit, timestamp_utc=timestamp, runs_evaluated=len(records),
-                 manifest=str(manifest_path), synthetic_test_size=20000, fmnist_test_size=10000)
+                 manifest=manifest_path.as_posix())
     if teacher is not None:
+        audit["synthetic_test_size"] = len(test_cache["synthetic"][0])
         audit["synthetic_holdout_sha256"] = hashlib.sha256(Path("data/holdout/synthetic_test.npz").read_bytes()).hexdigest()
-    audit["fashion_mnist_test_md5"] = {k: v for k, v in fmnist.CHECKSUMS.items() if k.startswith("t10k")}
-    Path("analysis/m3_test_audit.json").write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
+    if "fmnist" in test_cache:
+        audit["fmnist_test_size"] = len(test_cache["fmnist"][0])
+        audit["fashion_mnist_test_md5"] = {k: v for k, v in fmnist.CHECKSUMS.items() if k.startswith("t10k")}
+    audit_path.write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
     return audit
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", default="analysis/m3_frozen_runs.json")
+    parser.add_argument("--audit", default=DEFAULT_AUDIT, help="Output path for the evaluation audit JSON")
     args = parser.parse_args(argv)
     if not selection_log_is_committed():
         sys.exit(f"Refusing to open the test sets: commit {SELECTION_LOG} first.")
     try:
-        print(json.dumps(evaluate(args.manifest)))
-    except ValueError as exc:
+        print(json.dumps(evaluate(args.manifest, args.audit)))
+    except (OSError, ValueError) as exc:
         parser.exit(2, str(exc) + "\n")
 
 
