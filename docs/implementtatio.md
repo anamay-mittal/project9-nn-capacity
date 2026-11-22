@@ -66,9 +66,9 @@ python test_eval.py --manifest analysis/m2_frozen_runs.json --audit analysis/m2_
 
 ## 6. Generate Figure F9 and write the report section
 
-- [ ] Implement F9 in `analysis/figures.py`. Plot test excess risk versus width for both fixed budgets and the convergence-check group, with the linear references. Average initialization runs within each data seed before calculating uncertainty across data seeds.
-- [ ] Add a companion table with actual compute, epochs, and the counts and shares of runs that converged, hit the cap, or failed. Identify capped runs in the convergence comparison. Explain any width-ranking changes and the role of the optimizer difference.
-- [ ] Verify the figure and table regenerate from saved result files, then add the findings to the report.
+- [x] Implement F9 with seed-aware uncertainty, iterative linear and ridge references, and cap counts by width for full-batch GD.
+- [x] Add `report/figures/F9_budgets.csv` with actual compute, epochs, stopping counts and shares, and capped seed pairs.
+- [x] Regenerate both outputs from the saved results and record the findings in [the report](../report/08_compute_budgets.md).
 
 ```powershell
 python -m analysis.figures F9
