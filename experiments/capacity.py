@@ -149,6 +149,15 @@ def read_results(root):
     return records
 
 
+def ensure_unscored_final_results(records):
+    """Protect M3's already evaluated choices from accidental reselection."""
+    final = [r for r in records if r["config"]["experiment"] in ("E2.1", "E2.2")
+             or r["config"]["experiment"].startswith(("D1_", "D5_"))]
+    if any(r.get("test") is not None for r in final):
+        raise ValueError("M3 holdout results already exist. Keep the frozen selections; "
+                         "use a separate study checkout/results namespace for a new experiment.")
+
+
 def select_learning_rates(expected, records, *, experiment="M3_pilot"):
     """Require every requested seed/rate attempt; failures invalidate a rate.
 
@@ -282,7 +291,9 @@ def main(argv=None):
             print(f"{len(configs)} configurations written to {path}")
         elif args.command == "select":
             expected = json.loads(Path(args.manifest).read_text(encoding="utf-8"))["configs"]
-            selection = select_learning_rates(expected, read_results(args.results))
+            records = read_results(args.results)
+            ensure_unscored_final_results(records)
+            selection = select_learning_rates(expected, records)
             output = Path(args.output)
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(json.dumps(selection, indent=2, allow_nan=False) + "\n", encoding="utf-8")

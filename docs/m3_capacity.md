@@ -71,7 +71,8 @@ from the exact execution driver above.
 * `report/figures/M3_diagnostic_training.png`: training/gradient traces for M1's F10.
 * `report/figures/M3_diagnoses_test.json`: paired diagnostic evidence and D5 accuracy.
 * `report/m3_summary.json`: full-precision numerical source for the deck.
-* `report/slides/m3_capacity.pptx`: seven editable slides with speaker notes.
+* `report/m3_budget_context.json`: verified M2 context, with paired high-minus-low effects.
+* `report/slides/m3_capacity.pptx`: eight editable slides with speaker notes (seven core slides and one M2 context slide).
 * `analysis/m3_test_audit.json`: the selection-freeze commit and test-data hashes.
 
 The core M3 experiments are complete at the frozen budgets. None of the 72
@@ -84,6 +85,36 @@ via `M3_NODE_MODULES`, `M3_RUNTIME_PYTHON`, and `M3_PRESENTATION_SKILL` and writ
 private validation files under `tmp/m3_deck`. Native chart workbooks use ten
 significant figures to stay within Excel precision; the source JSON retains
 the original float64 values. The deck's charts and diagnosis table are editable.
+
+## Integration with M2's November 22 update
+
+M2's merged study supplies F9, two fixed SGD ceilings, and a separately tuned
+full-batch GD comparison. `analysis/m3_budget_context.py` checks all 114 frozen
+training digests and the complete six-seed design before deriving the report
+context. The GD total of 14 converged runs comprises 8/30 networks and 6/6
+linear fits. M3's original 0/72 convergence result is unchanged.
+
+M2's counter correction charges one full-training gradient per GD epoch because
+the update reuses the previous gradient. SGD still charges two equivalents.
+All 678 historical iterative M3 attempts use SGD and retain the same recorded
+costs under the corrected helper. No original M3 runs were retrained or retuned.
+
+Both M3 selection commands now refuse reselection once final holdout metrics
+exist. To reproduce final outputs, run `python -m analysis.complete_capacity`;
+it reads saved results and leaves selections and raw records unchanged. A new
+training study needs an isolated results/selection namespace or checkout.
+Do not bypass the existing source-fingerprint guard to reuse old attempts as new runs.
+
+The baseline-log update now has an explicit end marker. It also recognizes old
+unbounded M3 sections and preserves M2/M4 sections appended afterward. The
+historical selection log and both studies' freeze manifests remain unchanged.
+
+The deck builder can import the original seven-slide deck through
+`M3_SOURCE_PPTX` and append only the context slide, or rebuild from measured
+JSON when that variable is absent. The import path restores the original chart
+XML, references and genuine workbook bytes after checking that the data and
+formulas are unchanged. The finalizer still checks editable charts, tables,
+geometry and fonts. Use fresh `M3_BUILD_DIR` / `M3_FINAL_PPTX` paths for revisions.
 
 ## Scope and counts
 

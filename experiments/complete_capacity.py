@@ -3,11 +3,13 @@ import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
 import numpy as np
 
 from data import synthetic, fmnist
 from experiments.capacity import (load_spec, pilot_configs, main_configs, diagnostic_configs,
-    write_manifest, read_results, select_learning_rates, update_selection_log, selected_lr)
+    write_manifest, read_results, select_learning_rates, update_selection_log, selected_lr,
+    ensure_unscored_final_results)
 from test_eval import training_digest
 
 ROOT = Path("experiments/generated/m3_complete")
@@ -96,6 +98,41 @@ def final_configs(spec, selection, baseline_selection):
     return networks + baselines + diagnostic_configs(spec, selection, MAIN_EPOCHS, extra_n=20000)
 
 
+def update_baseline_log(choices, count, path="analysis/selection_log.md"):
+    """Update M3's section only, including logs written before its end marker existed."""
+    log = Path(path)
+    text = log.read_text(encoding="utf-8")
+    begin, end = "<!-- M3 baseline choices -->", "<!-- M3 baseline choices end -->"
+    rows = [begin, "## Frozen M3 baseline penalties", "", "| Task | n | Penalty | LR | Mean validation loss |",
+            "|---|---|---|---|---|"]
+    rows += [f"| {c['task']} | {c['n']} | {c['weight_decay']:g} | {c['lr']:g} | {c['mean_val_loss']:.8g} |" for c in choices]
+    rows += ["", f"Frozen {count} final runs. Pilot budget: {PILOT_EPOCHS} epochs; main cap: {MAIN_EPOCHS} epochs.",
+             "Commit this log, both selection files and the frozen-run manifest before test evaluation.", end]
+    block = "\n".join(rows)
+    if begin in text:
+        start = text.index(begin)
+        if end in text[start:]:
+            stop = text.index(end, start) + len(end)
+        else:
+            # The original unbounded M3 block ends at the next owner marker or H2.
+            tail = text[start + len(begin):]
+            boundary = re.search(r"(?m)^<!--|^## ", tail)
+            # Skip our own heading before looking for the next owner's section.
+            if boundary and tail[boundary.start():].startswith("## Frozen M3 baseline penalties"):
+                rest_start = boundary.end()
+                next_boundary = re.search(r"(?m)^<!--|^## ", tail[rest_start:])
+                stop = start + len(begin) + rest_start + next_boundary.start() if next_boundary else len(text)
+            else:
+                stop = start + len(begin) + boundary.start() if boundary else len(text)
+        suffix = text[stop:]
+        if suffix and not suffix.startswith("\n"):
+            suffix = "\n\n" + suffix
+        text = text[:start] + block + (suffix or "\n")
+    else:
+        text = text.rstrip() + "\n\n" + block + "\n"
+    log.write_text(text, encoding="utf-8")
+
+
 def freeze():
     configs = json.loads((ROOT / "final" / "manifest.json").read_text())["configs"]
     from experiments.capacity import config_id
@@ -110,18 +147,8 @@ def freeze():
                    selection_files=["analysis/m3_learning_rates.json", "analysis/m3_baseline_selection.json"],
                    pilot_epochs=PILOT_EPOCHS, max_epochs=MAIN_EPOCHS)
     Path("analysis/m3_frozen_runs.json").write_text(json.dumps(payload, indent=2) + "\n")
-    log = Path("analysis/selection_log.md")
-    text = log.read_text(encoding="utf-8")
-    marker = "<!-- M3 baseline choices -->"
-    if marker in text:
-        text = text[:text.index(marker)].rstrip()
     choices = json.loads(Path("analysis/m3_baseline_selection.json").read_text())["choices"]
-    rows = [marker, "## Frozen M3 baseline penalties", "", "| Task | n | Penalty | LR | Mean validation loss |",
-            "|---|---|---|---|---|"]
-    rows += [f"| {c['task']} | {c['n']} | {c['weight_decay']:g} | {c['lr']:g} | {c['mean_val_loss']:.8g} |" for c in choices]
-    rows += ["", f"Frozen {len(items)} final runs. Pilot budget: {PILOT_EPOCHS} epochs; main cap: {MAIN_EPOCHS} epochs.",
-             "Commit this log, both selection files and the frozen-run manifest before test evaluation."]
-    log.write_text(text + "\n\n" + "\n".join(rows) + "\n", encoding="utf-8")
+    update_baseline_log(choices, len(items))
     print(f"Frozen {len(items)} attempts; commit audit inputs before test_eval.py")
 
 
@@ -138,6 +165,10 @@ def main(argv=None):
             print(write_manifest(configs, ROOT / name, name))
     elif args.stage == "select":
         records = read_results(RESULTS)
+        try:
+            ensure_unscored_final_results(records)
+        except ValueError as exc:
+            parser.error(str(exc))
         selection = select_learning_rates(pilot_configs(spec, PILOT_EPOCHS), records)
         baseline_selection = select_baselines(spec, records)
         for path, value in (("analysis/m3_learning_rates.json", selection),
