@@ -60,6 +60,14 @@ def has_converged(train_losses, grad_norm_now, grad_norm_init,
     return bool(improvement < rel_improvement and grad_norm_now < grad_ratio * grad_norm_init)
 
 
+def training_madds(n, d, k, width, batch_size):
+    """Return the multiply-add costs of initialization and one complete epoch."""
+    per_example = width * (2 * d + 3 * k) if width is not None else 2 * d * k
+    initial = n * per_example
+    # Full-batch updates reuse the previous gradient. Minibatches compute their own.
+    return initial, initial if batch_size is None else 2 * initial
+
+
 def train(params, X, Y, task, activation="tanh", weight_decay=0.0,
           lr=0.03, momentum=0.9, batch_size=64, max_epochs=1000, rng=None,
           stop_on_convergence=True, trainable=None, callback=None, budget_madds=None):
@@ -76,8 +84,8 @@ def train(params, X, Y, task, activation="tanh", weight_decay=0.0,
     """
     n = X.shape[0]
     d, k = X.shape[1], Y.shape[1] if Y.ndim > 1 else 1
-    cost = params["W1"].shape[0] * (2 * d + 3 * k) if "W1" in params else 2 * d * k
-    initial_madds, epoch_madds = n * cost, 2 * n * cost
+    width = params["W1"].shape[0] if "W1" in params else None
+    initial_madds, epoch_madds = training_madds(n, d, k, width, batch_size)
     if budget_madds is not None and budget_madds < initial_madds:
         raise ValueError("Compute budget is smaller than the initial full-training gradient")
     rng = np.random.default_rng() if rng is None else rng

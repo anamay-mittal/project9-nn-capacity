@@ -1,0 +1,78 @@
+{
+  "config": {
+    "activation": "tanh",
+    "init_scale": 1.0,
+    "optimizer": "sgd",
+    "momentum": 0.9,
+    "batch_size": 64,
+    "weight_decay": 0.0,
+    "early_stopping": false,
+    "patience": 20,
+    "rho": 0.0,
+    "random_features": false,
+    "budget_madds": 55040000,
+    "task": "synthetic",
+    "n": 1000,
+    "width": 256,
+    "baseline": "network",
+    "iterative_linear": false,
+    "experiment": "M2_sgd_high",
+    "stopping": "budget",
+    "max_epochs": 2,
+    "lr": 0.01,
+    "data_seed": 0,
+    "init_seed": 0
+  },
+  "git_commit": "5ddbf676d4d2c80e018313fb8e086349d6c02591",
+  "source_fingerprint": "20cefa7636d43bf8adde214bd83601e6629d7c1e61c268379472c637f67df7bc",
+  "data_seed": 0,
+  "init_seed": 0,
+  "status": "ok",
+  "stop_reason": "max_budget",
+  "epochs": 2,
+  "madds": 55040000,
+  "curves": {
+    "val_loss": [
+      0.30155130117768353,
+      0.06707056474783052,
+      0.04582201396768059
+    ],
+    "w1_sqnorm": [
+      37.341059263296884,
+      37.41444473576152,
+      37.32444134481577
+    ],
+    "w2_sqnorm": [
+      1.9050005691187226,
+      1.9407208244676035,
+      1.7738746861656174
+    ],
+    "train_loss": [
+      0.291445084904231,
+      0.06231412772203916,
+      0.043426809278088375
+    ],
+    "grad_norm": [
+      1.1644756353408572,
+      0.3832458613034102,
+      0.15513963123745014
+    ]
+  },
+  "final": {
+    "best_epoch": 2,
+    "fit_epoch": null,
+    "train_loss": 0.043426809278088375,
+    "train_mse": 0.08685361855617675,
+    "train_metric": 0.08685361855617675,
+    "val_loss": 0.04582201396768059,
+    "val_mse": 0.09164402793536118,
+    "val_metric": 0.09164402793536118,
+    "dead_unit_share": null
+  },
+  "test": null,
+  "noise_variance": 0.04797265818158773,
+  "teacher_seed": 2026,
+  "checkpoint": "results\\m2_smoke\\checkpoints\\M2_sgd_high\\dcb04228e2745eb6e9aa.npz",
+  "checkpoint_sha256": "e0548025af95a12eff08b4dc19bb3fdf8505ff4e5f768dc84bac43ffd89ef853",
+  "wall_seconds": 0.10550849999708589
+}

@@ -99,12 +99,20 @@ def test_random_features_freeze_hidden_layer(tmp_path):
         assert not np.array_equal(saved["param_W2"], initial["W2"])
 
 
-def test_budget_counts_updates_and_training_gradient_checks():
+@pytest.mark.parametrize("batch_size,momentum,expected_epochs", [
+    pytest.param(4, 0.9, 2, id="minibatch-sgd"),
+    pytest.param(None, 0.0, 4, id="full-batch-gd"),
+])
+@pytest.mark.parametrize("budget_madds", [1000, 900], ids=["headroom", "exact-fit"])
+def test_budget_counts_updates_and_training_gradient_checks(
+        batch_size, momentum, expected_epochs, budget_madds):
     X, Y = np.ones((10, 3)), np.ones((10, 1))
-    params = init_params(3, 2, 1, rng=np.random.default_rng(0))
-    # 18 MAdds/example, 180 initial, 360 per complete epoch; cap allows 2 epochs.
-    history = train(params, X, Y, "regression", max_epochs=20, budget_madds=1000)
-    assert history["epochs"] == 2
+    rng = np.random.default_rng(0)
+    params = init_params(3, 2, 1, rng=rng)
+    # Each full-dataset gradient costs 10 * 18 MAdds.
+    history = train(params, X, Y, "regression", batch_size=batch_size, momentum=momentum,
+                    max_epochs=20, rng=rng, budget_madds=budget_madds)
+    assert history["epochs"] == expected_epochs
     assert history["madds"] == 900
     assert history["stop_reason"] == "max_budget"
 

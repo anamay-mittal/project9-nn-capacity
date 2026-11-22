@@ -73,3 +73,37 @@ M3 pilot and main budgets are required CLI inputs rather than new locked
 numeric choices. M2's pilot must establish the real maximum compute ceiling;
 main/dense manifests can carry it via `--budget-madds`. See
 [the runbook](m3_capacity.md) for the selection and result-consumer contract.
+
+<!-- M2 compute budgets begin -->
+## M2 compute budgets
+
+Synthetic regression, n = 1,000. Pilot measured 2026-11-22T16:15:32.766374+00:00.
+
+Low ceiling **1,111,808,000 MAdds** and high ceiling **4,414,208,000 MAdds** correspond to 50 and 200 SGD epochs at width 256.
+
+Projected epochs include the initial gradient cost. SGD charges two full-dataset gradient equivalents per epoch. Full-batch GD charges one and can stop earlier if it converges.
+
+| Model | Optimizer | Low epochs | High epochs |
+|---|---|---:|---:|
+| Width 1 | SGD | 12,927 | 51,327 |
+| Width 4 | SGD | 3,231 | 12,831 |
+| Width 16 | SGD | 807 | 3,207 |
+| Width 64 | SGD | 201 | 801 |
+| Width 256 | SGD | 50 | 200 |
+| Iterative linear | SGD | 13,897 | 55,177 |
+| Width 1 | GD | n/a | 102,655 |
+| Width 4 | GD | n/a | 25,663 |
+| Width 16 | GD | n/a | 6,415 |
+| Width 64 | GD | n/a | 1,603 |
+| Width 256 | GD | n/a | 400 |
+| Iterative linear | GD | n/a | 110,354 |
+
+Estimated serial grid time **22.6 minutes** for 6 seed pairs per configuration, including closed-form ridge. The estimate projects from 50- and 200-epoch timings, assumes GD reaches the cap, and excludes separate learning-rate tuning.
+<!-- M2 compute budgets end -->
+
+The two fixed-budget groups use minibatch SGD with the existing M3 validation
+choices. The convergence-check group uses full-batch GD without momentum,
+with learning rates selected on validation loss for each width and the
+iterative linear baseline. Changes in width rankings can reflect the optimizer,
+learning rate, and stopping rule. The iterative linear models and closed-form
+ridge use the same M3-selected penalty.

@@ -142,7 +142,113 @@ def f5_reg_curves():     raise NotImplementedError("M4: F5 train/val curves per 
 def f6_paired_diffs():   raise NotImplementedError("M4: F6 paired test differences")
 def f7_true_vs_random(): raise NotImplementedError("M5: F7 true vs random targets")
 def f8_rho():            raise NotImplementedError("M5: F8 fit time and accuracy vs rho")
-def f9_budgets():        raise NotImplementedError("M2: F9 test error vs width per budget")
+
+
+def _budget_rows(manifest):
+    from collections import defaultdict
+    import json
+    from pathlib import Path
+    from statistics import mean
+
+    from analysis.capacity import summarize
+
+    groups = defaultdict(list)
+    for item in manifest["runs"]:
+        path = Path(item["path"].replace("\\", "/"))
+        record = json.loads(path.read_text(encoding="utf-8"))
+        config = record["config"]
+        groups[config["experiment"], config["width"]].append(record)
+
+    rows = {}
+    for key, records in groups.items():
+        experiment, width = key
+        config = records[0]["config"]
+        successful = [r for r in records if r["status"] == "ok"]
+        capped = [r for r in successful if r["stop_reason"] == "max_budget"]
+        stats = summarize(records, "test", "excess_risk") if successful else {}
+        n_runs = len(records)
+        row = dict(experiment=experiment, optimizer=config["optimizer"], width=width or None,
+                   model="Network" if width else ("Ridge" if experiment == "M2_ridge" else "Iterative linear"),
+                   n=config["n"], lr=config["lr"], weight_decay=config["weight_decay"],
+                   budget_madds=config["budget_madds"], n_runs=n_runs, n_scored=len(successful),
+                   mean_excess_risk=stats.get("mean"), data_seed_sd=stats.get("data_sd"))
+        for field in ("madds", "epochs"):
+            actual = [r[field] for r in records]
+            row.update({f"mean_{field}": mean(actual), f"min_{field}": min(actual), f"max_{field}": max(actual)})
+        counts = dict(converged=sum(r["stop_reason"] == "converged" for r in successful),
+                      capped=len(capped), failed=sum(r["status"] == "failed" for r in records),
+                      diverged=sum(r["status"] == "diverged" for r in records),
+                      closed_form=sum(r["stop_reason"] == "closed_form" for r in successful))
+        for outcome, count in counts.items():
+            row.update({f"{outcome}_count": count, f"{outcome}_share": count / n_runs})
+        row["capped_seed_pairs"] = " ".join(
+            f"{data}:{init}" for data, init in sorted((r["data_seed"], r["init_seed"]) for r in capped)
+        )
+        rows[key] = row
+    return rows
+
+
+def f9_budgets():
+    """Regenerate the M2 excess-risk figure and compute/stop-outcome table."""
+    import csv
+    import json
+    from pathlib import Path
+
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    manifest = json.loads(Path("analysis/m2_frozen_runs.json").read_text(encoding="utf-8"))
+    rows = _budget_rows(manifest)
+    groups = (("M2_sgd_low", "SGD · low budget", "low"),
+              ("M2_sgd_high", "SGD · high budget", "high"),
+              ("M2_gd_convergence", "Full-batch GD · convergence check", "high"))
+    widths = sorted(w for g, w in rows if g == groups[0][0] and w)
+    ridge = rows["M2_ridge", 0]
+    output = Path(FIGURES_DIR)
+    output.mkdir(parents=True, exist_ok=True)
+    table = output / "F9_budgets.csv"
+    with table.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(ridge))
+        writer.writeheader()
+        for experiment, _, _ in groups:
+            writer.writerows(rows[experiment, width] for width in [*widths, 0])
+        writer.writerow(ridge)
+
+    fig, axes = plt.subplots(1, 3, figsize=(12.5, 4.7), sharey=True)
+    for ax, (experiment, title, budget) in zip(axes, groups):
+        network = [rows[experiment, w] for w in widths]
+        means = np.array([r["mean_excess_risk"] for r in network], dtype=float)
+        spread = np.array([r["data_seed_sd"] for r in network], dtype=float)
+        ax.fill_between(widths, means - spread, means + spread, color="#0072B2", alpha=.16)
+        ax.plot(widths, means, "o-", color="#0072B2", lw=2, label="Network mean")
+        for ref, color, style in ((ridge, "#454545", "--"), (rows[experiment, 0], "#D55E00", ":")):
+            if ref["mean_excess_risk"] is not None:
+                ax.axhline(ref["mean_excess_risk"], color=color, ls=style, lw=1.6, label=ref["model"])
+        ax.set_xscale("log", base=4)
+        labels = [str(w) for w in widths]
+        if experiment == "M2_gd_convergence":
+            labels = [f"{w}\n{r['capped_count']}/{r['n_runs']} cap" for w, r in zip(widths, network)]
+        ax.set_xticks(widths, labels)
+        ax.set_title(f"{title}\n{manifest['budget_madds'][budget] / 1e9:.3f} billion MAdds", fontsize=11)
+        ax.grid(axis="y", color="#e1e5eb", linewidth=.7)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].set_ylabel("Test excess risk (MSE minus noise variance)")
+    axes[0].legend(loc="upper left", fontsize=8, frameon=False)
+    fig.suptitle("F9. Test excess risk at fixed compute and with convergence checks", fontsize=14, y=.98)
+    fig.supxlabel("Hidden-layer width", fontsize=10, y=.095)
+    fig.text(.5, .045, f"Synthetic regression, n={ridge['n']:,}. Tanh networks use no weight decay. "
+             f"Linear references use λ={ridge['weight_decay']:g}.", ha="center", fontsize=9)
+    fig.text(.5, .014, "Bands show ±1 sample SD across 3 data-seed means (2 initialization runs per seed). "
+             "GD means include the capped runs.", ha="center", fontsize=9)
+    fig.tight_layout(rect=(0, .10, 1, .90))
+    figure = output / "F9_budgets.png"
+    fig.savefig(figure, dpi=180)
+    plt.close(fig)
+    return figure, table
+
+
 def f10_diagnosis():     raise NotImplementedError("M1: F10 diagnosis panel")
 def f11_threshold():     raise NotImplementedError("M5: F11 m*(n) vs n")
 def f12_ruler():         raise NotImplementedError("M5: F12 test error vs m / m*(n)")

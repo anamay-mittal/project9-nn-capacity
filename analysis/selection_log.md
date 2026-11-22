@@ -61,3 +61,24 @@ Selected at 2026-11-20T12:08:50.076509+00:00; validation only. Commit this log a
 
 Frozen 240 final runs. Pilot budget: 50 epochs; main cap: 1000 epochs.
 Commit this log, both selection files and the frozen-run manifest before test evaluation.
+
+<!-- M2 frozen selections begin -->
+## Frozen M2 budget sweep
+
+Frozen at 2026-11-22T16:34:15.091152+00:00 using training and validation only.
+
+Synthetic regression with n = 1,000 and 6 seed pairs per configuration.
+SGD uses two fixed ceilings of 1,111,808,000 and 4,414,208,000 MAdds. Full-batch GD checks convergence
+under the 4,414,208,000-MAdd ceiling. The linear variants share the M3 penalty 0.01.
+
+| Model | SGD rate (M3) | GD rate | Mean GD validation loss |
+|---|---:|---:|---:|
+| Width 1 | 0.01 | 0.3 | 0.045721913 |
+| Width 4 | 0.03 | 0.3 | 0.049602999 |
+| Width 16 | 0.03 | 0.3 | 0.045824139 |
+| Width 64 | 0.01 | 0.3 | 0.04278863 |
+| Width 256 | 0.01 | 0.3 | 0.040363586 |
+| Iterative linear | 0.03 | 0.03 | 0.041545254 |
+
+Frozen 114 attempts, including closed-form ridge.
+<!-- M2 frozen selections end -->

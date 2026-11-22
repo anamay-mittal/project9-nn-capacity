@@ -1,0 +1,471 @@
+{
+  "created_utc": "2026-11-22T16:34:15.091152+00:00",
+  "runs": [
+    {
+      "path": "results/m2_budgets/M2_sgd_low/123929cee0dde5fdb698.json",
+      "training_sha256": "a86593b8970694df432046e1d1f22078f3028e4bffe591be6f533d38d3830089"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/eee372f6384c9e05b5d2.json",
+      "training_sha256": "6bb68e0b8e7735fa3f442d7e25230870e5ed11bc271d476ac1a8a471c6e08156"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/e22fd9cdedece34d9b53.json",
+      "training_sha256": "4062238a264dfa456229becbce709648a2d6ec4b62d9cbfd1d257a7e03432e6b"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/8630e62e66aa32e835f9.json",
+      "training_sha256": "972b71e99f521903503e25686c3f7946a31b852f5d3eb2980b062b3a80ff6751"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/b38108d2936c7e4b7032.json",
+      "training_sha256": "854cdfac01770463b33f2645c11deba597758820a5cbd875e14e38e9ca61a71f"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/b79b9a11279273600995.json",
+      "training_sha256": "e4d65e6f99e53ccdbd1868ef64630da7c1f5e7070e77e78c10341b93f48c3f5f"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/b11974a653554cd9fb6a.json",
+      "training_sha256": "32f1b87e10b52406f8c1d5817a61b4b8f3ac05c699b0ebb2db90a81e353285c6"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/f523049cd11d1f177e22.json",
+      "training_sha256": "caad798b903091c7c9248a84a4e9ad54a05c6857ceea108d7e4279e6c389a402"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/61794549476709c94d5c.json",
+      "training_sha256": "e8224d46a9e6c6e63bcc260cf18ab7b0185ff1d3ab6786931df7696408662c52"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/46c688d56e301ee6f87d.json",
+      "training_sha256": "93a3167f48b33b0866da9886f450cabbd984eb6673a06c0c0938078535a3c312"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/24df182016e8617b48ed.json",
+      "training_sha256": "f08c9a70bf08e296e1242469f093bf7e62a2e45f6c2ac25f6d981c9f4efbe9e3"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/4843fb0e3c35aaca92e5.json",
+      "training_sha256": "6d74967ce085861f55a2dab76a2b733fcdf569db2db25612683bb2214c700945"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/98e69dee1f4db87a810b.json",
+      "training_sha256": "af94b30b8c6b7855e13fb9b650fb00a73806ac148ddf76c5b3d25d13ef8a2eed"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/03d5f9278cacf7ae9dec.json",
+      "training_sha256": "97ed95727d8263df7fb2c09a0c8e2dac7aaeecdae7151abee1a809d888e7f1a1"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/3f3d6d229c610460b37e.json",
+      "training_sha256": "03e05fea282f49d88f1272572e610c949cdd0ef97454bc0eccb62268020fccf0"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/d014750b4436de28b769.json",
+      "training_sha256": "96e88244dbf6e089f4d166ca23143d4fe2b46594416b32af8134123d537738eb"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/3a6278a068740502be75.json",
+      "training_sha256": "4cd75b77a6b2251cab5f2228447ebcb1aaa815fd8416fede189198749fee208d"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/c2fc2ca13a3962ff6cff.json",
+      "training_sha256": "59faec56293b9c7a44cae76f64dc3ebfa14b7870bbdd7c4c6392b46127d6a9a6"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/b73c73430a22f0d8f8b9.json",
+      "training_sha256": "450ba1959037afd6f557021727d6f32da61dd4609c90b1a8e986f7f13a6c56a6"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/e9fb036cd73b1d342fe2.json",
+      "training_sha256": "f0e5616607231142e9775f922046b2b75e80e8a8b681c102751d5a9ddddbe56e"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/5c79e053d28871f1974d.json",
+      "training_sha256": "b0c6a4f1cd61693348fb51dd197db5e944d4532c37dad5a156430cc47903d745"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/96bf88ee9b88e8140ba5.json",
+      "training_sha256": "c6a0850eca8e30c7d95fbfaae461271ada9601c3c142b2a1a40a4d0e7725ea5c"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/38a6a6065f2bcdd9e42a.json",
+      "training_sha256": "d76d736b253cb3cea7a122ebacb6c9b58404dc0d7f7e2c13b3b27bb08c55df1d"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/d6c582bddeff655c44be.json",
+      "training_sha256": "b82310b8bd55ae2b37f2ee2db44a560c25afba2d36ed97fc27409176a7719d16"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/e3096ef38d2df167ef8e.json",
+      "training_sha256": "d41b3dcf65c9a08fc002d2f4b5c7452907de677a1f9453820a7f689142209739"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/2200a9573dc4f8bd2922.json",
+      "training_sha256": "a64f7e032d8d6b8c0e9a7c3280909e0b3fb011da92b5de093bb56a82a4c8354b"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/685848d2934c08ea74cb.json",
+      "training_sha256": "9245215cb1bf955d17ccfa10384c05a9519429cd7d9475dba1cba02f77f95832"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/d45943c5cedd54db5809.json",
+      "training_sha256": "8aff5f932b8f819c1380c3b6810f4c50fe50cfe4c38f3fae8e98692cd49f09b3"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/97994a039337d3a3d8ab.json",
+      "training_sha256": "b24ca08bf36165545d9bad7be2cc00631df882c0cb5c487b2b5f733f88f859d0"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/4469119f89a07765f8ad.json",
+      "training_sha256": "aebeffdd20b75e6dce5ad87c7136b0a83d42884328fa0d951b298fed8eed1f18"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/ca8e507ff291aebbd198.json",
+      "training_sha256": "e109c1d78539125f610fe5c7b0f7d7d87facf0d731add48eca027445e506ddd9"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/b0c111caceac8fdf1d67.json",
+      "training_sha256": "253caefedea5d0565259d6061c45e8d26f428f99a7385e9433a5071f2f68f12e"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/478e0dcfa6e48fc289c4.json",
+      "training_sha256": "278e3a7550f736f2b50984305a970cdd0b7763eca723100c8545db20496a08ac"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/6f1bf204d9be0de590f8.json",
+      "training_sha256": "4073ffdb4074349b4a703cd530af090298cb5c706a3368762aa99d254bd037e3"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/6cb8d3fc477d0cb9a038.json",
+      "training_sha256": "6b37c6371977627e14433b1ec0ad1551fa837c348345b0f997519c0fd7f6de86"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_low/e00120cb6685b8090f1b.json",
+      "training_sha256": "fb058fc2c725b39525ad7464732e31e5298e60aa5a54fe9f15e98ccbef0b2e78"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/3c1e43011961c1c0f887.json",
+      "training_sha256": "eca74db4d1cbdc7c9a1960a5ddf1f76247cd06dc50f25f4a95270c5fe670c8ac"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/630796d3181bd6be72e3.json",
+      "training_sha256": "c28db2f8b3a5a0ca13a798b487311feed62044e06ab1f79d5231ca2a9cd9fcaa"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/eb1f3c1f5feaaf250f28.json",
+      "training_sha256": "43bd2ceb9cd48e4aac1320da49ce8e6cb8d5b5c365054ac752953191192d7699"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/5fd90a353b1e984077b5.json",
+      "training_sha256": "2e1f64ccc167236693d23b1dba8917a48198571cb2cf2f7f6880bcf771ccbbfa"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/a8c53278a9d90d7735c5.json",
+      "training_sha256": "4ceba9d2b99b2cc043ec0ad313b428b9aceb764b1dec114ab38f25cedd86d538"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/9db30e5238892bdf095f.json",
+      "training_sha256": "d46754d780fec281b1b2b4751a5d4932db35462102c8c8ee6db0b75c5f827594"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/ab3bee855c2d812c29c6.json",
+      "training_sha256": "b22dc5e8a774649fa477cacab5405f903f8e31913bd10b5a21eb0227c9962ce9"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/043b5b6d6a25c9706213.json",
+      "training_sha256": "745e570b20cec17b677b6c2d65693cfaca878d1ac05c4a7bbcbd16df9383352c"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/98354f14c9b0d0d07c16.json",
+      "training_sha256": "cd6769bc80cbefc89500e88235a4472783368102654428446d986fbb5eb0f4f7"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/323607933c50e3f0700a.json",
+      "training_sha256": "1c9fe411bbe3e19af144ed4fef2ec9943160c96a03861150ee5cbe5ce4dda5b4"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/f15e6e6ddad0d8c198c5.json",
+      "training_sha256": "6ce7c9877d1557fef6f9420016c968165662bd57cbfa1a323ed054257dc25f54"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/bd132f035cd1cfc742fd.json",
+      "training_sha256": "d785f60f80ed8131a1c2c619b63b5c6910f195b929ddd542d2223df6d10b1b15"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/62e1e3b043fcf977cbc4.json",
+      "training_sha256": "48011cb248852dff6b79d6083d147862f99ba14d375b05d67401b49cf3770044"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/f946bb57cac13ea65a3e.json",
+      "training_sha256": "955859319ee68dc1d440eb384b9dd36cdef6ee16b5e8da7d9c9bfe85f640184c"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/5faaf751689546fe25a5.json",
+      "training_sha256": "71717c2d87955618572d01ba5ca0e2f0995863db9a1f210d6eacc4c1e517ee74"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/e52a8a1a1b60375e5d74.json",
+      "training_sha256": "fa1095753a3a0f5c91eb8f113da7a38c420bbe4f6d26d356e14c7105b60a5eb6"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/232a0ec638c77876deff.json",
+      "training_sha256": "63f02365d96cc8171dc4bb8f92b8876fcdf6a97c3cfe3f7050b881bc3f0e06b1"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/8e6319b11f294f0090a5.json",
+      "training_sha256": "7521a1beefbf9bee7a744a630f756a1dc98aa4784f769a77ad6e8561a4d2c260"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/6cefa6681e40085f3f7f.json",
+      "training_sha256": "eb9d29fb4a95c90b50b30ab79b5ca4d8af1be3f41f54ba8a89a6023e56bf5fe4"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/d0c318288628a804a989.json",
+      "training_sha256": "1d094dc98ea875bbce4b6d8f7e271c955a5146fec341f766cb26c032297a0670"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/a02acdddf046775008f2.json",
+      "training_sha256": "c01d0164c0f16c1c8dcd86685ad508d37025994fa12eecc49fcd4d4c6285219f"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/4d972302d934a4e7d14e.json",
+      "training_sha256": "396065ad1a0df640b52b90725960202d05f7ec3d8d39128908fe2f255d3d5718"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/bfd11a6932885fc9677a.json",
+      "training_sha256": "a80f9dda6091907ff6cf40d16b8d00717ee560c3c1d9c35e86a885058b3471f1"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/c1b83f4ea32e41803879.json",
+      "training_sha256": "970adb32d0bf55bb0dbd7980b63ee793d902caa18d99691ad06878f0c758d2cf"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/2348aea60f612453ff18.json",
+      "training_sha256": "2549277b7b3bdf180dafe147edf55f5c04880c9ca5b18de5a849ed69b378f94b"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/fbbde03006c40199de43.json",
+      "training_sha256": "8a8dc8494468ccc068ad69eb549261c8a472fe9dd18aa9b40aad1bf8fac0d807"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/d0131be186a30ebe3760.json",
+      "training_sha256": "21dc510c5208e046e5a6dad2ea082e3ee5b58e180bd0b8901465435b9c6bd8b0"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/02b3a24c888986666c82.json",
+      "training_sha256": "1658ca7a90d5c5d09d52aa19f42f61f6f6e4fecc5552e5e2381051bc651ddc66"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/59ee88372594c19acfbb.json",
+      "training_sha256": "a2895428212d5bf548bb0a9efcc4fe6a6613e8037af2d0eff2fbded184545d44"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/eee664340391e685ae89.json",
+      "training_sha256": "fa0fc3b4a4a4e7446071a5648d395a26fa558585d25572da24c5e1685df335b3"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/4594e8ff273c5f5b4040.json",
+      "training_sha256": "f5e79321464066ccbbd5b9284aca7b3b4d0a2ff34550853a29e10134c14360ba"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/c90c633f6519b4c91e31.json",
+      "training_sha256": "114f449d7c9dcdf7d6a5995db3a603dff6edbbc46e3576460d2caf04133eed1d"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/03840db83539d3c8c847.json",
+      "training_sha256": "e16b8f9bf97a73f24d2a619c686288ec6262be0ece6dec8b5248c172f73fd95f"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/1e418f6a0a05a826045c.json",
+      "training_sha256": "7b39a9c8313832276022058f3b3cfa90de7abdaf33b399c17bec744cbc386171"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/363f0433d0755a62b114.json",
+      "training_sha256": "383f5120ac7d9b70c0ccdebecef2dffd8ebacac867c81ad5e79ee6162f24147a"
+    },
+    {
+      "path": "results/m2_budgets/M2_sgd_high/2a2ee25b952ea3cb756c.json",
+      "training_sha256": "5565b253674f2e810ef7b8d03c8edc9d8bbdd87794b70543be0b6d2e3be6bfe9"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/eacbd04e1fa7351f0ce0.json",
+      "training_sha256": "9108df4245c61ff9625546dcb5bbdef46480a2214bcb05eb74193497feef9142"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/014caa9c94f88319db78.json",
+      "training_sha256": "1205bf3e7a5a3caedbeff67a0fcaff4b634e6329e531c3f79ead3c10e2bb0af1"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/91ff6e43c19a0ead4953.json",
+      "training_sha256": "0c8df096e88634a39ed08a925695ce03ff934143b17e7735843212349ef66566"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/a2bb85ca096a4cba8332.json",
+      "training_sha256": "b09495951b2ce5a6a1bb21dd1b95c49b6be91b3e81d3266198730cd0bb3e88ac"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/5560780ff6ab4761c31a.json",
+      "training_sha256": "6863b04277a4ea29e2b6971900771b6e47f5b8244f210b5733217332d23a8463"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/751a5e2d826da9b89a30.json",
+      "training_sha256": "af5cc4fb19f307f9637c8f23c1f64c2ea171f1c76ac04db17ca07e07c6d27a46"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/5cfba44fc89768c7577a.json",
+      "training_sha256": "e14ecc89c4f18f747d2ad07ba8ced5c8e558ab33ca0cb813208c453507fa8888"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/40b80514750352173fb4.json",
+      "training_sha256": "b54872c830d9eb4b5315dab90eb8c7918f70ae40fbfed62f77c9786b0ee61055"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/4e3f9832bf0b882ea736.json",
+      "training_sha256": "0493b4f94f678ce602458e87fd56b9d8367104829bd6917deee239c998a3bf36"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/1443b98dc2fc266e6ecc.json",
+      "training_sha256": "d2fe42a4dac86fcdc39e243af58b9b80ab9c37fe18300a1793744860ed28b83f"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/9935813f4b1c082e6c05.json",
+      "training_sha256": "fd46f65b28e620176e83138805dadc8b734fa48d8ade64afd95a64b89b036b15"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/b28b1840e279016a2cfc.json",
+      "training_sha256": "c36d208a41559e11c9eee38578dbe9e8bb2c95c500be4b812d9523378aa6a1e5"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/d34538263cf028aba0ff.json",
+      "training_sha256": "f643eab96d435d2e3794911e13c9f6af21f1cb889913b9b84bfdee7ad74ce625"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/bb42df43ea9460506ea7.json",
+      "training_sha256": "50a7f6adda170a086d339593ef592d3e1caeee2b83c5f4397384c930382c0131"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/9090caaec6d405df02ac.json",
+      "training_sha256": "2b2b04b765296a7ab2556d0164040e947afff20ecbd7b781b32fea47447d87b1"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/ca3998482c13f717138a.json",
+      "training_sha256": "f2c0e2178696aaefc319ed11c06d583cf8b787237afe85178370cd84bf6a2562"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/78294895047385bc7368.json",
+      "training_sha256": "f0ac66023a9f4506ba9d54d75b82879eed61ae932e21314c51436526481a5f7a"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/7d34beb71a67b2215600.json",
+      "training_sha256": "1d611467e449d45982f987a22014f7a03df7608efbc2f8a4725229031ce3a684"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/448e0a917887e6d143ab.json",
+      "training_sha256": "94ee18bcb375164a059b54f6022fd1975ed49c25301a8d9a92e4bd88f8f3cade"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/705dd7e4dc975ad8f760.json",
+      "training_sha256": "7bc77fa5fe86b566f31f8427e02ee8314139638337026c71d67e41081402ce72"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/4cc99301fdf6d4756623.json",
+      "training_sha256": "a7da92790c41d3f043c709cce600213bc7ef7638a7e74f5c5392e5dcb6546330"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/0efb6c4a619e855cd3af.json",
+      "training_sha256": "a5c49a0e44bae1075097e08a83189f156d5055e6fb27967ced4531c44eeb5d74"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/de99a1b36aed8a2b4be6.json",
+      "training_sha256": "a8f906a6bc53f62766aa31fbdc624073d6f2a0cead97f28199e9519bc4d37f78"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/96b844e34d74626d5f92.json",
+      "training_sha256": "ceea713e864f076808a1c49db2ead08b9922f0fbcfead3aa7b2a4fde4e579d38"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/29476995924b76868873.json",
+      "training_sha256": "a6ac09bede876f40099f7482295878ca9a4ee977bd1978d93692316edc352ba7"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/3a72ef8bcfd509cb4391.json",
+      "training_sha256": "af240f0fde5ac5bc22e5ae2653036bb775ea712f1f832167a81cde5b5387ac1f"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/e3ef056c4c8e0b463f5b.json",
+      "training_sha256": "8ce6cf74e0015a12017b9984d1382e98b673032fc6d0ae273c5f217e0866de34"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/90806db49a5062e9b022.json",
+      "training_sha256": "a0a784dc3d9e18446a8e073e6133754e2d62e5d6dc546aaf588aa83c1d53ebc5"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/a192f533546a05ef012b.json",
+      "training_sha256": "18b77ca1c23f860b2a1152aed8a78c120d7fa6fb8843de4e32cc32cde6315df4"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/21b98f3c15169c1999e8.json",
+      "training_sha256": "6d3edb0ecb3d24a2ee35ad2036831afb58192cc0aced8b4e4cb6dbda81691b3b"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/0b3d17157d739ffa7830.json",
+      "training_sha256": "1fd7eead30c6610aea7e70fb00d928985cdba25c245805f8155228933a1a4056"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/0980e1263470f032c75f.json",
+      "training_sha256": "0c4dd2dc752ca3dbb3444572c090bf1e412d021bf23687d031fa3f64baa85e75"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/12ab0b36055a3ac5ab38.json",
+      "training_sha256": "ca9cba1043c460ff058b6c0792840baef6fe2427eb477e1d3be849613276d1ad"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/c24bc23136a8a912f475.json",
+      "training_sha256": "9c77e18726b1569fe4cdd9710681c264cf71a2d4c6b74bd3502123352fc82b1e"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/d5c50a161fecbef20c0d.json",
+      "training_sha256": "96357c114c68d894f1b358f3c453f18ea5d1b4e7489f7a2f1dcff654df6bb0c5"
+    },
+    {
+      "path": "results/m2_budgets/M2_gd_convergence/65a1c3c2e89e6f4f8d20.json",
+      "training_sha256": "662b2695dda4f626a991c9344fc3cbcc097258a2706ad5b33d624e8095b01dbc"
+    },
+    {
+      "path": "results/m2_budgets/M2_ridge/52761245c00855ba53a0.json",
+      "training_sha256": "c326cdd8fe5762477cf7fa411bb901120b9c595590fb632a10eaad2e504adac2"
+    },
+    {
+      "path": "results/m2_budgets/M2_ridge/8264390d49d1593b8ad1.json",
+      "training_sha256": "535d3bb78c8a945872af7dc41c2c7391ed487d0f266e23c29815968cffe0cd92"
+    },
+    {
+      "path": "results/m2_budgets/M2_ridge/94bbffe277263c6c1cdc.json",
+      "training_sha256": "0806b9d73f5ed463c0b591b150a4405b04399adc6ad0bec319b15d45e28a8db9"
+    },
+    {
+      "path": "results/m2_budgets/M2_ridge/a57c5139af73684fa6ea.json",
+      "training_sha256": "a0cd1ba95da2b62581186809fd21cd14b9eb901f6c471e03b745bddd7ebd2907"
+    },
+    {
+      "path": "results/m2_budgets/M2_ridge/100025e869b80d3e7596.json",
+      "training_sha256": "f8dc31bdd1181ad1b4307c5d8358df8772fcefba09601a394f418d0d53571e4e"
+    },
+    {
+      "path": "results/m2_budgets/M2_ridge/d0d2e2bb61d91d89b0c5.json",
+      "training_sha256": "90ae30a6a6dfa895c48f1e84c75baf5c06c3d65df3b3faaf4f27ca3412569ab1"
+    }
+  ],
+  "budget_madds": {
+    "low": 1111808000,
+    "high": 4414208000
+  },
+  "selection_files": [
+    "docs/design_decisions.md",
+    "analysis/m3_learning_rates.json",
+    "analysis/m3_baseline_selection.json",
+    "analysis/m2_gd_learning_rates.json"
+  ]
+}
