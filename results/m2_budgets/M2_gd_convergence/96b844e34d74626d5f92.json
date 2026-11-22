@@ -8074,10 +8074,20 @@
     "val_metric": 0.10272085420381737,
     "dead_unit_share": null
   },
-  "test": null,
+  "test": {
+    "loss": 0.0561089232898331,
+    "mse": 0.1122178465796662,
+    "metric": 0.1122178465796662,
+    "excess_risk": 0.06424518839807847,
+    "noise_variance": 0.04797265818158773
+  },
   "noise_variance": 0.04797265818158773,
   "teacher_seed": 2026,
   "checkpoint": "results\\m2_budgets\\checkpoints\\M2_gd_convergence\\96b844e34d74626d5f92.npz",
   "checkpoint_sha256": "eb0ef909da55d5876ced17acb55c4594bed7b42ec8c84e4be78418660b5e616e",
-  "wall_seconds": 8.973936700000195
+  "wall_seconds": 8.973936700000195,
+  "test_evaluation": {
+    "freeze_commit": "e32ef993930f1823b2012bb42c7d62e8fe4f9478",
+    "timestamp_utc": "2026-11-22T16:34:48.115914+00:00"
+  }
 }

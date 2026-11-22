@@ -53,11 +53,11 @@ python -m experiments.sweep experiments/generated/m2/full.json --results results
 
 ## 5. Freeze selections and evaluate the holdout
 
-- [ ] Add a `freeze` command that records the final choices in `analysis/selection_log.md` and writes a manifest with training-result digests.
-- [ ] Add an audit path option to `test_eval.py` for the M2 evaluation. Review and commit the frozen manifest, selection log, and any selection files listed in the manifest before running the evaluator.
-- [ ] Confirm successful frozen runs have test excess risk and the M2 audit records the freeze commit and number evaluated.
+- [x] Add a `freeze` command that records the final choices in `analysis/selection_log.md` and writes a manifest with training-result digests.
+- [x] Add an audit path option to `test_eval.py`. Review and commit the freeze inputs before running the evaluator.
+- [x] Verify held-out excess risk for all 114 successful runs and record the freeze commit and evaluated count in `analysis/m2_test_audit.json`.
 
-Planned commands, with the selection commit between them:
+Commands used, with the selection commit between them:
 
 ```powershell
 python -m experiments.budgets freeze
