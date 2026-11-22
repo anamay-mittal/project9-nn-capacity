@@ -149,13 +149,13 @@ def read_results(root):
     return records
 
 
-def select_learning_rates(expected, records):
+def select_learning_rates(expected, records, *, experiment="M3_pilot"):
     """Require every requested seed/rate attempt; failures invalidate a rate.
 
     Test fields are deliberately unused. Average inits within data seeds first,
     then average data seeds. Ties choose the smaller learning rate.
     """
-    if not expected or any(c["experiment"] != "M3_pilot" for c in expected):
+    if not expected or any(c["experiment"] != experiment for c in expected):
         raise ValueError("Selection requires a nonempty pilot manifest")
     expected_by_id = {config_id(c): c for c in expected}
     if len(expected_by_id) != len(expected):

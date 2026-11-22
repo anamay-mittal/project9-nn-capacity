@@ -1,19 +1,32 @@
-"""Time the synthetic M2 runs on training and validation data, then size the budgets."""
+"""Time and plan the synthetic M2 sweeps using training and validation data."""
 import argparse
 from datetime import datetime, timezone
+from itertools import product
 import json
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 
 from data.synthetic import D
-from experiments.capacity import load_spec, selected_lr
+from experiments.capacity import load_spec, read_results, select_learning_rates, selected_lr
 from experiments.run import run
 from nn.optim import training_madds
 
 
 PILOT_PATH = Path("experiments/generated/m2/pilot.json")
 DESIGN_PATH = Path("docs/design_decisions.md")
+GD_SELECTION_PATH = Path("analysis/m2_gd_learning_rates.json")
+BUDGET_START = "<!-- M2 compute budgets begin -->"
+BUDGET_END = "<!-- M2 compute budgets end -->"
 REFERENCE_EPOCHS = (50, 200)
+GD_PILOT = "M2_gd_lr_pilot"
+
+
+def load_m3_choices(n):
+    rates = json.loads(Path("analysis/m3_learning_rates.json").read_text(encoding="utf-8"))
+    baselines = json.loads(Path("analysis/m3_baseline_selection.json").read_text(encoding="utf-8"))
+    linear = next(choice for choice in baselines["choices"] if choice["task"] == "synthetic" and choice["n"] == n)
+    return rates, linear
 
 
 def measure(config, results_dir):
@@ -27,10 +40,8 @@ def measure(config, results_dir):
 
 def pilot():
     spec = load_spec()
-    rates = json.loads(Path("analysis/m3_learning_rates.json").read_text(encoding="utf-8"))
-    baselines = json.loads(Path("analysis/m3_baseline_selection.json").read_text(encoding="utf-8"))
     n = spec["fixed_n"]
-    linear = next(choice for choice in baselines["choices"] if choice["task"] == "synthetic" and choice["n"] == n)
+    rates, linear = load_m3_choices(n)
     base = dict(spec["common"], experiment="M2_timing_pilot", task="synthetic", n=n, stopping="budget",
                 data_seed=spec["data_seeds"][0], init_seed=spec["init_seeds"][0])
     rows = []
@@ -81,6 +92,8 @@ def budget_summary(data, low_epochs, high_epochs):
     lines = [f"Synthetic regression, n = {data['n']:,}. Pilot measured {data['measured_utc']}.", "",
              f"Low ceiling **{low:,} MAdds** and high ceiling **{high:,} MAdds** "
              f"correspond to {low_epochs} and {high_epochs} SGD epochs at width {reference['width']}.", "",
+             "Projected epochs include the initial gradient cost. SGD charges two full-dataset gradient "
+             "equivalents per epoch. Full-batch GD charges one and can stop earlier if it converges.", "",
              "| Model | Optimizer | Low epochs | High epochs |",
              "|---|---|---:|---:|"]
     grid_seconds = data["ridge"]["wall_seconds"]
@@ -99,12 +112,11 @@ def budget_summary(data, low_epochs, high_epochs):
 
 
 def record_budgets(summary):
-    start, end = "<!-- M2 compute budgets begin -->", "<!-- M2 compute budgets end -->"
     text = DESIGN_PATH.read_text(encoding="utf-8")
-    block = f"{start}\n## M2 compute budgets\n\n{summary}\n{end}"
-    before, marker, rest = text.partition(start)
+    block = f"{BUDGET_START}\n## M2 compute budgets\n\n{summary}\n{BUDGET_END}"
+    before, marker, rest = text.partition(BUDGET_START)
     if marker:
-        _, marker, after = rest.partition(end)
+        _, marker, after = rest.partition(BUDGET_END)
         if not marker:
             raise ValueError(f"Missing M2 budget end marker in {DESIGN_PATH}")
         updated = before + block + after
@@ -113,10 +125,119 @@ def record_budgets(summary):
     DESIGN_PATH.write_text(updated, encoding="utf-8")
 
 
+def recorded_ceilings():
+    text = DESIGN_PATH.read_text(encoding="utf-8")
+    block, end, _ = text.partition(BUDGET_START)[2].partition(BUDGET_END)
+    match = re.search(r"Low ceiling \*\*([\d,]+) MAdds\*\* and high ceiling \*\*([\d,]+) MAdds\*\*", block)
+    if not end or match is None:
+        raise ValueError("Record the chosen ceilings first with python -m experiments.budgets estimate --record")
+    low, high = (int(value.replace(",", "")) for value in match.groups())
+    if not 0 < low < high:
+        raise ValueError("Recorded ceilings must satisfy 0 < low < high")
+    return low, high
+
+
+def model_configs(spec, linear):
+    base = dict(spec["common"], task="synthetic", n=spec["fixed_n"])
+    networks = [dict(base, width=width, baseline="network", iterative_linear=False)
+                for width in sorted(spec["widths"])]
+    # Width 0 identifies the linear model for the shared LR selector.
+    return networks + [dict(base, width=0, baseline="linear", iterative_linear=True,
+                            weight_decay=linear["weight_decay"])]
+
+
+def compute_cost(config):
+    batch_size = None if config["optimizer"] == "gd" else config["batch_size"]
+    return training_madds(config["n"], D, 1, config["width"] or None, batch_size)
+
+
+def budget_config(model, experiment, optimizer, stopping, ceiling):
+    config = dict(model, experiment=experiment, optimizer=optimizer, stopping=stopping, budget_madds=ceiling)
+    if optimizer == "gd":
+        config.update(batch_size=None, momentum=0.0)
+    initial, per_epoch = compute_cost(config)
+    max_epochs = (ceiling - initial) // per_epoch
+    if max_epochs < 1:
+        raise ValueError(f"Budget {ceiling:,} cannot cover one {optimizer} epoch at width {config['width']}")
+    return dict(config, max_epochs=max_epochs)
+
+
+def tune_gd(models, high, rates, seeds, results_dir):
+    configs = [budget_config(model, GD_PILOT, "gd", "budget", high) for model in models]
+    epochs = min(REFERENCE_EPOCHS[-1], *(config["max_epochs"] for config in configs))
+    trials = []
+    for config, lr in product(configs, rates):
+        model = f"width {config['width']}" if config["width"] else "iterative linear"
+        print(f"GD tuning {model}, lr={lr:g}, {epochs} epochs x {len(seeds)} seed pairs", flush=True)
+        for data_seed, init_seed in seeds:
+            trial = dict(config, lr=lr, max_epochs=epochs, data_seed=data_seed, init_seed=init_seed)
+            result = run(trial, results_dir)
+            if result["status"] == "failed":
+                raise ValueError(f"GD pilot failed: {result.get('error', trial)}")
+            if result["test"] is not None:
+                raise ValueError("GD learning-rate tuning requires validation-only results")
+            trials.append(trial)
+    return select_learning_rates(trials, read_results(results_dir), experiment=GD_PILOT)
+
+
+def sweep_configs(models, low, high, sgd_rates, gd_rates, linear):
+    cells = []
+    groups = (("M2_sgd_low", "sgd", "budget", low), ("M2_sgd_high", "sgd", "budget", high),
+              ("M2_gd_convergence", "gd", "convergence", high))
+    for experiment, optimizer, stopping, ceiling in groups:
+        for model in models:
+            width = model["width"]
+            if optimizer == "gd":
+                lr = selected_lr(gd_rates, "synthetic", width)
+            else:
+                lr = selected_lr(sgd_rates, "synthetic", width) if width else linear["lr"]
+            cells.append(dict(budget_config(model, experiment, optimizer, stopping, ceiling), lr=lr))
+    cells.append(dict(models[-1], experiment="M2_ridge", optimizer="closed_form", stopping="budget",
+                      budget_madds=None, iterative_linear=False, max_epochs=1, lr=linear["lr"]))
+    return cells
+
+
+def smoke_configs(cells, widths, seed):
+    sample = {("M2_sgd_low", min(widths)), ("M2_sgd_high", max(widths)), ("M2_sgd_high", 0),
+              ("M2_gd_convergence", max(widths)), ("M2_gd_convergence", 0), ("M2_ridge", 0)}
+    configs = []
+    for cell in cells:
+        if (cell["experiment"], cell["width"]) not in sample:
+            continue
+        config = dict(cell, data_seed=seed[0], init_seed=seed[1])
+        if config["budget_madds"] is not None:
+            initial, per_epoch = compute_cost(config)
+            config["budget_madds"] = min(config["budget_madds"], initial + 2 * per_epoch)
+            config["max_epochs"] = min(config["max_epochs"], 2)
+        configs.append(config)
+    return configs
+
+
+def plan():
+    low, high = recorded_ceilings()
+    spec = load_spec()
+    sgd_rates, linear = load_m3_choices(spec["fixed_n"])
+    models = model_configs(spec, linear)
+    seeds = list(product(spec["data_seeds"], spec["init_seeds"]))
+    output = PILOT_PATH.parent
+    gd_rates = tune_gd(models, high, spec["learning_rates"], seeds, output / "gd_tuning")
+    cells = sweep_configs(models, low, high, sgd_rates, gd_rates, linear)
+    full = [dict(cell, data_seed=data_seed, init_seed=init_seed)
+            for cell, (data_seed, init_seed) in product(cells, seeds)]
+    smoke = smoke_configs(cells, spec["widths"], seeds[0])
+    GD_SELECTION_PATH.write_text(json.dumps(gd_rates, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print(f"Saved GD learning rates to {GD_SELECTION_PATH}")
+    for stage, configs in (("smoke", smoke), ("full", full)):
+        path = output / f"{stage}.json"
+        path.write_text(json.dumps(dict(stage=stage, configs=configs), indent=2) + "\n", encoding="utf-8")
+        print(f"Saved {len(configs)} runs to {path}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("pilot", help="Measure training and validation timing and print candidate ceilings")
+    commands.add_parser("plan", help="Tune GD on validation loss and write sweep manifests")
     estimate = commands.add_parser("estimate", help="Review ceilings using the saved timing pilot")
     estimate.add_argument("--low-epochs", type=int, default=REFERENCE_EPOCHS[0])
     estimate.add_argument("--high-epochs", type=int, default=REFERENCE_EPOCHS[1])
@@ -124,6 +245,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command == "pilot":
         print(budget_summary(pilot(), *REFERENCE_EPOCHS))
+        return
+    if args.command == "plan":
+        try:
+            plan()
+        except ValueError as exc:
+            parser.error(str(exc))
         return
     if not 0 < args.low_epochs < args.high_epochs:
         estimate.error("Require 0 < low epochs < high epochs")

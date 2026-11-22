@@ -28,12 +28,12 @@ python -m experiments.budgets estimate --record
 
 ## 3. Generate the sweep configs
 
-- [ ] Build two fixed-budget SGD groups and one convergence-check group using full-batch GD with the larger ceiling. Use the same training split, network widths, and 3 data seeds × 2 initialization seeds in each group.
-- [ ] Reuse M3's validation-selected learning rates for matching SGD configs. Choose full-batch GD learning rates on validation data. Record the optimizer difference when interpreting the two views.
-- [ ] Add the iterative linear baseline at each matching compute ceiling and the closed-form ridge reference. Choose a maximum epoch count from each model's cost so the common compute ceiling governs fixed-budget runs.
-- [ ] Write a smoke manifest and a full manifest for the existing `experiments.sweep` runner.
+- [x] Build two fixed-budget SGD groups and one convergence-check group using full-batch GD with the larger ceiling. Use the same training split, network widths, and 3 data seeds × 2 initialization seeds in each group.
+- [x] Reuse M3's validation-selected SGD rates. For GD, compare the five rates in the project config for 200 epochs, or fewer if the high ceiling requires it. Select the lowest final validation loss, averaging initialization seeds within each data seed first. Save the trials and choices to `analysis/m2_gd_learning_rates.json`.
+- [x] Include iterative linear runs at both SGD ceilings and the high GD ceiling, plus the closed-form ridge reference. Derive each epoch limit from the model's cost and budget after the initial gradient.
+- [ ] Run the planner. Expect six smoke configs and 114 full configs. The smoke configs use one seed pair and at most two iterative epochs per config.
 
-Planned command:
+Run from the repository root. The planner runs GD tuning before writing `experiments/generated/m2/smoke.json` and `experiments/generated/m2/full.json`.
 
 ```powershell
 python -m experiments.budgets plan
@@ -44,7 +44,7 @@ python -m experiments.budgets plan
 - [ ] Run the smoke manifest first. Check a narrow network, a wide network, and the iterative linear baseline. Inspect their JSON records and checkpoints. Verify `madds` is within the cap, the stop reason is correct, and `test` is `null`.
 - [ ] Run the full manifest in a fresh M2 results directory. Check that every scheduled seed pair has a result. Retain failed and diverged attempts for the summary.
 
-Planned commands and manifest paths:
+Commands to run after the planner:
 
 ```powershell
 python -m experiments.sweep experiments/generated/m2/smoke.json --results results/m2_smoke
