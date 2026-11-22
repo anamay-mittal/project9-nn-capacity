@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
 
 const workspaceDir = process.cwd();
 const moduleRoot = process.env.M3_NODE_MODULES;
@@ -12,13 +13,21 @@ if (!moduleRoot || !SKILL_DIR || !process.env.M3_RUNTIME_PYTHON) {
 }
 const require = createRequire(path.join(moduleRoot, '__entry__.js'));
 process.env.RUNTIME_NODE_MODULES ??= moduleRoot;
-const {Presentation, PresentationFile} = await import(pathToFileURL(require.resolve('@oai/artifact-tool')).href);
+const {Presentation, PresentationFile, FileBlob} = await import(pathToFileURL(require.resolve('@oai/artifact-tool')).href);
 const {finalizePresentation, applyPresentationChartFont} = await import(pathToFileURL(path.join(SKILL_DIR,'container_tools/artifact_tool_utils.mjs')).href);
 const data = JSON.parse(await fs.readFile(process.env.M3_SUMMARY_PATH || 'report/m3_summary.json','utf8'));
 const build = path.resolve(process.env.M3_BUILD_DIR || path.join(workspaceDir,'tmp/m3_deck'));
 await fs.mkdir(build,{recursive:true});
 await fs.mkdir('report/slides',{recursive:true});
-const presentation = Presentation.create({slideSize:{width:1280,height:720}});
+const sourcePath = process.env.M3_SOURCE_PPTX;
+const presentation = sourcePath ? await PresentationFile.importPptx(await FileBlob.load(sourcePath)) : Presentation.create({slideSize:{width:1280,height:720}});
+if(sourcePath){
+  if(presentation.slides.items.length!==7)throw new Error('Append mode expects the original seven-slide M3 deck; omit M3_SOURCE_PPTX for a full rebuild.');
+  for(const [index,slide] of presentation.slides.items.entries()){
+    const png=await presentation.export({slide,format:'png',scale:1});
+    await fs.writeFile(path.join(build,`before-slide-${index+1}.png`),new Uint8Array(await png.arrayBuffer()));
+  }
+}
 const color={ink:'#182D25',sub:'#40544A',green:'#377657',blue:'#2C64B6',orange:'#C07B32',paper:'#F7F7F3',grid:'#D5DDD8'};
 function text(slide,value,x,y,w,h,size=28,bold=false,fill=color.ink){
   const shape=slide.shapes.add({geometry:'textbox',position:{left:x,top:y,width:w,height:h},fill:'none',line:{fill:'none',width:0}});
@@ -43,6 +52,7 @@ function chart(s,categories,seriesData,yTitle,{percent=false}={}){
       textStyle:{typeface:'Arial',fontSize:19},majorGridlines:{fill:color.grid,width:1},...(percent?{min:0,max:1}: {})}});
   applyPresentationChartFont(c,{fontFamily:'Arial'});return c;
 }
+if(!sourcePath){
 const cover=page('Neural Network Capacity');
 text(cover,'and Generalization',64,105,1150,78,42,true);
 text(cover,'Project 9 · M3',68,207,1130,65,30,true,color.green);
@@ -111,6 +121,22 @@ for(const value of data.takeaways.slice(0,3)){text(limits,value,72,y,1110,94,28)
 text(limits,data.takeaways[3],72,527,1110,106,26,true,color.green);
 footer(limits,'3 independent data samples · 50-epoch tuning horizon · random-features rates reused · no raw-pixel sensitivity run');
 note(limits,'Conclude with the measured findings rather than a universal claim about width. Main comparisons are conditioned on the optimizer and finite budgets. H2 remains dependent on M5’s measured memorization thresholds. The complete results and all failed attempts are retained in the repository.');
+}
+
+if(data.m2_budget_context){
+  const context=data.m2_budget_context;
+  const budget=page('Compute budget context from M2','Synthetic n = 1,000 · test excess risk = MSE minus the same noise variance');
+  const values=[['Width','Low SGD','High SGD','GD (all runs)','GD converged'],...context.rows.map(row=>[
+    String(row.width),row.M2_sgd_low.mean.toFixed(5),row.M2_sgd_high.mean.toFixed(5),
+    row.M2_gd_convergence.mean.toFixed(5),`${row.gd_converged}/6`])];
+  const table=budget.tables.add({rows:values.length,columns:5,left:72,top:194,width:1136,height:330,
+    columnWidths:[130,240,240,260,266],values});
+  table.cells.block({row:0,column:0,rowCount:values.length,columnCount:5}).assign({textStyle:{fontFamily:'Arial',fontSize:25,color:color.ink},margins:{left:12,right:12,top:10,bottom:10}});
+  table.cells.block({row:0,column:0,rowCount:1,columnCount:5}).assign({fill:'#DEE9E1',textStyle:{fontFamily:'Arial',fontSize:25,bold:true,color:color.ink}});
+  text(budget,`${context.gd_network_converged}/30 GD networks converged; all 6 linear GD fits converged.\nThis does not establish convergence of M3’s original SGD runs.`,72,550,1136,80,27,true,color.green);
+  footer(budget,`Low / high ceilings: ${(context.ceilings.low/1e9).toFixed(3)} / ${(context.ceilings.high/1e9).toFixed(3)} billion MAdds. GD also changes rate, momentum and stopping; its means include capped runs.`);
+  note(budget,'Source: report/08_compute_budgets.md, analysis/m2_frozen_runs.json and analysis/m2_test_audit.json. M2 freeze commit: '+context.freeze_commit+'. This separate study has 114 evaluated models, each training digest checked for the context table. The 14/36 GD total comprises 8/30 networks and 6/6 linear models. At width 64, more SGD compute reduced training MSE from '+context.width64_train_mse_change.before.toFixed(5)+' to '+context.width64_train_mse_change.after.toFixed(5)+', while test excess risk increased from '+context.width64_test_excess_risk_change.before.toFixed(5)+' to '+context.width64_test_excess_risk_change.after.toFixed(5)+'. This supports distinguishing training progress from generalization. Do not pool these results with M3 or describe the GD/SGD difference as an isolated compute effect.');
+}
 
 for(const [index,slide] of presentation.slides.items.entries()){
   const png=await presentation.export({slide,format:'png',scale:1});
@@ -118,15 +144,22 @@ for(const [index,slide] of presentation.slides.items.entries()){
 }
 const candidatePath=path.join(build,'candidate.pptx');
 await(await PresentationFile.exportPptx(presentation)).save(candidatePath);
+let validatedCandidate=candidatePath;
+if(sourcePath){
+  validatedCandidate=path.join(build,'candidate-with-source-workbooks.pptx');
+  execFileSync(process.env.M3_RUNTIME_PYTHON,[path.join(workspaceDir,'report/restore_m3_chart_sources.py'),
+    sourcePath,candidatePath,validatedCandidate],{stdio:'inherit'});
+}
 const finalPath=path.resolve(process.env.M3_FINAL_PPTX || path.join(workspaceDir,'report/slides/m3_capacity.pptx'));
 await fs.mkdir(path.dirname(finalPath),{recursive:true});
 const receiptPath=path.join(build,'validation.json');
-const result=await finalizePresentation({workspaceDir,candidatePath,finalPath,
+const result=await finalizePresentation({workspaceDir,candidatePath:validatedCandidate,finalPath,
   pythonExecutable:process.env.M3_RUNTIME_PYTHON,
   integrityValidatorPath:path.join(SKILL_DIR,'container_tools/inspect_presentation_package_integrity.py'),
   layoutValidatorPath:path.join(SKILL_DIR,'container_tools/inspect_presentation_layout_geometry.py'),
-  layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--validate-heading-fit','--require-native-table-slide','6'],
-  explicitTotalSlideCount:7,requiredNativeTableOwnerSlides:[6],requiredNativeChartOwnerSlides:[3,4,5],
+  layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--validate-heading-fit',
+    ...(data.m2_budget_context?[6,8]:[6]).flatMap(n=>['--require-native-table-slide',String(n)])],
+  explicitTotalSlideCount:presentation.slides.items.length,requiredNativeTableOwnerSlides:data.m2_budget_context?[6,8]:[6],requiredNativeChartOwnerSlides:[3,4,5],
   materializeLiteralChartWorkbooks:true,verifyArtifactToolImport:true,
   fontPolicy:{basis:'design',families:['Arial']},receiptPath});
 console.log(JSON.stringify(result,null,2));

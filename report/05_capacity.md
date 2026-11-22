@@ -125,6 +125,48 @@ Stochastic training can retain a small training loss without meeting the strict
 full-gradient threshold. A capped model's remaining error may reflect optimization;
 low training loss alone cannot rule that out. Failures are retained in the raw results.
 
+
+## Relation to M2's completed compute study
+
+[M2's report](08_compute_budgets.md) and [F9](figures/F9_budgets.png) provide a
+separate frozen study at synthetic n=1000. The following values all use test
+excess risk, which subtracts the same noise variance. M3's column retains its
+1000-epoch safety cap and wider MAdd ceiling; it is not an equal-spent-compute
+comparison with either M2 column.
+
+| Width | M3 capped SGD | M2 low SGD | M2 high SGD | M2 GD (all runs) | GD converged |
+|---|---|---|---|---|---|
+| 1 | 0.03947 | 0.03967 | 0.03930 | 0.03895 | 2/6 |
+| 4 | 0.03495 | 0.03419 | 0.03478 | 0.03408 | 6/6 |
+| 16 | 0.07369 | 0.06933 | 0.09097 | 0.06163 | 0/6 |
+| 64 | 0.12731 | 0.04605 | 0.11124 | 0.06098 | 0/6 |
+| 256 | 0.09561 | 0.03475 | 0.03471 | 0.03290 | 0/6 |
+
+M2's low and high ceilings are 1,111,808,000 and
+4,414,208,000 training MAdds. At width 64, moving from
+201 to 801 SGD epochs lowered mean training MSE from 0.03055
+to 0.00584, while mean test excess risk rose from
+0.04605 to 0.11124. The paired high-minus-low
+test-risk difference is 0.06519, with exploratory 95% t interval
+[0.02692, 0.10346] across three data-seed
+means. This provides a controlled example of better training fit with worse
+generalization under the same SGD learning rate. It does not select a new budget
+for M3 using the test set.
+
+Full-batch GD converged for 8/30 network
+runs and 6/6 iterative linear runs. The
+14/36 total therefore includes linear models. All six width-4 GD runs converged,
+while all GD runs at widths 16, 64 and 256 hit the cap. These results do not
+retroactively establish convergence of M3's original 0/72 SGD runs. GD also
+changes batching, momentum, validation-selected rate and stopping, so the
+GD-versus-SGD difference cannot isolate extra optimization time alone.
+
+The integration checks every M2 training digest before using its saved test
+metrics. M2's own freeze commit is **e32ef993930f1823b2012bb42c7d62e8fe4f9478**; the
+M3 freeze and its original metrics remain unchanged. These are exploratory
+cross-study descriptions, not pooled replications or new hyperparameter choices.
+
+
 ## D1 and D5 evidence for section 8
 
 D1 compares synthetic n=10000, m=4 with m=16 and 32, a tenfold step control and

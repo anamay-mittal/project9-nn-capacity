@@ -112,8 +112,59 @@ def main():
     noise = next(r["noise_variance"] for r in final if r["config"]["task"] == "synthetic")
     audit = json.loads(Path("analysis/m3_test_audit.json").read_text())
     status = Counter(r["status"] for r in records)
+    budget_context, budget_text = None, ""
+    if Path("analysis/m2_frozen_runs.json").exists():
+        from analysis.m3_budget_context import load_context
+        budget_context = load_context()
+        Path("report/m3_budget_context.json").write_text(json.dumps(budget_context, indent=2) + "\n", encoding="utf-8")
+        budget_rows = []
+        for row in budget_context["rows"]:
+            own = next(p for p in width_data["synthetic"]["network"] if p["width"] == row["width"])
+            budget_rows.append([row["width"], f"{own['test']['mean'] - noise:.5f}",
+                                f"{row['M2_sgd_low']['mean']:.5f}", f"{row['M2_sgd_high']['mean']:.5f}",
+                                f"{row['M2_gd_convergence']['mean']:.5f}", f"{row['gd_converged']}/6"])
+        train_change = budget_context["width64_train_mse_change"]
+        test_change = budget_context["width64_test_excess_risk_change"]
+        budget_text = f"""
+
+## Relation to M2's completed compute study
+
+[M2's report](08_compute_budgets.md) and [F9](figures/F9_budgets.png) provide a
+separate frozen study at synthetic n=1000. The following values all use test
+excess risk, which subtracts the same noise variance. M3's column retains its
+1000-epoch safety cap and wider MAdd ceiling; it is not an equal-spent-compute
+comparison with either M2 column.
+
+""" + table(["Width", "M3 capped SGD", "M2 low SGD", "M2 high SGD", "M2 GD (all runs)", "GD converged"], budget_rows) + f"""
+
+M2's low and high ceilings are {budget_context['ceilings']['low']:,} and
+{budget_context['ceilings']['high']:,} training MAdds. At width 64, moving from
+201 to 801 SGD epochs lowered mean training MSE from {train_change['before']:.5f}
+to {train_change['after']:.5f}, while mean test excess risk rose from
+{test_change['before']:.5f} to {test_change['after']:.5f}. The paired high-minus-low
+test-risk difference is {test_change['mean']:.5f}, with exploratory 95% t interval
+[{test_change['ci95'][0]:.5f}, {test_change['ci95'][1]:.5f}] across three data-seed
+means. This provides a controlled example of better training fit with worse
+generalization under the same SGD learning rate. It does not select a new budget
+for M3 using the test set.
+
+Full-batch GD converged for {budget_context['gd_network_converged']}/30 network
+runs and {budget_context['gd_linear_converged']}/6 iterative linear runs. The
+14/36 total therefore includes linear models. All six width-4 GD runs converged,
+while all GD runs at widths 16, 64 and 256 hit the cap. These results do not
+retroactively establish convergence of M3's original 0/72 SGD runs. GD also
+changes batching, momentum, validation-selected rate and stopping, so the
+GD-versus-SGD difference cannot isolate extra optimization time alone.
+
+The integration checks every M2 training digest before using its saved test
+metrics. M2's own freeze commit is **{budget_context['freeze_commit']}**; the
+M3 freeze and its original metrics remain unchanged. These are exploratory
+cross-study descriptions, not pooled replications or new hyperparameter choices.
+"""
     payload = dict(width=width_data, learning=learning, diagnoses=diagnostic, noise_variance=noise,
                    status_counts=dict(status), total_attempts=len(records), audit=audit)
+    if budget_context is not None:
+        payload["m2_budget_context"] = budget_context
     Path("report/m3_summary.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     best_s = min(width_data["synthetic"]["network"], key=lambda p: p["test"]["mean"])
     best_f = max(width_data["fmnist"]["network"], key=lambda p: p["test"]["mean"])
@@ -207,6 +258,7 @@ initialization SD and counts are in the companion CSVs.
 Stochastic training can retain a small training loss without meeting the strict
 full-gradient threshold. A capped model's remaining error may reflect optimization;
 low training loss alone cannot rule that out. Failures are retained in the raw results.
+""" + budget_text + """
 
 ## D1 and D5 evidence for section 8
 

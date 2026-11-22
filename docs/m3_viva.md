@@ -162,6 +162,13 @@ output, $mk$ for the output-weight gradient, $mk$ for propagating the hidden
 error, and $md$ for the first-layer gradient. Initial and per-epoch full-gradient
 checks also count; validation and scalar operations are excluded from this proxy.
 
+For $n$ training examples, write $C=nm(2d+3k)$ for one full-data
+forward/backward pass. After $E$ epochs, SGD uses $C(1+2E)$: one initial
+check, then one training pass and one full-gradient check per epoch. Full-batch
+GD reuses the gradient from the preceding check, so it uses $C(1+E)$.
+M2 corrected this GD accounting. M3 uses SGD, and all 678 historical iterative
+M3 attempts retain the same recorded compute under the corrected counter.
+
 Equal epoch caps do not imply equal compute, because width and n affect cost.
 Our Part 2 results have both an epoch cap and a task-specific MAdd ceiling.
 They do not establish an equal-spent-compute ranking for all widths.
@@ -229,3 +236,31 @@ The study contains 792 retained attempts: 360 network pilot, 192 baseline pilot
 and 240 final attempts. One network pilot diverged and remains in the evidence;
 all final attempts completed without training failures. Test evaluation followed
 the committed selection freeze recorded in `analysis/m3_test_audit.json`.
+
+## How M2's completed study changes your explanation
+
+M2 adds a separate frozen study of 114 evaluated models at synthetic $n=1000$.
+Your original M3 selections, test results and convergence counts stay unchanged.
+The comparison table and its verified source are in `report/m3_budget_context.json`
+and the final slide of `report/slides/m3_capacity.pptx`.
+
+**Does more compute necessarily improve generalization?** At width 64, M2's
+low/high SGD budgets allowed 201 and 801 epochs with the same learning rate
+and seed pairs. Mean training MSE fell from 0.03055 to 0.00584, while mean
+test excess risk rose from 0.04605 to 0.11124. The paired high-minus-low
+test-risk difference was 0.06519, with 95% CI [0.02692, 0.10346]. Here extra
+training improved fit while worsening generalization. This finding concerns
+that width, dataset and pair of budgets.
+
+**Did M2 solve the convergence issue?** Its full-batch GD runs met the strict
+rule for 8 of 30 networks and all 6 linear models: 14 of 36 fits in total.
+All six width-4 GD networks converged. This provides useful evidence about
+optimization, but it does not establish convergence of M3's original SGD runs,
+whose main-network count remains 0 of 72. GD also changes learning rate,
+momentum and stopping policy, so its comparison with SGD cannot isolate
+training time alone. The GD risk means include capped runs.
+
+**What can you say about H2 now?** The optional dense sweep still needs M5's
+measured memorization-threshold brackets. M5 has not published those results
+in the updated repository. Keep H2 pending until those measurements exist,
+then preregister a fresh design before evaluating its held-out results.
