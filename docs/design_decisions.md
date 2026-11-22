@@ -73,3 +73,19 @@ M3 pilot and main budgets are required CLI inputs rather than new locked
 numeric choices. M2's pilot must establish the real maximum compute ceiling;
 main/dense manifests can carry it via `--budget-madds`. See
 [the runbook](m3_capacity.md) for the selection and result-consumer contract.
+
+<!-- M2 compute budgets begin -->
+## M2 compute budgets
+
+The timing pilot will compare candidate ceilings corresponding to 50 and 200
+minibatch SGD epochs at width 256 on synthetic regression with `n = 1,000`.
+The SGD candidates include the initial gradient and two full-dataset gradient
+equivalents per epoch. Full-batch GD uses one equivalent per epoch because it
+reuses the previous gradient for the update.
+
+Run `python -m experiments.budgets pilot` to measure timings and see projected
+epochs and total sweep time. After reviewing the estimate, run
+`python -m experiments.budgets estimate --record` to replace this section with
+the chosen ceilings and projections. Pass `--low-epochs` and `--high-epochs`
+to review or record different ceilings.
+<!-- M2 compute budgets end -->

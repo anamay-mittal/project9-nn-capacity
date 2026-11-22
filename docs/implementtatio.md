@@ -1,0 +1,75 @@
+# M2 implementation plan
+
+Work on `M2-anshul`. The experiment asks how network width affects test error when every model gets the same compute budget, and whether those rankings change when we check for convergence. See [the project plan](project_plan.pdf), §§7, 10 and 11.
+
+Run commands from the repository root in PowerShell. **Anshul runs the scripts and tests.** Commands labeled planned become available as we implement each step.
+
+## 1. Fix and verify the compute counter
+
+- [ ] Update `nn/optim.py` to count the matrix products used by the training updates and full-training gradient checks. Include the initial gradient calculation. Minibatch SGD uses two full-dataset equivalents per complete epoch. Full-batch GD uses one because it reuses the previous gradient for the update.
+- [ ] Extend the existing budget test. For 10 examples at 18 multiply-adds per example and a cap of 1,000, SGD should finish 2 epochs at 900 multiply-adds and full-batch GD should finish 4 epochs at 900. Also verify that a budget exactly equal to the next epoch's cost plus the cost already spent permits that epoch.
+
+```powershell
+python -m pytest -q tests/test_infrastructure.py -k budget
+python -m pytest -q
+```
+
+## 2. Run the timing pilot and choose two budgets
+
+- [x] Add a validation-only `pilot` command to `experiments/budgets.py`. It records 50- and 200-epoch timings and measured multiply-adds for widths `1, 4, 16, 64, 256` and for the iterative linear model under both SGD and full-batch GD. The GD timings use the saved M3 rates provisionally. GD learning-rate selection belongs to Step 3.
+- [ ] Run the pilot and review the projected epochs and serial runtime for the sweep. If the default candidates are too expensive, use `estimate` with `--low-epochs` and `--high-epochs` to try smaller reference workloads without rerunning the pilot. Use `--record` with the chosen settings to update `docs/design_decisions.md`.
+
+Run the pilot first. Record the default ceilings after reviewing its output.
+
+```powershell
+python -m experiments.budgets pilot
+python -m experiments.budgets estimate --record
+```
+
+## 3. Generate the sweep configs
+
+- [ ] Build two fixed-budget SGD groups and one convergence-check group using full-batch GD with the larger ceiling. Use the same training split, network widths, and 3 data seeds × 2 initialization seeds in each group.
+- [ ] Reuse M3's validation-selected learning rates for matching SGD configs. Choose full-batch GD learning rates on validation data. Record the optimizer difference when interpreting the two views.
+- [ ] Add the iterative linear baseline at each matching compute ceiling and the closed-form ridge reference. Choose a maximum epoch count from each model's cost so the common compute ceiling governs fixed-budget runs.
+- [ ] Write a smoke manifest and a full manifest for the existing `experiments.sweep` runner.
+
+Planned command:
+
+```powershell
+python -m experiments.budgets plan
+```
+
+## 4. Smoke-test and run the full sweep
+
+- [ ] Run the smoke manifest first. Check a narrow network, a wide network, and the iterative linear baseline. Inspect their JSON records and checkpoints. Verify `madds` is within the cap, the stop reason is correct, and `test` is `null`.
+- [ ] Run the full manifest in a fresh M2 results directory. Check that every scheduled seed pair has a result. Retain failed and diverged attempts for the summary.
+
+Planned commands and manifest paths:
+
+```powershell
+python -m experiments.sweep experiments/generated/m2/smoke.json --results results/m2_smoke
+python -m experiments.sweep experiments/generated/m2/full.json --results results/m2_budgets
+```
+
+## 5. Freeze selections and evaluate the holdout
+
+- [ ] Add a `freeze` command that records the final choices in `analysis/selection_log.md` and writes a manifest with training-result digests.
+- [ ] Add an audit path option to `test_eval.py` for the M2 evaluation. Review and commit the frozen manifest, selection log, and any selection files listed in the manifest before running the evaluator.
+- [ ] Confirm successful frozen runs have test excess risk and the M2 audit records the freeze commit and number evaluated.
+
+Planned commands, with the selection commit between them:
+
+```powershell
+python -m experiments.budgets freeze
+python test_eval.py --manifest analysis/m2_frozen_runs.json --audit analysis/m2_test_audit.json
+```
+
+## 6. Generate Figure F9 and write the report section
+
+- [ ] Implement F9 in `analysis/figures.py`. Plot test excess risk versus width for both fixed budgets and the convergence-check group, with the linear references. Average initialization runs within each data seed before calculating uncertainty across data seeds.
+- [ ] Add a companion table with actual compute, epochs, and the counts and shares of runs that converged, hit the cap, or failed. Identify capped runs in the convergence comparison. Explain any width-ranking changes and the role of the optimizer difference.
+- [ ] Verify the figure and table regenerate from saved result files, then add the findings to the report.
+
+```powershell
+python -m analysis.figures F9
+```
