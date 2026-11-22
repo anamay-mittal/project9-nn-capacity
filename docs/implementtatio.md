@@ -41,8 +41,8 @@ python -m experiments.budgets plan
 
 ## 4. Smoke-test and run the full sweep
 
-- [ ] Run the smoke manifest first. Check a narrow network, a wide network, and the iterative linear baseline. Inspect their JSON records and checkpoints. Verify `madds` is within the cap, the stop reason is correct, and `test` is `null`.
-- [ ] Run the full manifest in a fresh M2 results directory. Check that every scheduled seed pair has a result. Retain failed and diverged attempts for the summary.
+- [x] Run the smoke manifest first. All six runs passed checks for compute, stop reason, empty test results, and checkpoint integrity.
+- [x] Run the full manifest in a fresh M2 results directory. Verified all 114 results and all six seed pairs per configuration. Both SGD groups completed 36 runs each at their budget limits. Of 36 full-batch GD runs, 14 converged and 22 reached the cap. All six closed-form ridge fits completed. There were no failed or diverged attempts.
 
 Commands to run after the planner:
 

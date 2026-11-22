@@ -1,0 +1,78 @@
+{
+  "config": {
+    "activation": "tanh",
+    "init_scale": 1.0,
+    "optimizer": "gd",
+    "momentum": 0.0,
+    "batch_size": null,
+    "weight_decay": 0.01,
+    "early_stopping": false,
+    "patience": 20,
+    "rho": 0.0,
+    "random_features": false,
+    "budget_madds": 120000,
+    "task": "synthetic",
+    "n": 1000,
+    "width": 0,
+    "baseline": "linear",
+    "iterative_linear": true,
+    "experiment": "M2_gd_convergence",
+    "stopping": "convergence",
+    "max_epochs": 2,
+    "lr": 0.03,
+    "data_seed": 0,
+    "init_seed": 0
+  },
+  "git_commit": "5ddbf676d4d2c80e018313fb8e086349d6c02591",
+  "source_fingerprint": "20cefa7636d43bf8adde214bd83601e6629d7c1e61c268379472c637f67df7bc",
+  "data_seed": 0,
+  "init_seed": 0,
+  "status": "ok",
+  "stop_reason": "max_budget",
+  "epochs": 2,
+  "madds": 120000,
+  "curves": {
+    "val_loss": [
+      0.26223770070161057,
+      0.24971529450677116,
+      0.2379220488686569
+    ],
+    "w1_sqnorm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "w2_sqnorm": [
+      0.0,
+      0.00037722540315310657,
+      0.0014639393294609113
+    ],
+    "train_loss": [
+      0.25472307749361955,
+      0.242294442455444,
+      0.2306025772424376
+    ],
+    "grad_norm": [
+      0.648551965714225,
+      0.6290306212094668,
+      0.6101149832133981
+    ]
+  },
+  "final": {
+    "best_epoch": 2,
+    "fit_epoch": null,
+    "train_loss": 0.2305952575457903,
+    "train_mse": 0.4611905150915806,
+    "train_metric": 0.4611905150915806,
+    "val_loss": 0.2379220488686569,
+    "val_mse": 0.4758440977373138,
+    "val_metric": 0.4758440977373138,
+    "dead_unit_share": null
+  },
+  "test": null,
+  "noise_variance": 0.04797265818158773,
+  "teacher_seed": 2026,
+  "checkpoint": "results\\m2_smoke\\checkpoints\\M2_gd_convergence\\46772e8874f906f1e5ca.npz",
+  "checkpoint_sha256": "7116de7f626e67f484c9cf2a5fbc7c819e2f636aca0dfa9f81eabb526ddbcf01",
+  "wall_seconds": 0.04110180000134278
+}
