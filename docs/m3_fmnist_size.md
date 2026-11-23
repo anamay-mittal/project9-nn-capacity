@@ -67,3 +67,19 @@ python -m analysis.complete_capacity
 
 The extension writes its own report, figure, CSV and JSON. Original F2/F3 and
 diagnosis results are not pooled with these repetitions.
+
+## Completed results
+
+All 360 pilot attempts and 96 final fits completed successfully. The freeze
+commit is `5429bcc131891e3eaf70cd5d83bfa4a6567cd448`. Network mean test accuracy
+rose from 73.4250% at n=300 to 82.7533% at n=10000, and test cross-entropy fell
+from 1.0471 to 0.7720. All 24 network fits hit a cap; none met the strict
+convergence rule. All 24 fresh n=1000 test results reproduce their corresponding
+original M3 values. See [the measured report](../report/05b_fmnist_size.md).
+
+The training records preserve their original code commit and source fingerprint.
+Source-provenance hashing now normalizes text line endings and path separators
+for Git portability. This metadata fix left every selected hyperparameter and
+all 96 final configs unchanged. As with the original runner, rerunning training
+under changed source requires a new results namespace; do not overwrite the
+retained evidence or its audit. Regenerating analysis uses saved records only.

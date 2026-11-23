@@ -42,13 +42,14 @@ test_eval.py   the only script allowed to read the test sets
 | Part | State |
 |---|---|
 | Part 1 core (`nn/`): forward, loss, backprop, init, SGD, training loop, convergence rule | done |
-| Unit and integration tests (57 pass, 5 skipped: optional PyTorch and one shape-specific case) | done |
+| Unit and integration tests (65 pass, 5 skipped: optional PyTorch and one shape-specific case) | done |
 | Gradient-check reliability study, Figure F1, [recipe](docs/gradcheck_recipe.md) | done |
 | Report sections [2](report/02_model_and_backprop.md) and [3](report/03_gradient_verification.md) | drafted |
 | M3 capacity: pilot, width/size sweeps, baselines, D1/D5, F2/F3 and [measured report](report/05_capacity.md) | complete within the recorded budgets; 792 attempts, 240 frozen models evaluated |
 | Shared data, PCA, baselines, runner, checkpoints, compute accounting and guarded test evaluation | implemented to complete M3 |
 | M3 [runbook](docs/m3_capacity.md), [viva guide](docs/m3_viva.md), report and editable slides | supplied; see the report and `report/slides/` |
 | M2 fixed-compute study and [F9 report](report/08_compute_budgets.md) | complete; 114 evaluated models; integrated into M3's report and presentation |
+| M3 additional Fashion-MNIST size sweep, fixed width 64 | complete; 360 pilot attempts and 96 evaluated models; [design](docs/m3_fmnist_size.md), [results](report/05b_fmnist_size.md) |
 | Case D2, assembled F10 and final report edit (M1); M4/M5 studies | pending their owners |
 
 Reproduce Part 1: `pytest`, then `python -m experiments.gradcheck_study` and
@@ -63,7 +64,8 @@ git-ignored. **None of the 72 main network runs met the strict convergence
 criterion**; the report treats their rankings as budget-conditioned results.
 
 The M3 report now verifies and relates M2's frozen results without pooling the
-two studies. The eight-slide deck includes a budget-context appendix. M3's
+two studies. The nine-slide deck includes budget context and the separately
+frozen Fashion-MNIST size extension. M3's
 optional H2 dense sweep still needs M5's measured threshold brackets; none
 are published in the current repository. Existing holdout selections are
 protected against reselection, and M3's log writer preserves other members' audit sections.

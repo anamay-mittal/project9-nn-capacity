@@ -21,8 +21,9 @@ await fs.mkdir(build,{recursive:true});
 await fs.mkdir('report/slides',{recursive:true});
 const sourcePath = process.env.M3_SOURCE_PPTX;
 const presentation = sourcePath ? await PresentationFile.importPptx(await FileBlob.load(sourcePath)) : Presentation.create({slideSize:{width:1280,height:720}});
+const sourceSlideCount=sourcePath?presentation.slides.items.length:0;
 if(sourcePath){
-  if(presentation.slides.items.length!==7)throw new Error('Append mode expects the original seven-slide M3 deck; omit M3_SOURCE_PPTX for a full rebuild.');
+  if(![7,8].includes(sourceSlideCount))throw new Error('Append mode expects the seven- or eight-slide M3 deck; omit M3_SOURCE_PPTX for a full rebuild.');
   for(const [index,slide] of presentation.slides.items.entries()){
     const png=await presentation.export({slide,format:'png',scale:1});
     await fs.writeFile(path.join(build,`before-slide-${index+1}.png`),new Uint8Array(await png.arrayBuffer()));
@@ -39,15 +40,15 @@ function page(title,subtitle=''){
   if(subtitle)text(s,subtitle,68,120,1140,60,22,false,color.sub);
   return s;
 }
-function note(s,body){s.speakerNotes.text=body+'\nEditable chart values use ten significant figures; source JSON retains full float64 precision.\nSources: report/m3_summary.json; report/05_capacity.md; results/m3_complete. Freeze commit: '+data.audit.freeze_commit+'\nFashion-MNIST publisher: https://github.com/zalandoresearch/fashion-mnist';}
+function note(s,body,source='Sources: report/m3_summary.json; report/05_capacity.md; results/m3_complete. Freeze commit: '+data.audit.freeze_commit){s.speakerNotes.text=body+'\nEditable chart values use ten significant figures; source JSON retains full float64 precision.\n'+source+'\nFashion-MNIST publisher: https://github.com/zalandoresearch/fashion-mnist';}
 function footer(s,value){text(s,value,70,642,1140,58,18,false,color.sub);}
 // Excel chart snapshots use ten significant figures; source JSON keeps float64.
 function series(name,values,fill){return {name,values:values.map(v=>Number(v.toPrecision(10))),smooth:false,fill,line:{fill,width:3},marker:{symbol:'circle',size:6,fill}};}
-function chart(s,categories,seriesData,yTitle,{percent=false}={}){
-  const c=s.charts.add('line',{position:{left:64,top:184,width:1150,height:430},categories,
+function chart(s,categories,seriesData,yTitle,{percent=false,xTitle='Hidden width m',height=430}={}){
+  const c=s.charts.add('line',{position:{left:64,top:184,width:1150,height},categories,
     series:seriesData,lineOptions:{smooth:false},hasLegend:true,legend:{position:'bottom',overlay:false,textStyle:{typeface:'Arial',fontSize:18}},
     titlePlacement:'none',chartFill:color.paper,plotAreaFill:color.paper,
-    xAxis:{textStyle:{typeface:'Arial',fontSize:20},title:{text:'Hidden width m',textStyle:{typeface:'Arial',fontSize:20}}},
+    xAxis:{textStyle:{typeface:'Arial',fontSize:20},title:{text:xTitle,textStyle:{typeface:'Arial',fontSize:20}}},
     yAxis:{title:{text:yTitle,textStyle:{typeface:'Arial',fontSize:20}},numberFormatCode:percent?'0%':'0.000',
       textStyle:{typeface:'Arial',fontSize:19},majorGridlines:{fill:color.grid,width:1},...(percent?{min:0,max:1}: {})}});
   applyPresentationChartFont(c,{fontFamily:'Arial'});return c;
@@ -123,7 +124,7 @@ footer(limits,'3 independent data samples · 50-epoch tuning horizon · random-f
 note(limits,'Conclude with the measured findings rather than a universal claim about width. Main comparisons are conditioned on the optimizer and finite budgets. H2 remains dependent on M5’s measured memorization thresholds. The complete results and all failed attempts are retained in the repository.');
 }
 
-if(data.m2_budget_context){
+if(data.m2_budget_context && sourceSlideCount<8){
   const context=data.m2_budget_context;
   const budget=page('Compute budget context from M2','Synthetic n = 1,000 · test excess risk = MSE minus the same noise variance');
   const values=[['Width','Low SGD','High SGD','GD (all runs)','GD converged'],...context.rows.map(row=>[
@@ -136,6 +137,23 @@ if(data.m2_budget_context){
   text(budget,`${context.gd_network_converged}/30 GD networks converged; all 6 linear GD fits converged.\nThis does not establish convergence of M3’s original SGD runs.`,72,550,1136,80,27,true,color.green);
   footer(budget,`Low / high ceilings: ${(context.ceilings.low/1e9).toFixed(3)} / ${(context.ceilings.high/1e9).toFixed(3)} billion MAdds. GD also changes rate, momentum and stopping; its means include capped runs.`);
   note(budget,'Source: report/08_compute_budgets.md, analysis/m2_frozen_runs.json and analysis/m2_test_audit.json. M2 freeze commit: '+context.freeze_commit+'. This separate study has 114 evaluated models, each training digest checked for the context table. The 14/36 GD total comprises 8/30 networks and 6/6 linear models. At width 64, more SGD compute reduced training MSE from '+context.width64_train_mse_change.before.toFixed(5)+' to '+context.width64_train_mse_change.after.toFixed(5)+', while test excess risk increased from '+context.width64_test_excess_risk_change.before.toFixed(5)+' to '+context.width64_test_excess_risk_change.after.toFixed(5)+'. This supports distinguishing training progress from generalization. Do not pool these results with M3 or describe the GD/SGD difference as an isolated compute effect.');
+}
+
+let sizeSlideNumber=null;
+if(data.fmnist_learning){
+  const extension=data.fmnist_learning;
+  const points=extension.points;
+  const size=page('Fashion-MNIST performance against training size','Additional E2.2 comparison · hidden width 64 · same frozen network learning rate');
+  chart(size,points.map(p=>String(p.n)),[
+    series('Network',points.map(p=>p.network.test.accuracy.mean),color.blue),
+    series('Random features',points.map(p=>p.random_features.test.accuracy.mean),color.orange),
+    series('Logistic',points.map(p=>p.linear.test.accuracy.mean),color.green)
+  ],'Test accuracy',{percent:true,xTitle:'Training size n (log-spaced categories)',height:380});
+  const first=points[0].network.test.cross_entropy.mean,last=points.at(-1).network.test.cross_entropy.mean;
+  text(size,`Network test cross-entropy: ${first.toFixed(3)} at n=300; ${last.toFixed(3)} at n=10,000`,72,585,1136,45,25,true,color.green);
+  footer(size,`Exploratory extension on the same test set · train-fitted PCA changes with n · ${extension.network_converged}/24 networks converged`);
+  note(size,'This is the fourth dataset/variable combination: a Fashion-MNIST training-size sweep, not D1 or D5. The original reduced scope omitted it. Four sizes use three data seeds and two initializations per model, with width fixed at 64 and the original validation-selected network rate. Network, random features and logistic use identical data/preprocessing within a cell. Logistic rates and penalties at new sizes were selected using a separate 50-epoch validation-only pilot. The extension has '+extension.pilot_attempts+' pilot attempts and '+extension.final_models+' final models. The final selections and training digests were committed before evaluation: '+extension.audit.freeze_commit+'. The plot shows means; data-seed SDs, paired intervals, actual compute, convergence counts and cross-entropy curves are in report/05b_fmnist_size.md. The x categories are log-spaced sizes. PCA is refitted on each training sample; the nested samples share validation/test images. This is an exploratory extension using the original official test set, not a new independent holdout. Larger n changes per-epoch compute and can trigger the common MAdd ceiling sooner. Do not pool its fresh n=1000 repetitions with the original width sweep.', 'Sources: report/m3_fmnist_size_summary.json; report/05b_fmnist_size.md; results/m3_fmnist_size. Extension freeze commit: '+extension.audit.freeze_commit);
+  sizeSlideNumber=presentation.slides.items.length;
 }
 
 for(const [index,slide] of presentation.slides.items.entries()){
@@ -158,8 +176,8 @@ const result=await finalizePresentation({workspaceDir,candidatePath:validatedCan
   integrityValidatorPath:path.join(SKILL_DIR,'container_tools/inspect_presentation_package_integrity.py'),
   layoutValidatorPath:path.join(SKILL_DIR,'container_tools/inspect_presentation_layout_geometry.py'),
   layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--validate-heading-fit',
-    ...(data.m2_budget_context?[6,8]:[6]).flatMap(n=>['--require-native-table-slide',String(n)])],
-  explicitTotalSlideCount:presentation.slides.items.length,requiredNativeTableOwnerSlides:data.m2_budget_context?[6,8]:[6],requiredNativeChartOwnerSlides:[3,4,5],
+    ...(data.m2_budget_context||sourceSlideCount>=8?[6,8]:[6]).flatMap(n=>['--require-native-table-slide',String(n)])],
+  explicitTotalSlideCount:presentation.slides.items.length,requiredNativeTableOwnerSlides:data.m2_budget_context||sourceSlideCount>=8?[6,8]:[6],requiredNativeChartOwnerSlides:[3,4,5,...(sizeSlideNumber?[sizeSlideNumber]:[])],
   materializeLiteralChartWorkbooks:true,verifyArtifactToolImport:true,
   fontPolicy:{basis:'design',families:['Arial']},receiptPath});
 console.log(JSON.stringify(result,null,2));

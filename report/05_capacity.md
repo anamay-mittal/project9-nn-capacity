@@ -81,6 +81,32 @@ Synthetic test MSE at m=64, using log-log figure axes.
 Three sizes do not establish a 1/n scaling law. A crossing between observed
 points is a bracketed crossover, not an accurately located sample threshold.
 
+
+## Additional Fashion-MNIST training-size sweep
+
+The user-requested extension completes the fourth dataset/variable combination,
+at fixed width 64. It is separate from D1/D5 and from the original reduced-scope
+freeze. Accuracy entries are percentages, with one data-seed SD.
+
+![Fashion-MNIST learning curve](figures/M3_FMNIST_size_test.png)
+
+| n | Network test accuracy | Random features test accuracy | Logistic test accuracy | Network test CE |
+|---|---|---|---|---|
+| 300 | 73.4250 ± 0.3594 | 70.1950 ± 0.1300 | 73.5650 ± 0.3993 | 1.0471 ± 0.0386 |
+| 1000 | 79.0917 ± 0.1502 | 75.0067 ± 0.2242 | 78.6000 ± 0.2543 | 0.8925 ± 0.0230 |
+| 3000 | 81.2400 ± 0.1967 | 77.7750 ± 0.1486 | 80.5233 ± 0.2214 | 0.8909 ± 0.0181 |
+| 10000 | 82.7533 ± 0.2382 | 79.2850 ± 0.2163 | 81.4767 ± 0.1136 | 0.7720 ± 0.0141 |
+
+The [extension report](05b_fmnist_size.md) contains all train metrics, compute,
+paired intervals and audit details. Its 360 baseline
+pilot attempts and 96 new final models are separate
+from the original 792 attempts. 0/24 extension
+networks met the strict convergence rule. The original width-64 rate is reused;
+new logistic choices use validation only. Training-fitted PCA changes with n.
+This exploratory extension uses the previously used official test set and
+does not provide an independent holdout or change the original M3 conclusions.
+
+
 ## Paired baseline comparisons
 
 Network minus linear test loss: negative means lower network loss. Intervals are

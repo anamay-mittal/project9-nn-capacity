@@ -1,0 +1,11 @@
+{
+  "freeze_commit": "5429bcc131891e3eaf70cd5d83bfa4a6567cd448",
+  "timestamp_utc": "2026-11-23T18:22:57.915004+00:00",
+  "runs_evaluated": 96,
+  "manifest": "analysis/m3_fmnist_size_frozen_runs.json",
+  "fmnist_test_size": 10000,
+  "fashion_mnist_test_md5": {
+    "t10k-images-idx3-ubyte.gz": "bef4ecab320f06d8554ea6380940ec79",
+    "t10k-labels-idx1-ubyte.gz": "bb300cfdad3c16e7a12a480ee83cd310"
+  }
+}
