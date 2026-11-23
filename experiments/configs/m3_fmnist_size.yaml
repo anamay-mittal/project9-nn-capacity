@@ -1,0 +1,26 @@
+# Additional fourth dataset/variable combination, requested November 23, 2026.
+# This extends, rather than replaces, the frozen reduced M3 study.
+sizes: [300, 1000, 3000, 10000]
+width: 64
+data_seeds: [0, 1, 2]
+init_seeds: [0, 1]
+pilot_epochs: 50
+max_epochs: 1000
+budget_madds: 80936448000
+baseline_learning_rates: [0.3, 0.1, 0.03, 0.01, 0.003]
+baseline_penalties: [0.0, 0.0001, 0.01, 0.1]
+network_selection: analysis/m3_learning_rates.json
+baseline_selection: analysis/m3_baseline_selection.json
+common:
+  task: fmnist
+  activation: tanh
+  init_scale: 1.0
+  optimizer: sgd
+  momentum: 0.9
+  batch_size: 64
+  weight_decay: 0.0
+  early_stopping: false
+  patience: 20
+  rho: 0.0
+  random_features: false
+  n_val: 5000
