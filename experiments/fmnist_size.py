@@ -41,7 +41,10 @@ def load_design(path=DESIGN):
 
 
 def source_hashes(spec):
-    return {str(path): digest_file(path) for path in (DESIGN, spec["network_selection"], spec["baseline_selection"])}
+    # Git can convert LF/CRLF on checkout; normalize text just as the runner's
+    # source fingerprint does. Checkpoint hashes still use exact binary bytes.
+    return {Path(path).as_posix(): hashlib.sha256(Path(path).read_text(encoding="utf-8").encode()).hexdigest()
+            for path in (DESIGN, spec["network_selection"], spec["baseline_selection"])}
 
 
 def configs_for(spec, experiment, n, epochs, lr, **changes):
@@ -99,6 +102,7 @@ def select_baselines(spec, records):
         choices.append(dict(min(eligible, key=lambda t: (t["mean_val_loss"], t["lr"], t["weight_decay"])),
                             task="fmnist", reused_original_choice=False))
     return dict(created_utc=datetime.now(timezone.utc).isoformat(), source_sha256=source_hashes(spec),
+                source_hash_mode="utf8-universal-newlines",
                 network_lr=selected_lr(json.loads(Path(spec["network_selection"]).read_text()), "fmnist", 64),
                 choices=sorted(choices, key=lambda c: c["n"]), trials=trials)
 
@@ -137,7 +141,8 @@ def freeze(spec, selection, results=RESULTS, output=FROZEN):
     if len(fingerprints) != 1:
         raise ValueError("Extension mixes training source versions")
     payload = dict(created_utc=datetime.now(timezone.utc).isoformat(), runs=runs,
-                   selection_files=[str(DESIGN), str(SELECTION), spec["network_selection"], spec["baseline_selection"]],
+                   selection_files=[Path(path).as_posix() for path in
+                                    (DESIGN, SELECTION, spec["network_selection"], spec["baseline_selection"])],
                    source_fingerprint=next(iter(fingerprints)), exploratory_extension=True)
     Path(output).write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     return payload

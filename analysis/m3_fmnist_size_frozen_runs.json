@@ -1,0 +1,397 @@
+{
+  "created_utc": "2026-11-23T18:22:24.096877+00:00",
+  "runs": [
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/75b562c22cd5dadfb7e8.json",
+      "training_sha256": "a31ccca2f975937732703c5cfa97fb3f2a4adb96bc1186e4a8ce721e540db251"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/18ed6a7907dbce35c6f2.json",
+      "training_sha256": "eb1dc122ff24d8b7b3e8477ca7ddcdc9eeed85641be3198a7dd3e24797716fd7"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/bfa2ed95330371d3cbaf.json",
+      "training_sha256": "504702923ae5a4e2cb2bc825ce6ccae3a727de0049fe48add6a323f2e2d9017a"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/fac276bab9d68d9e69b8.json",
+      "training_sha256": "98e344d1e3abd8f85eaa624686d15db721ceddabda05940cf6a07554c35576ad"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/5d3eed39336a987abd3f.json",
+      "training_sha256": "e23335017eb894565a17fe7a820fee850969ed606bda3414e68557090f3a6c19"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/b2d6dab8b24ccd92f688.json",
+      "training_sha256": "158830d62e28b6df156a4b2dd8e510ec7f1ca4ae4a7c72b3a5f3a5da5fb4a0e0"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/7285639c3571ecca6f6c.json",
+      "training_sha256": "b50debf3619c483c7550dac2bb43f2bc1ad68a7fb370f034da1b7cc2a76f31e4"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/47f983c0beb3ebcc3036.json",
+      "training_sha256": "1776ac9f2903293591f6004ed1c1c90f7283b75af86286a5da61fd9b4268daa5"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/d42bc12c1149ad24de56.json",
+      "training_sha256": "146b3ca135ae97fd000873d363ed15bcca3b1298b8016018a759e34b813bf8eb"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/689d16daa65204278edc.json",
+      "training_sha256": "74dc6bdc0acc8886aa7dc1bcd9873178ebad8c18209809d36a3494de7ab348cd"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/c604c89821561699256e.json",
+      "training_sha256": "79465c7a6b181b4f8e6d38cb1fabc5a7b1c98284923d428875e1bfa1d147bb0a"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/ccbd5fbedf06e658f57e.json",
+      "training_sha256": "ad9c87f8ac06396e4aca722fb495c57ec0dae09d74d223ad7ce9f59c8ac001ed"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/16efae12625889f164f1.json",
+      "training_sha256": "539a29a8cf0effaf3c5e7b3483c0a8b30cd7965632eb48e920c1635b06a64a4d"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/341a3be967601f918eb1.json",
+      "training_sha256": "448923d56029962675f8e306c9f676b163d0223c45b1573d151ec8e0d3c82d59"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/d9a5788ee845867f178c.json",
+      "training_sha256": "8aeda91e7a0f498bdeaa8aaf611ae295175a1e7095d8114435a1c0e65dbd1e80"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/1ac81cd96cbe4c9673fa.json",
+      "training_sha256": "717af95f5ade4075ee468d3fac46d3522eed1594860857066a254e6f7848f2f7"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/3ce99b36872caf4e79b1.json",
+      "training_sha256": "2a5136cd6e1b2a23c6e13f3c6c865e3a6102136608f2052c0b12ad9c611a7c55"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/558020a3009885e7d04f.json",
+      "training_sha256": "feeb1eb00cbb4896998d084ff4b61bbbd7be470ecc75ce8ce4d463fb260de555"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/eb7bbc7851ef2450a080.json",
+      "training_sha256": "f537ca885deb41a577d351a25693ac4a998b271088a1cac64ddfcd42ff9335d9"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/81be3ff1ae0187ded442.json",
+      "training_sha256": "1fdfc8cba7fab778101833e260b45fcf849909360d33e83ce14bea203a10a62d"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/f73d1616458139d3a01d.json",
+      "training_sha256": "553efa5c42b7e72b0a13d231062e171ab6f28a1f4072dd55aba0b6934eb783c5"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/eddacfd5497f6e313ede.json",
+      "training_sha256": "86745c3378bb84a441142f63d6e8685fdd809613c7cd3d8e72a448a7df0ec1f8"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/d08dc8450ff7899361e1.json",
+      "training_sha256": "cd4476aa3462851363b19b77028f3e1bee86cc95113177c45c4ae5b7bd030490"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/190394d29e4e04b2bcb9.json",
+      "training_sha256": "e23ea23d1f3f6d89c6e28f118bb0a0e20bb6bc4e94a88b6c643b82a0e9b4a37c"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/08d227ca7aa04571902c.json",
+      "training_sha256": "f02f876b8563bf71bace3d0530530785cdbddbcaedf5585cfd95f8f5d9c1f7c5"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/d2ca1d8849aaade9dd49.json",
+      "training_sha256": "3209b791495f9f2b9d264886c2301969b81b6cf48ee995f4a85e2645d8641242"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/dac45d1b63ebf96e78fe.json",
+      "training_sha256": "8378bb085955228af2828682ac1a1d81f49c08053449e0c77320742b651707e2"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/0d839f99f5cc554d4416.json",
+      "training_sha256": "0337129cfc8c706c1e354592ea331202d2f97d032c32b0b9d7df9a79c1e41485"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/aeab977d33fa9a3f2f2b.json",
+      "training_sha256": "974fd04b4314a4684e81493456e75ece12f3ba848700fe62d7b7bd87b61b797f"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/969c08a1c8ad3910ecf7.json",
+      "training_sha256": "c4bdbf4d0e51d3e4b118706c8c3265e60c626ee08d6dc1a73b4720e1a875f9bc"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/3c08ecb77b81a015a1d2.json",
+      "training_sha256": "661d0a493a5821c0c363077a1e9f936f978be6f2f85bb146443ec5eb60fb8917"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/4ae1855c2f82c46ed601.json",
+      "training_sha256": "72edb4ea86d9b6a1d96b9f8686a03ceb392f601d2395b20aeba61ae8b4e8dac5"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/e59c689a6090ceabe857.json",
+      "training_sha256": "4dbac41b5ecfe05e268d395cc93e12db0607c712febc445b3e71d7e32b38d464"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/4f44aebafc24a93d86c3.json",
+      "training_sha256": "6265244de74e993bcdd773dc84e52f738c8da6c529e12716210e5f465a96ac60"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/c3418b060dafd6dc0b29.json",
+      "training_sha256": "4be1bbd13ed6c5ed855495f857e11448e192e9b85a2e37734aa362065084d08d"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/a90d48524eeb9b5c8d55.json",
+      "training_sha256": "69dc1390a28857a19afe95ed51b4cdf313f5e343cdfc0024f1c606dcb45519d6"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/c6f46928eb5b150e0b11.json",
+      "training_sha256": "9b5a2e1d92f7434f1843c1a9121b802f2ffe035eda79958c62d755c7371956ec"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/e72c605f9469210d9b00.json",
+      "training_sha256": "1cced3313da293722c59e2db7e1bdc72ed8509c4a8c60f1325df5968135f4774"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/80f013da8154c45f766d.json",
+      "training_sha256": "bcb3123e93e19d8dc1f8243d1f5cd83da0cb8caf070ea98c4b463f817e267795"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/fe4a8d4c4f6f259273cf.json",
+      "training_sha256": "b89b03766ef0f0f68273822d905f549e7bb5544c238cefbbe2b5f4d776f5449c"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/03b627d93de72e999b3b.json",
+      "training_sha256": "e1dfddf74f378bda91f82b1f456b5cb3cc426547b2e5ec3ae90517289931774c"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/31dbded793b4c2ca2e67.json",
+      "training_sha256": "eda86415dac88055bad390bde8755acdfd09d72e039e545b1f0c37ccda7998da"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/dad7da9da7910a098f8d.json",
+      "training_sha256": "25c9e72dd49fe87cb41df65cd0c8e70a0ce23e3a9c06d39255e4eb65c977e9c5"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/a8f67494da6b85fa8d8d.json",
+      "training_sha256": "4393de95662f6db7682f429086194e71732d4c27cafff8ccf445b12ed8778633"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/c9b7b61744f24b384620.json",
+      "training_sha256": "7e8bf2285ec817f9ec136a670585aa81548c6425fc2327c04d49249fc8e0e08e"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/29d2edbd3d22c27fe38a.json",
+      "training_sha256": "0484b0b9386ef2f01640a55bef5815f5aec8d6faf9e61ef08fe0d1e6083c1804"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/4e844275c967ade8dfde.json",
+      "training_sha256": "af85563f8338b656698c2e2fc8abce7577280f2aef9837d846a6bf30d953779b"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/2714d1de6eeb6f37c663.json",
+      "training_sha256": "290b2203443bd8825da0266b80a21555f0884e5ff0a563c0ef4822548e3a82f3"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/c958cfc5aaa4e2eda4e9.json",
+      "training_sha256": "228a10d401a061ec02dc42706b76d4e076beedcce09bda00fa72757e8599dbaf"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/ba42004f05163ae79a74.json",
+      "training_sha256": "3946f777028ad9a67362e818344dd7de6962b9404daab4156e22be3706723c92"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/83e9280df0680b897062.json",
+      "training_sha256": "2ddd89608bd5a23210671481c9bfa1bd930b741b91b3820351e05f9c2b689356"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/5bee0efd24ca609d3e7b.json",
+      "training_sha256": "2e8c17644c22e6c8d359f3941e089dd5ebceec8e3878aeb97d337fcde1184dfa"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/27aaddda23a0a54ef67b.json",
+      "training_sha256": "af6091033f3091744f1910a52f1e29162fd185349ee955562bb4e65a44d28b0b"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/5027e649a06ccb7194f3.json",
+      "training_sha256": "a51c327789d3cce9e7fd9648bc19b09ae18ab62ca22e11f8348caf53ff6ae5b8"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/8a6895a6ba33e6cc70ad.json",
+      "training_sha256": "b99eafa0041a5e951ea5252c4dd49922d5874c11c6fe6a58b2da41af230ad2bf"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/6cc8ac35d25e1e70ed6f.json",
+      "training_sha256": "a81ebd1c50185ede8c33853a94cc275e1cc87b3dd87fca6f452a85a8a558ca16"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/4e21c88741e39f2b31f0.json",
+      "training_sha256": "4c0fdfd6bdd3bde16d19056b7fce3be6ef63ebecc244dddf5dbb3587c9828546"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/23d038a6273480032585.json",
+      "training_sha256": "9b87b495ed0dd81b0b2e845f3c7362d3b3b40688c39e00e7678354eb904f2838"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/ebab06a89cdf915371f9.json",
+      "training_sha256": "98a42bf3f9b2b27590f5078da87d0a0a5f2525e71118fcccbf8a294fbe041214"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/873de33fa4cb6526d46e.json",
+      "training_sha256": "1a6370ed0eecdc646d209c0175bc4d0c071e38f2578b0d465761b2455e3f4f57"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/c969cc593f909fae9fe4.json",
+      "training_sha256": "bb40d797877ad0df70f2b2fbe6eccd38edeada61f2f1b9c1cc6cc56a6690dea3"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/b0a76bcbfd8051a1e298.json",
+      "training_sha256": "506bed30d40f13a04873b6810441739100e63ac7a7446268d98ddcd83d068a50"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/eae3d70a4146f5c90de3.json",
+      "training_sha256": "afd3e2800e407bc196b4955e41f7052f19eb4492ff4f9e5eb115927e8ca592d7"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/1e74459ef438bf4f99e4.json",
+      "training_sha256": "fdfa678dcbf2468235d0f5b91de558803a58b25c859ce445c4c6053dc0c0690d"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/8965f8b685a02468e557.json",
+      "training_sha256": "41a9dbe943f810d6bf3c82ca11ab0d8005c276919a9c0d640854278a5fa3cf5e"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/f7a6c8b1129f064d43f0.json",
+      "training_sha256": "01e27f9af24d92b8130c6e6ebdcea2ba689a19ee90ec1474f5839ef44bc4d0c4"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/c5ef547338d67e1c5af4.json",
+      "training_sha256": "8679331c2efe7e9f2d018e66f21cb7ccbc2a1d940ca790d3c7666ea1def7cd53"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/a3d959cb744e10cf56ee.json",
+      "training_sha256": "c801f628aad89f922e2f312e0e0a0cde1d69eae25f39e019f37336b605b3ed79"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/e0eda329e2c48af46973.json",
+      "training_sha256": "8364e26e0f897089259c42cfdac375519f0414bae2ab950cb1930ec17db2aef6"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/607cd45b6a25daf8a6e7.json",
+      "training_sha256": "0b2ffdb6ec74a5fa4098c9614bce556d51fe5898f6a9997863b1425b6220cee6"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/bf5eb6045b640d63f986.json",
+      "training_sha256": "c49a73425ff2e08ae1f04d53dab27958ad959ac08699cb5da679e503bacb05ca"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/36ca4b33217e29ae32cc.json",
+      "training_sha256": "79ed7cbf5f0795984165c9613d44ab13bced550594060c05d9b110896fbdf58f"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/ea4c8203f1ed302f6c91.json",
+      "training_sha256": "57240f91807091fc243f95a8577d7150c89df389062421095e9faae23488d221"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/95c20801cd396da2f2a5.json",
+      "training_sha256": "4100496f794ab2e88bfacfef165529f15793d458a966e8c99f7e15777f7b650e"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/b8b0195fbefeefa1c107.json",
+      "training_sha256": "ae896f7a86b630f1793743ea5f4513abfa33fc5d18bf06a08acee184b69df83f"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/1a44f185a4395095697b.json",
+      "training_sha256": "6ff021c7db59e8534e59b07cc8bcc47f28e9334f054cc7b2cae2539da6468b4f"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/75d5356076beeb09d29b.json",
+      "training_sha256": "7c11bb9c45fd7eb4ef3aecd3fbd4379371f699bae434eeeedd6ae61af766723b"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/486c95fd5632857316af.json",
+      "training_sha256": "1925d637a10c78759bb61c1e7145fa1851329b3bd5562679623fe60d4fa0f876"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/e2e859177b6922cba986.json",
+      "training_sha256": "5c3caf6a385a5a9ac0043029a26a478174e05e248edc4ae343f46b05fbe83037"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/e76b04abce81bbc1efd5.json",
+      "training_sha256": "54d2987a69942f14f1570556b24a6954e4a3772b4d5bcf5cbc70dd6124227712"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/895e0a7ed864d998bc6b.json",
+      "training_sha256": "7159e5bc59b152fe4d84b81cc7ff1b3d0f2cfad5e2d3c340ecd60891881c4245"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/5f273181a9346840744b.json",
+      "training_sha256": "5be767871c923d21aa0d890b5eb03e830d94efe72767b1ba9fcad0efd6122f2e"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/c082afaddc1b82095bad.json",
+      "training_sha256": "1cf5dc223678d3de837ed4f6bdc555e98306ee4002ff3b380baf53a64c036c66"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/0af5ef0137fc6ec3c7d9.json",
+      "training_sha256": "65e08455cfb5ffd9754e46150cdcc737a48f0af2800db94580032fccacc94b40"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/80cfd1b8d1004ec3fd12.json",
+      "training_sha256": "4aa26ef9cbbfcea0b3a622d8f43aab4672b06f4567eda2c0b4c013f96f309ddc"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/80a1c0adc35ebe7f6fd2.json",
+      "training_sha256": "cd3ea0089b13a0baea80182ebd210d657f705d959846bfbb24a5ba7b5aef580c"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/2f5d98916b7127a903aa.json",
+      "training_sha256": "9bf38f060f0f3b8921071065758ab5d0c9ad677f22326ed0fd34613a4e69f4db"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/38a522748b75801e5895.json",
+      "training_sha256": "43b54d4aa8aa641120149ee4059779c8595f2ff46baafa82bf2c2bae52c60b05"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/d3390919d97030123880.json",
+      "training_sha256": "ee239d10c85eac1bdc090d6a6d769747957b538b83520ae83c42d8101a224533"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/1cc556699b335529f3bd.json",
+      "training_sha256": "e704057792ddfef730c8087a779a1377c7c38fb240f4ec136b789775aa30a1d7"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/bb66dad39a1f86dff636.json",
+      "training_sha256": "32e8f78328a2580a0a30c9490406bbe4b612457f27ffa2a048f2ec5d5cfa8501"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/3da38e443c6a9de5a804.json",
+      "training_sha256": "243a7a621fef6649d8fb1cca5c1ca8e55750df8f0942f27d3c4ebef78bac861e"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/5e6e7fc4ce88ae3c5c44.json",
+      "training_sha256": "28512f01210489e8cbcc096e3f681b20a022506d3cde3d72a1875e59c719f6e1"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/ffb66f2bd5f38190d216.json",
+      "training_sha256": "f25ffc0910e86689d490c8e051f820f9790fc9dd7d6f6341b9d1576f6d78064e"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/2f7ee2d7b763095203f8.json",
+      "training_sha256": "60603c0da0ed00c1a59294af4bda61dc96648585d96dad8c358ec65bf8c45a7c"
+    },
+    {
+      "path": "results/m3_fmnist_size/M3_fmnist_size/4a8b7563f3b4b5135c50.json",
+      "training_sha256": "fb536534817fbee782521f579ccd4ea45d969e012c344c4fc93fff5fa439e7fe"
+    }
+  ],
+  "selection_files": [
+    "experiments/configs/m3_fmnist_size.yaml",
+    "analysis/m3_fmnist_size_selection.json",
+    "analysis/m3_learning_rates.json",
+    "analysis/m3_baseline_selection.json"
+  ],
+  "source_fingerprint": "9a8a9f54e3ddd7bdfb8a279798a0115e0f1f3bebad2ea7bf2a6b26ae7beda685",
+  "exploratory_extension": true
+}
