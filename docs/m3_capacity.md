@@ -3,6 +3,8 @@
 M3 owns the learning-rate pilot, Part 2 configs, F2/F3, D1/D5 evidence,
 the dense synthetic sweep supplied to M5, and report section 5.
 This implements the reduced scope in plan 11.1, not the full grid.
+The additional [Fashion-MNIST size study](m3_fmnist_size.md), requested
+November 23, extends E2.2 beyond that scope and has separate results and audit files.
 
 ## Current boundary
 
@@ -17,7 +19,7 @@ Files:
 * `experiments/configs/m3_capacity.yaml`: widths, sizes, seeds, and optimizer.
 * `experiments/capacity.py`: configs, validation-only selection and runner dispatch.
 * `analysis/capacity.py`: F2/F3, seed-aware CSV summaries and paired diagnosis results.
-* `report/05_capacity.md`: report scaffold with the exact evidence still needed.
+* `report/05_capacity.md`: measured findings and limitations from the frozen study.
 * `tests/test_capacity.py`: selection, coverage, controls, metrics and plotting checks.
 * `tests/test_infrastructure.py`: data isolation, real-run checkpoints and budgets.
 * `experiments/complete_capacity.py`: exact experimental stage driver.
@@ -72,7 +74,9 @@ from the exact execution driver above.
 * `report/figures/M3_diagnoses_test.json`: paired diagnostic evidence and D5 accuracy.
 * `report/m3_summary.json`: full-precision numerical source for the deck.
 * `report/m3_budget_context.json`: verified M2 context, with paired high-minus-low effects.
-* `report/slides/m3_capacity.pptx`: eight editable slides with speaker notes (seven core slides and one M2 context slide).
+* `report/05b_fmnist_size.md`, `report/m3_fmnist_size_summary.json` and
+  `report/figures/M3_FMNIST_size_test.png`: the separately frozen fourth comparison.
+* `report/slides/m3_capacity.pptx`: twelve editable slides with speaker notes (nine main slides, plus three backup evidence slides).
 * `analysis/m3_test_audit.json`: the selection-freeze commit and test-data hashes.
 
 The core M3 experiments are complete at the frozen budgets. None of the 72
@@ -109,12 +113,19 @@ The baseline-log update now has an explicit end marker. It also recognizes old
 unbounded M3 sections and preserves M2/M4 sections appended afterward. The
 historical selection log and both studies' freeze manifests remain unchanged.
 
-The deck builder can import the original seven-slide deck through
-`M3_SOURCE_PPTX` and append only the context slide, or rebuild from measured
-JSON when that variable is absent. The import path restores the original chart
-XML, references and genuine workbook bytes after checking that the data and
-formulas are unchanged. The finalizer still checks editable charts, tables,
-geometry and fonts. Use fresh `M3_BUILD_DIR` / `M3_FINAL_PPTX` paths for revisions.
+The redesigned deck imports the existing presentation (or `M3_SOURCE_PPTX`)
+for source inspection and preserves its canvas/theme. It then rebuilds the
+requested story from frozen JSON: the four comparisons, separate D1/D5
+hypotheses and controls, and conclusions. M2 context, paired intervals and
+complete baseline values are backup slides. The synthetic width chart focuses
+on train/test MSE with ridge/noise references; the backup table preserves every
+random-feature width value without compressing the main chart's useful scale.
+
+Charts and tables remain native/editable. The redesigned chart series use new
+workbook snapshots of the complete measured JSON, rather than attaching old
+workbooks to changed series. The finalizer checks charts, tables, geometry and
+fonts. Use fresh `M3_BUILD_DIR` and `M3_FINAL_PPTX` paths for revisions. The old
+`restore_m3_chart_sources.py` helper remains for the historical append-only workflow.
 
 ## Scope and counts
 
@@ -291,7 +302,7 @@ python -m pytest -q -rs
 M3 tests use artificial result fixtures to exercise validation-only selection,
 missing/duplicate runs, failed rates, seed-level aggregation, MSE scaling,
 paired controls, final-figure completeness and renderer output. They do not
-train the unfinished M2 pipeline or establish any research hypothesis.
+replace the real measured runs or establish any research hypothesis.
 
 ## Presentation checklist
 

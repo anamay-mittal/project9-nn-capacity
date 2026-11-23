@@ -165,6 +165,36 @@ cross-study descriptions, not pooled replications or new hyperparameter choices.
                    status_counts=dict(status), total_attempts=len(records), audit=audit)
     if budget_context is not None:
         payload["m2_budget_context"] = budget_context
+    extension_text = ""
+    if Path("analysis/m3_fmnist_size_test_audit.json").exists():
+        from analysis.fmnist_size import generate
+        extension = generate()
+        payload["fmnist_learning"] = extension
+        extension_rows = [[p["n"], number(p["network"]["test"]["accuracy"], 100),
+                           number(p["random_features"]["test"]["accuracy"], 100),
+                           number(p["linear"]["test"]["accuracy"], 100),
+                           number(p["network"]["test"]["cross_entropy"])] for p in extension["points"]]
+        extension_text = """
+
+## Additional Fashion-MNIST training-size sweep
+
+The user-requested extension completes the fourth dataset/variable combination,
+at fixed width 64. It is separate from D1/D5 and from the original reduced-scope
+freeze. Accuracy entries are percentages, with one data-seed SD.
+
+![Fashion-MNIST learning curve](figures/M3_FMNIST_size_test.png)
+
+""" + table(["n", "Network test accuracy", "Random features test accuracy", "Logistic test accuracy", "Network test CE"], extension_rows) + f"""
+
+The [extension report](05b_fmnist_size.md) contains all train metrics, compute,
+paired intervals and audit details. Its {extension['pilot_attempts']} baseline
+pilot attempts and {extension['final_models']} new final models are separate
+from the original 792 attempts. {extension['network_converged']}/24 extension
+networks met the strict convergence rule. The original width-64 rate is reused;
+new logistic choices use validation only. Training-fitted PCA changes with n.
+This exploratory extension uses the previously used official test set and
+does not provide an independent holdout or change the original M3 conclusions.
+"""
     Path("report/m3_summary.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     best_s = min(width_data["synthetic"]["network"], key=lambda p: p["test"]["mean"])
     best_f = max(width_data["fmnist"]["network"], key=lambda p: p["test"]["mean"])
@@ -238,6 +268,7 @@ Synthetic test MSE at m=64, using log-log figure axes.
 
 Three sizes do not establish a 1/n scaling law. A crossing between observed
 points is a bracketed crossover, not an accurately located sample threshold.
+""" + extension_text + """
 
 ## Paired baseline comparisons
 

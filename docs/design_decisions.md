@@ -69,6 +69,17 @@ Cut order if time runs short: H2, then D5 and D6, then the second budget level.
 | 2026-11-20 | Use m(2d+3k) training matrix-product MAdds per example, including initial/per-epoch full-gradient checks; exclude validation/scalar operations and I/O. | Matches the actual shared forward/backward matrix products; avoids presenting wall-clock time as equal compute. | Implementation decision |
 | 2026-11-20 | Freeze a 50-epoch validation pilot and 1000-epoch main cap, with task-specific MAdd ceilings equivalent to the width-256 n=1000 run at that cap. Diagnostic step controls use 10000 epochs; include D1's n=20000 control. | Twenty-epoch timing runs completed in about 0.47s synthetic / 1.01s Fashion-MNIST on the widest model before the real pilot. Capped runs remain explicitly unconverged. | Implementation decision, before test access |
 
+## Additional M3 scope requested November 23, 2026
+
+The user requested the missing Fashion-MNIST training-size comparison after
+the reduced-scope M3 results were complete. The new study fixes width 64 and
+uses n in {300,1000,3000,10000}, with three data and two initialization seeds.
+It reuses the original network rate across sizes, uses a validation-only
+logistic pilot at new sizes, and retains the original epoch/MAdd limits.
+Its [recorded design](m3_fmnist_size.md), separate results namespace, selection
+file, frozen manifest and audit preserve the original M3 study. This extends
+E2.2; it does not change D1/D5 or claim a new independent holdout.
+
 M3 pilot and main budgets are required CLI inputs rather than new locked
 numeric choices. M2's pilot must establish the real maximum compute ceiling;
 main/dense manifests can carry it via `--budget-madds`. See

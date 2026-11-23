@@ -16,6 +16,32 @@ three data samples and two initializations.
 Say which shared infrastructure you added; do not attribute another member's
 uncompleted report, regularization study or memorization extension to yourself.
 
+## The six experiment groups you explain
+
+| Group | What changes | What stays fixed | Main question |
+|---|---|---|---|
+| Synthetic width sweep (E2.1) | Hidden width 1,4,16,64,256 | n=1000 | How do fitting and generalization vary with width? |
+| Fashion-MNIST width sweep (E2.1) | Hidden width 1,4,16,64,256 | n=1000 | How do accuracy and cross-entropy vary with width? |
+| Synthetic size sweep (E2.2) | n=100,1000,10000 | Width 64 | How does regression generalization vary with sample size? |
+| Fashion-MNIST size extension (E2.2) | n=300,1000,3000,10000 | Width 64 | How does classification generalization vary with sample size? |
+| D1 diagnosis | Widen 4 to 16/32; separately add steps or data | Synthetic setting and narrow-model rate | Does a narrow student show evidence of a representation limitation? |
+| D5 diagnosis | Widen 2 to 16; separately add steps | Fashion-MNIST setting and narrow-model rate | Does a very narrow classifier show evidence of a representation limitation? |
+
+The fourth combination is **not D1**. Width/size sweeps describe performance
+across controlled settings; D1 and D5 investigate a proposed cause using
+interventions and negative controls. Each group includes multiple seeded runs.
+Baselines are comparisons within these groups, not additional owned project parts.
+
+The Fashion-MNIST size sweep is an additional user-requested extension beyond
+the two-day scope, with its own freeze/audit. See `report/05b_fmnist_size.md` for
+its measured results; keep the original study's counts separate.
+
+The PowerPoint presents these groups in slides 3–8, after the research question
+and experiment map. Slide 9 closes the main presentation. Slides 10–12 are
+backup evidence for compute budgets, paired intervals and baseline values.
+D1 and D5 each have their own setup, hypothesis, controlled changes and measured
+interpretation. Keep the distinction between descriptive sweeps and diagnoses.
+
 ## Network width and parameter count
 
 A hidden unit computes a nonlinear feature of the input. With input dimension
@@ -231,18 +257,31 @@ budgets. They do not establish what a different optimizer or longer budget would
 * **Convergence:** zero of the 72 main network runs met both strict criteria.
   Say: "These are finite-budget comparisons. We report the stopping failures
   and limit capacity-only conclusions accordingly."
+* **Additional Fashion-MNIST size sweep, m=64:** test accuracy was 73.4250%,
+  79.0917%, 81.2400% and 82.7533% at n=300,1000,3000,10000. Network test CE
+  fell from 1.0471 to 0.7720 across the endpoints. The paired accuracy gain
+  was 9.3283 percentage points, with exploratory 95% CI [8.0962,10.5605].
+  The n=10000 network used 399 epochs under the MAdd ceiling; smaller-size
+  networks used 1000. None of these 24 additional network runs converged.
+  PCA is refitted on each training sample, so this is a fitted-pipeline learning
+  curve. At n=10000 the network had higher accuracy than logistic regression
+  (81.4767%) but higher CE (0.7720 versus 0.5271); distinguish correct decisions
+  from the quality of the predicted probabilities.
 
 The study contains 792 retained attempts: 360 network pilot, 192 baseline pilot
 and 240 final attempts. One network pilot diverged and remains in the evidence;
 all final attempts completed without training failures. Test evaluation followed
 the committed selection freeze recorded in `analysis/m3_test_audit.json`.
+The separate size extension adds 360 successful baseline pilot attempts and
+96 successful final fits, with its own `analysis/m3_fmnist_size_test_audit.json`.
+Keep those counts and their freeze commits separate when presenting the studies.
 
 ## How M2's completed study changes your explanation
 
 M2 adds a separate frozen study of 114 evaluated models at synthetic $n=1000$.
 Your original M3 selections, test results and convergence counts stay unchanged.
 The comparison table and its verified source are in `report/m3_budget_context.json`
-and the final slide of `report/slides/m3_capacity.pptx`.
+and the M2 budget-context slide of `report/slides/m3_capacity.pptx`.
 
 **Does more compute necessarily improve generalization?** At width 64, M2's
 low/high SGD budgets allowed 201 and 801 epochs with the same learning rate
