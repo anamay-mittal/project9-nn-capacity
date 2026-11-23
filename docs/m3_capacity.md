@@ -76,7 +76,7 @@ from the exact execution driver above.
 * `report/m3_budget_context.json`: verified M2 context, with paired high-minus-low effects.
 * `report/05b_fmnist_size.md`, `report/m3_fmnist_size_summary.json` and
   `report/figures/M3_FMNIST_size_test.png`: the separately frozen fourth comparison.
-* `report/slides/m3_capacity.pptx`: nine editable slides with speaker notes (seven core slides, M2 context, and the Fashion-MNIST size extension).
+* `report/slides/m3_capacity.pptx`: twelve editable slides with speaker notes (nine main slides, plus three backup evidence slides).
 * `analysis/m3_test_audit.json`: the selection-freeze commit and test-data hashes.
 
 The core M3 experiments are complete at the frozen budgets. None of the 72
@@ -113,12 +113,19 @@ The baseline-log update now has an explicit end marker. It also recognizes old
 unbounded M3 sections and preserves M2/M4 sections appended afterward. The
 historical selection log and both studies' freeze manifests remain unchanged.
 
-The deck builder can import the seven- or eight-slide deck through
-`M3_SOURCE_PPTX` and append the available context/extension slides, or rebuild from measured
-JSON when that variable is absent. The import path restores the original chart
-XML, references and genuine workbook bytes after checking that the data and
-formulas are unchanged. The finalizer still checks editable charts, tables,
-geometry and fonts. Use fresh `M3_BUILD_DIR` / `M3_FINAL_PPTX` paths for revisions.
+The redesigned deck imports the existing presentation (or `M3_SOURCE_PPTX`)
+for source inspection and preserves its canvas/theme. It then rebuilds the
+requested story from frozen JSON: the four comparisons, separate D1/D5
+hypotheses and controls, and conclusions. M2 context, paired intervals and
+complete baseline values are backup slides. The synthetic width chart focuses
+on train/test MSE with ridge/noise references; the backup table preserves every
+random-feature width value without compressing the main chart's useful scale.
+
+Charts and tables remain native/editable. The redesigned chart series use new
+workbook snapshots of the complete measured JSON, rather than attaching old
+workbooks to changed series. The finalizer checks charts, tables, geometry and
+fonts. Use fresh `M3_BUILD_DIR` and `M3_FINAL_PPTX` paths for revisions. The old
+`restore_m3_chart_sources.py` helper remains for the historical append-only workflow.
 
 ## Scope and counts
 

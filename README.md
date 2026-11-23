@@ -64,8 +64,8 @@ git-ignored. **None of the 72 main network runs met the strict convergence
 criterion**; the report treats their rankings as budget-conditioned results.
 
 The M3 report now verifies and relates M2's frozen results without pooling the
-two studies. The nine-slide deck includes budget context and the separately
-frozen Fashion-MNIST size extension. M3's
+two studies. The twelve-slide deck has nine main slides and three backup slides, including
+separate D1/D5 explanations and the completed Fashion-MNIST size extension. M3's
 optional H2 dense sweep still needs M5's measured threshold brackets; none
 are published in the current repository. Existing holdout selections are
 protected against reselection, and M3's log writer preserves other members' audit sections.

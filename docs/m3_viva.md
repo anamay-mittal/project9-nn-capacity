@@ -36,6 +36,12 @@ The Fashion-MNIST size sweep is an additional user-requested extension beyond
 the two-day scope, with its own freeze/audit. See `report/05b_fmnist_size.md` for
 its measured results; keep the original study's counts separate.
 
+The PowerPoint presents these groups in slides 3–8, after the research question
+and experiment map. Slide 9 closes the main presentation. Slides 10–12 are
+backup evidence for compute budgets, paired intervals and baseline values.
+D1 and D5 each have their own setup, hypothesis, controlled changes and measured
+interpretation. Keep the distinction between descriptive sweeps and diagnoses.
+
 ## Network width and parameter count
 
 A hidden unit computes a nonlinear feature of the input. With input dimension
