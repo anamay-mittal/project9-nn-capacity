@@ -1,0 +1,168 @@
+{
+  "split": "val",
+  "groups": [
+    {
+      "experiment": "E4.2",
+      "task": "fmnist",
+      "n": 1000,
+      "width": 256,
+      "rho": 0.0,
+      "evaluation": {
+        "mean": 0.8018666666666666,
+        "data_sd": 0.009330237581826838,
+        "init_sd": 0.0023570226039551605,
+        "data_seed_means": {
+          "1": 0.7929999999999999,
+          "0": 0.8116,
+          "2": 0.8009999999999999
+        },
+        "n_data": 3,
+        "n_runs": 6,
+        "n_success": 6,
+        "failed": 0
+      },
+      "training": {
+        "mean": 1.0,
+        "data_sd": 0.0,
+        "init_sd": 0.0,
+        "data_seed_means": {
+          "1": 1.0,
+          "0": 1.0,
+          "2": 1.0
+        },
+        "n_data": 3,
+        "n_runs": 6,
+        "n_success": 6,
+        "failed": 0
+      },
+      "fit_count": 6,
+      "fit_epoch_mean": 129.66666666666666,
+      "fit_epoch_data_sd": 19.05474569059722,
+      "fit_epoch_data_seed_means": {
+        "1": 111.5,
+        "0": 149.5,
+        "2": 128.0
+      },
+      "fit_seconds_mean": 7.786689194334031,
+      "fit_seconds_data_sd": 1.3413560694534803,
+      "fit_seconds_data_seed_means": {
+        "1": 6.728152122501342,
+        "0": 9.295171984500485,
+        "2": 7.336743476000265
+      },
+      "fit_seconds_count": 6,
+      "max_budget_count": 6,
+      "diverged_count": 0,
+      "failed_count": 0
+    },
+    {
+      "experiment": "E4.2",
+      "task": "fmnist",
+      "n": 1000,
+      "width": 256,
+      "rho": 0.5,
+      "evaluation": {
+        "mean": 0.5276333333333334,
+        "data_sd": 0.018827196640321495,
+        "init_sd": 0.0018384776310850044,
+        "data_seed_means": {
+          "1": 0.5454,
+          "0": 0.5296000000000001,
+          "2": 0.5079
+        },
+        "n_data": 3,
+        "n_runs": 6,
+        "n_success": 6,
+        "failed": 0
+      },
+      "training": {
+        "mean": 1.0,
+        "data_sd": 0.0,
+        "init_sd": 0.0,
+        "data_seed_means": {
+          "1": 1.0,
+          "0": 1.0,
+          "2": 1.0
+        },
+        "n_data": 3,
+        "n_runs": 6,
+        "n_success": 6,
+        "failed": 0
+      },
+      "fit_count": 6,
+      "fit_epoch_mean": 219.5,
+      "fit_epoch_data_sd": 33.75277766347534,
+      "fit_epoch_data_seed_means": {
+        "1": 195.0,
+        "0": 258.0,
+        "2": 205.5
+      },
+      "fit_seconds_mean": 13.245658637833307,
+      "fit_seconds_data_sd": 1.6127642797484802,
+      "fit_seconds_data_seed_means": {
+        "1": 12.660158794000381,
+        "0": 15.069388988000355,
+        "2": 12.007428131499182
+      },
+      "fit_seconds_count": 6,
+      "max_budget_count": 6,
+      "diverged_count": 0,
+      "failed_count": 0
+    },
+    {
+      "experiment": "E4.2",
+      "task": "fmnist",
+      "n": 1000,
+      "width": 256,
+      "rho": 1.0,
+      "evaluation": {
+        "mean": 0.09156666666666667,
+        "data_sd": 0.012435969336297566,
+        "init_sd": 0.0024984439601924706,
+        "data_seed_means": {
+          "1": 0.1011,
+          "2": 0.0775,
+          "0": 0.0961
+        },
+        "n_data": 3,
+        "n_runs": 6,
+        "n_success": 6,
+        "failed": 0
+      },
+      "training": {
+        "mean": 1.0,
+        "data_sd": 0.0,
+        "init_sd": 0.0,
+        "data_seed_means": {
+          "1": 1.0,
+          "2": 1.0,
+          "0": 1.0
+        },
+        "n_data": 3,
+        "n_runs": 6,
+        "n_success": 6,
+        "failed": 0
+      },
+      "fit_count": 6,
+      "fit_epoch_mean": 221.16666666666666,
+      "fit_epoch_data_sd": 19.002192855913588,
+      "fit_epoch_data_seed_means": {
+        "1": 221.5,
+        "2": 202.0,
+        "0": 240.0
+      },
+      "fit_seconds_mean": 12.859200500000952,
+      "fit_seconds_data_sd": 1.417905650989618,
+      "fit_seconds_data_seed_means": {
+        "1": 12.607201991999318,
+        "2": 11.584189761502785,
+        "0": 14.386209746500754
+      },
+      "fit_seconds_count": 6,
+      "max_budget_count": 6,
+      "diverged_count": 0,
+      "failed_count": 0
+    }
+  ],
+  "time_to_fit_note": "Only recorded fit_elapsed_seconds values are plotted; absent means unavailable."
+}

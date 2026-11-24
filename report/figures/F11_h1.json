@@ -1,0 +1,30 @@
+{
+  "points": [
+    {
+      "n": 100,
+      "low": 1.0,
+      "high": 4.0,
+      "midpoint": 2.5
+    },
+    {
+      "n": 300,
+      "low": 4.0,
+      "high": 16.0,
+      "midpoint": 10.0
+    },
+    {
+      "n": 1000,
+      "low": 32.0,
+      "high": 64.0,
+      "midpoint": 48.0
+    }
+  ],
+  "estimated_slope": 0.04659090909090909,
+  "bracket_slope": [
+    0.030272727272727274,
+    0.06290909090909091
+  ],
+  "theoretical_slope": 0.045454545454545456,
+  "slope_ratio": 1.025,
+  "interpretation": "coarse bracket comparison; three n values do not establish asymptotic linearity"
+}

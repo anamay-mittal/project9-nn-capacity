@@ -50,7 +50,11 @@ test_eval.py   the only script allowed to read the test sets
 | M3 [runbook](docs/m3_capacity.md), [viva guide](docs/m3_viva.md), report and editable slides | supplied; see the report and `report/slides/` |
 | M2 fixed-compute study and [F9 report](report/08_compute_budgets.md) | complete; 114 evaluated models; integrated into M3's report and presentation |
 | M3 additional Fashion-MNIST size sweep, fixed width 64 | complete; 360 pilot attempts and 96 evaluated models; [design](docs/m3_fmnist_size.md), [results](report/05b_fmnist_size.md) |
-| Case D2, assembled F10 and final report edit (M1); M4/M5 studies | pending their owners |
+| Case D2, assembled F10 and final report edit (M1); M4 studies | pending their owners |
+| M5 Section 8 threshold grid, H1 analysis and F11 | measured; see [report](report/09_memorization_threshold.md) |
+| M5 E4.1, F7 and H1/F11 | synthetic E4.1 reused from measured Section 8 runs; F7 is validation-only |
+| M5 E4.2 and F8 | 18 Fashion-MNIST runs complete; F8 reports fit time and clean-label validation accuracy |
+| M5 H2/F12 | officially dropped under the reduced scope; an exploratory n=1,000 validation figure is retained as a non-deliverable artifact |
 
 Reproduce Part 1: `pytest`, then `python -m experiments.gradcheck_study` and
 `python -m analysis.figures F1`.
@@ -64,11 +68,12 @@ git-ignored. **None of the 72 main network runs met the strict convergence
 criterion**; the report treats their rankings as budget-conditioned results.
 
 The M3 report now verifies and relates M2's frozen results without pooling the
-two studies. The twelve-slide deck has nine main slides and three backup slides, including
-separate D1/D5 explanations and the completed Fashion-MNIST size extension. M3's
-optional H2 dense sweep still needs M5's measured threshold brackets; none
-are published in the current repository. Existing holdout selections are
-protected against reselection, and M3's log writer preserves other members' audit sections.
+two studies. The twelve-slide M3 deck contains nine main slides and three backup slides,
+including separate D1/D5 explanations and the completed Fashion-MNIST size extension.
+M5's H1 thresholds and validation-side random-label results are integrated. H2/F12
+is dropped under the recorded reduced scope. Remaining regularization, diagnosis,
+held-out reporting and final assembly are being completed on `project-completion`.
+Existing frozen records and selections remain protected.
 
 ## Who owns what
 
