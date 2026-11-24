@@ -82,3 +82,18 @@ under the 4,414,208,000-MAdd ceiling. The linear variants share the M3 penalty 0
 
 Frozen 114 attempts, including closed-form ridge.
 <!-- M2 frozen selections end -->
+
+<!-- Project completion selections begin -->
+## Frozen project-completion choices
+
+| Cell | Selected weight decay | Mean validation loss |
+|---|---|---|
+| synthetic_overfit | 0.01 | 0.05543349 |
+| synthetic_balanced | 0.01 | 0.03819535 |
+| fmnist_overfit | 0.1 | 0.80784653 |
+| fmnist_balanced | 0.01 | 0.57191129 |
+
+D2 low-budget rate: 0.003, chosen only on the full six-run validation pilot.
+Patience 20; restore best validation weights. Original M3 network rates are otherwise reused.
+Completion and fixed-validation-size checks are exploratory additions using the already-used holdout.
+<!-- Project completion selections end -->
