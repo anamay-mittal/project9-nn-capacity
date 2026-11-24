@@ -49,7 +49,11 @@ test_eval.py   the only script allowed to read the test sets
 | Shared data, PCA, baselines, runner, checkpoints, compute accounting and guarded test evaluation | implemented to complete M3 |
 | M3 [runbook](docs/m3_capacity.md), [viva guide](docs/m3_viva.md), report and editable slides | supplied; see the report and `report/slides/` |
 | M2 fixed-compute study and [F9 report](report/08_compute_budgets.md) | complete; 114 evaluated models; integrated into M3's report and presentation |
-| Case D2, assembled F10 and final report edit (M1); M4/M5 studies | pending their owners |
+| Case D2, assembled F10 and final report edit (M1); M4 studies | pending their owners |
+| M5 Section 8 threshold grid, H1 analysis and F11 | measured; see [report](report/09_memorization_threshold.md) |
+| M5 E4.1, F7 and H1/F11 | synthetic E4.1 reused from measured Section 8 runs; F7 is validation-only |
+| M5 E4.2 and F8 | 18 Fashion-MNIST runs complete; F8 reports fit time and clean-label validation accuracy |
+| M5 H2/F12 | officially dropped under the reduced scope; an exploratory n=1,000 validation figure is retained as a non-deliverable artifact |
 
 Reproduce Part 1: `pytest`, then `python -m experiments.gradcheck_study` and
 `python -m analysis.figures F1`.
@@ -63,10 +67,13 @@ git-ignored. **None of the 72 main network runs met the strict convergence
 criterion**; the report treats their rankings as budget-conditioned results.
 
 The M3 report now verifies and relates M2's frozen results without pooling the
-two studies. The eight-slide deck includes a budget-context appendix. M3's
-optional H2 dense sweep still needs M5's measured threshold brackets; none
-are published in the current repository. Existing holdout selections are
-protected against reselection, and M3's log writer preserves other members' audit sections.
+two studies. The eight-slide deck includes a budget-context appendix. M5 has
+completed E4.2 and F8, measured threshold brackets and F11, and retained a
+validation-only exploratory F12 for n=1,000 from existing M3 results. H2 is
+officially dropped under the reduced scope; the exploratory figure and
+prepared handoff are historical artifacts, not pending deliverables. E4.3 is
+entirely M4-owned. Existing holdout selections are protected against
+reselection, and M3's log writer preserves other members' audit sections.
 
 ## Who owns what
 
