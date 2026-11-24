@@ -1,0 +1,34 @@
+{
+  "runs": [
+    {
+      "path": "results/validation_sensitivity/VALIDATION_size/827984396936cda12e0e.json",
+      "training_sha256": "1d40493c35008e9479bd44bb3fad17ea2f5761c9568819dfa2935492c9cc369b"
+    },
+    {
+      "path": "results/validation_sensitivity/VALIDATION_size/5d3ecf416fe37bc454ee.json",
+      "training_sha256": "04688acf1436b91b4d7c7fb4562c84160c504e0202d266d15c010138ff6ff552"
+    },
+    {
+      "path": "results/validation_sensitivity/VALIDATION_size/1bbdcf2037f59e67fa38.json",
+      "training_sha256": "da3f61d421924ca892130bd6fa642cc58bc369e601a4ec7c0d2cb41e50c9d287"
+    },
+    {
+      "path": "results/validation_sensitivity/VALIDATION_size/7d1cd70f6c7b394e0ead.json",
+      "training_sha256": "cf2f97b7af08d949f35d662dbceadfd3a64de6612bd14729f44113b225ddbc18"
+    },
+    {
+      "path": "results/validation_sensitivity/VALIDATION_size/9c79f7e24816b35ad1d6.json",
+      "training_sha256": "b3485a758fdb20e8c6a7ab31255e78da4f6b9aa9e58b37dafc2713a20b8f581e"
+    },
+    {
+      "path": "results/validation_sensitivity/VALIDATION_size/39b630d7effb41ceeb7a.json",
+      "training_sha256": "0e2d1486cf6695eb35e38eedd94167f27c3a0dea07b32cef8ea4ee8fe076944e"
+    }
+  ],
+  "selection_files": [
+    "docs/validation_sensitivity_design.md",
+    "scripts/validation_sensitivity.py",
+    "analysis/m3_learning_rates.json"
+  ],
+  "exploratory_completion": true
+}
