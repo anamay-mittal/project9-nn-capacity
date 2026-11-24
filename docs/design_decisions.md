@@ -118,3 +118,21 @@ with learning rates selected on validation loss for each width and the
 iterative linear baseline. Changes in width rankings can reflect the optimizer,
 learning rate, and stopping rule. The iterative linear models and closed-form
 ridge use the same M3-selected penalty.
+
+
+## November 24, 2026: authorized whole-project completion
+
+The user authorized completing the remaining members' work. The immutable
+added design is `project_completion_design.md`; its source snapshot and
+validation-only choices were committed before model scoring. This adds four
+A/B/C regularization cells, E4.3, D2/D4/D6, matched held-out F7/F8 models and
+final F10/report/presentation assembly. C now restores its best validation
+checkpoint even when a cap arrives before patience. Statistics use independent
+data-seed means, paired t intervals and data-seed bootstrap.
+
+M5's latest published scope drops H2/F12. F4, the main ReLU comparison, arm D,
+raw-pixel and other full-plan extras remain excluded. The requested fourth M3
+comparison and a fixed-hyperparameter validation-size isolation check are
+included. Original frozen M2/M3/M5 records, selections and test audits remain
+unchanged. The later completion reuses an already-inspected holdout, so its
+comparisons are explicitly exploratory rather than independent confirmation.

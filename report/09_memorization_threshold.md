@@ -61,14 +61,10 @@ Mean validation MSE (init repeats averaged within each data seed) was
 near the threshold, but does not resolve whether the peak occurs at the
 threshold or just above it. No test metrics were used.
 
-The historical exploratory figure is `report/figures/F12_val.png`; per-run
-values and normalized bracket coordinates are in
-`report/figures/F12_val.csv`, with coverage and aggregate summary in
-[`analysis/m5_h2_exploratory.json`](../analysis/m5_h2_exploratory.json). The
-previously prepared 72-run handoff is retained at
-`experiments/generated/m5/h2_handoff.manifest.json` with its summary in
-[`analysis/m5_h2_handoff_summary.json`](../analysis/m5_h2_handoff_summary.json).
-It is historical only and should not be run as M5 work.
+The exploratory calculation is historical context only. Its generated F12
+images, handoff manifests and summary files are not included as deliverables.
+The dormant analysis utilities can reconstruct validation-only context from
+saved records, but H2/F12 is not part of the final figure command.
 
 E4.3 is entirely owned by M4 and is outside this report's scope.
 
@@ -80,5 +76,9 @@ Commands for the threshold grid and scoped analysis are in
 [`analysis/m5_thresholds.json`](../analysis/m5_thresholds.json). F11 and its
 numeric table are [`report/figures/F11.png`](figures/F11.png) and
 [`report/figures/F11.csv`](figures/F11.csv). H2/F12 is dropped; the retained
-F12 validation artifact is exploratory only. No synthetic test split was read
+validation-only F12 discussion is exploratory only. No synthetic test split was read
 by M5.
+
+The complete group report adds a separately frozen matched held-out F7/F8
+study and E4.3. See [the added memorization report](07b_heldout_memorization.md)
+and [the complete report](REPORT.md); original H1 records are unchanged.

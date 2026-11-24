@@ -5060,11 +5060,21 @@
     "val_mse": 0.8005401857473082,
     "val_metric": 0.8005401857473082
   },
-  "test": null,
+  "test": {
+    "loss": 0.3779505693848545,
+    "mse": 0.755901138769709,
+    "metric": 0.755901138769709,
+    "excess_risk": 0.7079284805881213,
+    "noise_variance": 0.04797265818158773
+  },
   "noise_variance": 0.04797265818158773,
   "teacher_seed": 2026,
   "fit_elapsed_seconds": 18.694709199997305,
   "checkpoint": "results\\project_completion\\checkpoints\\E4.3\\1c6ed4af45aa43d9ef38.npz",
   "checkpoint_sha256": "162714a1a7ebde3ed73c9cc78c964ba1fe8fe69bd7003f043f148dfbee95e81d",
-  "wall_seconds": 39.58056110000325
+  "wall_seconds": 39.58056110000325,
+  "test_evaluation": {
+    "freeze_commit": "d68bd11538148f1162f6055027a4a60252af2ae3",
+    "timestamp_utc": "2026-11-24T17:31:24.793919+00:00"
+  }
 }

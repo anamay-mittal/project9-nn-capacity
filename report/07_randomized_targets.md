@@ -1,3 +1,7 @@
+> Historical M5 validation-side study. For the final matched held-out F7/F8
+> and completed E4.3, see [section 7b](07b_heldout_memorization.md) and the
+> [assembled report](REPORT.md). The records described below remain unchanged.
+
 # 7. Randomized labels and targets (M5)
 
 ## Question and method

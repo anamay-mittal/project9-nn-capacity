@@ -225,12 +225,13 @@ does not determine the explanation.
 Do not invent an unmeasured crossover or change settings using test results.
 
 **What if double descent does not appear?** This reduced grid is not the dense
-threshold experiment. M5's measured memorization brackets are needed for H2;
-absence of a peak on five widths does not settle that broader hypothesis.
+threshold experiment. H2/F12 was dropped from the final reduced scope. M5's measured H1 brackets
+are available, but this project makes no double-descent conclusion.
 
-**What remains outside your completed core?** M4's regularization experiments,
-M5's memorization-threshold search and H2, M1's assembled F10, the raw-pixel
-sensitivity check and any additional seeds beyond the reduced scope.
+**How does M3 fit into the final project?** The group report integrates the
+regularization, memorization, H1 and F10 studies. M3 owns the four capacity
+comparisons and D1/D5. H2/F12, the raw-pixel check and additional seeds beyond
+the reduced scope are excluded.
 
 ## Measured findings to remember
 
@@ -299,7 +300,7 @@ whose main-network count remains 0 of 72. GD also changes learning rate,
 momentum and stopping policy, so its comparison with SGD cannot isolate
 training time alone. The GD risk means include capped runs.
 
-**What can you say about H2 now?** The optional dense sweep still needs M5's
-measured memorization-threshold brackets. M5 has not published those results
-in the updated repository. Keep H2 pending until those measurements exist,
-then preregister a fresh design before evaluating its held-out results.
+**What can you say about H2 now?** M5 measured H1 brackets [1,4], [4,16]
+and [32,64] at n=100,300,1000. H2/F12 was officially dropped from the
+reduced scope. H1 is a budget-conditioned training threshold, not evidence
+that a double-descent generalization peak was measured.

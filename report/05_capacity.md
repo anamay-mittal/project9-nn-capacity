@@ -284,11 +284,12 @@ they have no independent LR pilot, so their optimization quality is a limitation
 of the feature-learning comparison. The 50-epoch pilot may prefer rates that
 are not optimal at the longer main budget. PCA results apply to this compressed
 representation; no raw-pixel sensitivity run is included. SGD stopping failures
-limit capacity-only conclusions. H2's dense sweep awaits M5's measured m*(n)
-brackets and remains outside the completed core M3 results.
+limit capacity-only conclusions. H2/F12 was dropped from the final reduced scope. M5's measured H1 brackets
+are retained, without claiming a pure architectural capacity law.
 
 M3 supplies the pilot, width/size comparisons, baseline analysis, F2/F3 and
 D1/D5 evidence. The shared infrastructure implemented here unblocks these
-experiments. M1 still assembles F10; M4 and M5 retain their own project sections.
+experiments. The final group report now assembles F10 alongside the regularization and
+memorization sections, retaining the separate freezes and original evidence.
 
 Dataset source: [Fashion-MNIST publisher repository](https://github.com/zalandoresearch/fashion-mnist).

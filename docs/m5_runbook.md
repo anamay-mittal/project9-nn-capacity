@@ -68,8 +68,8 @@ continuous threshold. No pass in the grid is reported as unbracketed.
 ## H2 scope
 
 H2 was officially dropped under the reduced scope and has no remaining M5
-experiment or conclusion requirement. The previously prepared M3 handoff and
-the validation-only `F12_val` exploration are retained for provenance only;
+experiment or conclusion requirement. The old M3 handoff and validation-only F12 discussion are historical context;
+their generated manifests/figures are not included as deliverables;
 do not treat them as pending work or run the handoff as part of M5. E4.3 is
 entirely M4-owned.
 
@@ -93,3 +93,11 @@ python -m analysis.m5 --thresholds analysis/m5_thresholds.json \
   --m5-results results/m5 --m3-results results/m3_complete \
   --figures report/figures --report /tmp/m5_summary.json
 ```
+
+## Final group integration
+
+Original M5 F7/F8 are validation-side context. The final `analysis.figures`
+command generates F7/F8 from the separately frozen matched completion study,
+which supplies guarded held-out metrics without assuming historical checkpoints
+exist. E4.3 is completed in that study. See `project_completion_runbook.md`.
+The original H1 thresholds and F11 remain unchanged.
