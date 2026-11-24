@@ -1,0 +1,1588 @@
+{
+  "thresholds": [
+    {
+      "n": 100,
+      "task": "synthetic",
+      "fit_task": "regression",
+      "rho": 1.0,
+      "pass_rule": {
+        "minimum_fits": 5,
+        "total_runs": 6
+      },
+      "widths": [
+        1,
+        4,
+        16,
+        32,
+        64,
+        256
+      ],
+      "tested_widths": [
+        1,
+        4,
+        16,
+        32,
+        64,
+        256
+      ],
+      "last_failing_width": 1,
+      "first_passing_width": 4,
+      "threshold_bracket": [
+        1,
+        4
+      ],
+      "threshold_uncertainty": 3,
+      "bracket_status": "bracketed",
+      "non_monotonic": false,
+      "empirical_minimum": 4,
+      "counts": {
+        "1": {
+          "fit": 0,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": false
+        },
+        "4": {
+          "fit": 5,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": true
+        },
+        "16": {
+          "fit": 6,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": true
+        },
+        "32": {
+          "fit": 6,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": true
+        },
+        "64": {
+          "fit": 6,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": true
+        },
+        "256": {
+          "fit": 6,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": true
+        }
+      },
+      "seed_pairs": [
+        {
+          "data_seed": 0,
+          "init_seed": 0
+        },
+        {
+          "data_seed": 0,
+          "init_seed": 1
+        },
+        {
+          "data_seed": 1,
+          "init_seed": 0
+        },
+        {
+          "data_seed": 1,
+          "init_seed": 1
+        },
+        {
+          "data_seed": 2,
+          "init_seed": 0
+        },
+        {
+          "data_seed": 2,
+          "init_seed": 1
+        }
+      ],
+      "base_config": {
+        "task": "synthetic",
+        "lr": 0.03,
+        "activation": "tanh",
+        "init_scale": 1.0,
+        "optimizer": "sgd",
+        "momentum": 0.9,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "patience": 20,
+        "stopping": "budget",
+        "max_epochs": null,
+        "budget_madds": 4414208000
+      },
+      "runs": [
+        {
+          "config_id": "aaaf2fe0e8c5a6040754",
+          "source_file": "results/m5/M5_H1_n100/aaaf2fe0e8c5a6040754.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 513279,
+          "madds": 4414203700,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "ad8e3c184d84a32cfe54",
+          "source_file": "results/m5/M5_H1_n100/ad8e3c184d84a32cfe54.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 513279,
+          "madds": 4414203700,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "471a3db7c82c48512c86",
+          "source_file": "results/m5/M5_H1_n100/471a3db7c82c48512c86.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 513279,
+          "madds": 4414203700,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "c8c442da16e9117bd6de",
+          "source_file": "results/m5/M5_H1_n100/c8c442da16e9117bd6de.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 513279,
+          "madds": 4414203700,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "70d7c0a06588690938c4",
+          "source_file": "results/m5/M5_H1_n100/70d7c0a06588690938c4.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 513279,
+          "madds": 4414203700,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "c35b4155d5e4700813b5",
+          "source_file": "results/m5/M5_H1_n100/c35b4155d5e4700813b5.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 513279,
+          "madds": 4414203700,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "e2c8810f4aac050e003c",
+          "source_file": "results/m5/M5_H1_n100/e2c8810f4aac050e003c.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 128319,
+          "madds": 4414190800,
+          "fit_epoch": 1021
+        },
+        {
+          "config_id": "a48e67005e5a2fa6c4ce",
+          "source_file": "results/m5/M5_H1_n100/a48e67005e5a2fa6c4ce.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 128319,
+          "madds": 4414190800,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "1a50e91ecbc38087cdd3",
+          "source_file": "results/m5/M5_H1_n100/1a50e91ecbc38087cdd3.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 128319,
+          "madds": 4414190800,
+          "fit_epoch": 7462
+        },
+        {
+          "config_id": "ae4562f503efcb3a2017",
+          "source_file": "results/m5/M5_H1_n100/ae4562f503efcb3a2017.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 128319,
+          "madds": 4414190800,
+          "fit_epoch": 3966
+        },
+        {
+          "config_id": "1c7981d47f07d9ac19e4",
+          "source_file": "results/m5/M5_H1_n100/1c7981d47f07d9ac19e4.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 128319,
+          "madds": 4414190800,
+          "fit_epoch": 5906
+        },
+        {
+          "config_id": "f6b5a2366d091d25572d",
+          "source_file": "results/m5/M5_H1_n100/f6b5a2366d091d25572d.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 128319,
+          "madds": 4414190800,
+          "fit_epoch": 10671
+        },
+        {
+          "config_id": "576522c7d040043c5120",
+          "source_file": "results/m5/M5_H1_n100/576522c7d040043c5120.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 32079,
+          "madds": 4414139200,
+          "fit_epoch": 136
+        },
+        {
+          "config_id": "de7c048ddb164791072c",
+          "source_file": "results/m5/M5_H1_n100/de7c048ddb164791072c.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 32079,
+          "madds": 4414139200,
+          "fit_epoch": 114
+        },
+        {
+          "config_id": "1101159553973c34114a",
+          "source_file": "results/m5/M5_H1_n100/1101159553973c34114a.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 32079,
+          "madds": 4414139200,
+          "fit_epoch": 159
+        },
+        {
+          "config_id": "86669876aa8371c43063",
+          "source_file": "results/m5/M5_H1_n100/86669876aa8371c43063.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 32079,
+          "madds": 4414139200,
+          "fit_epoch": 121
+        },
+        {
+          "config_id": "fdd358cfb99e28af40c7",
+          "source_file": "results/m5/M5_H1_n100/fdd358cfb99e28af40c7.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 32079,
+          "madds": 4414139200,
+          "fit_epoch": 156
+        },
+        {
+          "config_id": "9fa9b36827ad9130754c",
+          "source_file": "results/m5/M5_H1_n100/9fa9b36827ad9130754c.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 32079,
+          "madds": 4414139200,
+          "fit_epoch": 103
+        },
+        {
+          "config_id": "1707483b207efa6e470a",
+          "source_file": "results/m5/M5_H1_n100/1707483b207efa6e470a.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 16039,
+          "madds": 4414070400,
+          "fit_epoch": 117
+        },
+        {
+          "config_id": "007e4dc92b8a0b2b467b",
+          "source_file": "results/m5/M5_H1_n100/007e4dc92b8a0b2b467b.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 16039,
+          "madds": 4414070400,
+          "fit_epoch": 120
+        },
+        {
+          "config_id": "0b2d0c69aaed7c5c13cb",
+          "source_file": "results/m5/M5_H1_n100/0b2d0c69aaed7c5c13cb.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 16039,
+          "madds": 4414070400,
+          "fit_epoch": 111
+        },
+        {
+          "config_id": "e29c6255cb9ce9449a97",
+          "source_file": "results/m5/M5_H1_n100/e29c6255cb9ce9449a97.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 16039,
+          "madds": 4414070400,
+          "fit_epoch": 110
+        },
+        {
+          "config_id": "450f0cf4018720ad7776",
+          "source_file": "results/m5/M5_H1_n100/450f0cf4018720ad7776.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 16039,
+          "madds": 4414070400,
+          "fit_epoch": 115
+        },
+        {
+          "config_id": "84e9da4945147bcf6cec",
+          "source_file": "results/m5/M5_H1_n100/84e9da4945147bcf6cec.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 16039,
+          "madds": 4414070400,
+          "fit_epoch": 99
+        },
+        {
+          "config_id": "20af4fc93d1f96050334",
+          "source_file": "results/m5/M5_H1_n100/20af4fc93d1f96050334.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 8019,
+          "madds": 4413932800,
+          "fit_epoch": 263
+        },
+        {
+          "config_id": "fb721f4cdb6409df491b",
+          "source_file": "results/m5/M5_H1_n100/fb721f4cdb6409df491b.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 8019,
+          "madds": 4413932800,
+          "fit_epoch": 287
+        },
+        {
+          "config_id": "36d7a1650e7d303001eb",
+          "source_file": "results/m5/M5_H1_n100/36d7a1650e7d303001eb.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 8019,
+          "madds": 4413932800,
+          "fit_epoch": 292
+        },
+        {
+          "config_id": "72b2456d7c9f53c00451",
+          "source_file": "results/m5/M5_H1_n100/72b2456d7c9f53c00451.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 8019,
+          "madds": 4413932800,
+          "fit_epoch": 275
+        },
+        {
+          "config_id": "7615f21e95469474675a",
+          "source_file": "results/m5/M5_H1_n100/7615f21e95469474675a.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 8019,
+          "madds": 4413932800,
+          "fit_epoch": 246
+        },
+        {
+          "config_id": "90ece88637dc64907d33",
+          "source_file": "results/m5/M5_H1_n100/90ece88637dc64907d33.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 8019,
+          "madds": 4413932800,
+          "fit_epoch": 273
+        },
+        {
+          "config_id": "3a7c2c9dcc7af809bdd6",
+          "source_file": "results/m5/M5_H1_n100/3a7c2c9dcc7af809bdd6.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 2004,
+          "madds": 4413107200,
+          "fit_epoch": 432
+        },
+        {
+          "config_id": "3a62249588bdb50e4993",
+          "source_file": "results/m5/M5_H1_n100/3a62249588bdb50e4993.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 2004,
+          "madds": 4413107200,
+          "fit_epoch": 442
+        },
+        {
+          "config_id": "795a59181e686849f2b8",
+          "source_file": "results/m5/M5_H1_n100/795a59181e686849f2b8.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 2004,
+          "madds": 4413107200,
+          "fit_epoch": 492
+        },
+        {
+          "config_id": "44ba82c7f3ed15ec99c1",
+          "source_file": "results/m5/M5_H1_n100/44ba82c7f3ed15ec99c1.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 2004,
+          "madds": 4413107200,
+          "fit_epoch": 429
+        },
+        {
+          "config_id": "b39ff47c3adb27f0c507",
+          "source_file": "results/m5/M5_H1_n100/b39ff47c3adb27f0c507.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 2004,
+          "madds": 4413107200,
+          "fit_epoch": 418
+        },
+        {
+          "config_id": "037fcfc394797b27a8c8",
+          "source_file": "results/m5/M5_H1_n100/037fcfc394797b27a8c8.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 2004,
+          "madds": 4413107200,
+          "fit_epoch": 399
+        }
+      ],
+      "method": "binary visitation on a finite log grid, then full-grid audit",
+      "note": "The bracket is the adjacent tested grid interval; it does not claim an exact continuous threshold.",
+      "grid_sha256": "12f4277d32fad74b4c1f050149900076e2f6bf745f48e1b98ea92e7bab5f9d97"
+    },
+    {
+      "n": 300,
+      "task": "synthetic",
+      "fit_task": "regression",
+      "rho": 1.0,
+      "pass_rule": {
+        "minimum_fits": 5,
+        "total_runs": 6
+      },
+      "widths": [
+        1,
+        4,
+        16,
+        32,
+        64,
+        256
+      ],
+      "tested_widths": [
+        1,
+        4,
+        16,
+        32,
+        64,
+        256
+      ],
+      "last_failing_width": 4,
+      "first_passing_width": 16,
+      "threshold_bracket": [
+        4,
+        16
+      ],
+      "threshold_uncertainty": 12,
+      "bracket_status": "bracketed",
+      "non_monotonic": false,
+      "empirical_minimum": 16,
+      "counts": {
+        "1": {
+          "fit": 0,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": false
+        },
+        "4": {
+          "fit": 0,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": false
+        },
+        "16": {
+          "fit": 6,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": true
+        },
+        "32": {
+          "fit": 6,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": true
+        },
+        "64": {
+          "fit": 6,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": true
+        },
+        "256": {
+          "fit": 6,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": true
+        }
+      },
+      "seed_pairs": [
+        {
+          "data_seed": 0,
+          "init_seed": 0
+        },
+        {
+          "data_seed": 0,
+          "init_seed": 1
+        },
+        {
+          "data_seed": 1,
+          "init_seed": 0
+        },
+        {
+          "data_seed": 1,
+          "init_seed": 1
+        },
+        {
+          "data_seed": 2,
+          "init_seed": 0
+        },
+        {
+          "data_seed": 2,
+          "init_seed": 1
+        }
+      ],
+      "base_config": {
+        "task": "synthetic",
+        "lr": 0.03,
+        "activation": "tanh",
+        "init_scale": 1.0,
+        "optimizer": "sgd",
+        "momentum": 0.9,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "patience": 20,
+        "stopping": "budget",
+        "max_epochs": null,
+        "budget_madds": 4414208000
+      },
+      "runs": [
+        {
+          "config_id": "ebbea43bc1e9950e0c13",
+          "source_file": "results/m5/M5_H1_n300/ebbea43bc1e9950e0c13.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 171092,
+          "madds": 4414186500,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "8990966f3b792eb16a27",
+          "source_file": "results/m5/M5_H1_n300/8990966f3b792eb16a27.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 171092,
+          "madds": 4414186500,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "24e9a4a560ccbfe0dc56",
+          "source_file": "results/m5/M5_H1_n300/24e9a4a560ccbfe0dc56.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 171092,
+          "madds": 4414186500,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "ad64f110afa7dc1f89aa",
+          "source_file": "results/m5/M5_H1_n300/ad64f110afa7dc1f89aa.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 171092,
+          "madds": 4414186500,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "96be41fa20366264bf1d",
+          "source_file": "results/m5/M5_H1_n300/96be41fa20366264bf1d.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 171092,
+          "madds": 4414186500,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "784d6ecf242f8e2d4145",
+          "source_file": "results/m5/M5_H1_n300/784d6ecf242f8e2d4145.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 171092,
+          "madds": 4414186500,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "9ad5d21a68dd1ba71425",
+          "source_file": "results/m5/M5_H1_n300/9ad5d21a68dd1ba71425.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 42772,
+          "madds": 4414122000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "2c928533b4d314c80e4c",
+          "source_file": "results/m5/M5_H1_n300/2c928533b4d314c80e4c.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 42772,
+          "madds": 4414122000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "e09fafc62bdfab9b29e6",
+          "source_file": "results/m5/M5_H1_n300/e09fafc62bdfab9b29e6.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 42772,
+          "madds": 4414122000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "696b5b5473437e484fa5",
+          "source_file": "results/m5/M5_H1_n300/696b5b5473437e484fa5.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 42772,
+          "madds": 4414122000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "0c00a1ccfd031514c8f5",
+          "source_file": "results/m5/M5_H1_n300/0c00a1ccfd031514c8f5.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 42772,
+          "madds": 4414122000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "1905f08ca965b1d4627d",
+          "source_file": "results/m5/M5_H1_n300/1905f08ca965b1d4627d.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 42772,
+          "madds": 4414122000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "051cd37148a623678e87",
+          "source_file": "results/m5/M5_H1_n300/051cd37148a623678e87.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 10692,
+          "madds": 4413864000,
+          "fit_epoch": 280
+        },
+        {
+          "config_id": "bf272e693c7c98d9bb46",
+          "source_file": "results/m5/M5_H1_n300/bf272e693c7c98d9bb46.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 10692,
+          "madds": 4413864000,
+          "fit_epoch": 299
+        },
+        {
+          "config_id": "637bf0c3d1ed995b8380",
+          "source_file": "results/m5/M5_H1_n300/637bf0c3d1ed995b8380.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 10692,
+          "madds": 4413864000,
+          "fit_epoch": 298
+        },
+        {
+          "config_id": "b9a82ab9be14dea7dc87",
+          "source_file": "results/m5/M5_H1_n300/b9a82ab9be14dea7dc87.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 10692,
+          "madds": 4413864000,
+          "fit_epoch": 336
+        },
+        {
+          "config_id": "d886c29ac4b8bd214c19",
+          "source_file": "results/m5/M5_H1_n300/d886c29ac4b8bd214c19.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 10692,
+          "madds": 4413864000,
+          "fit_epoch": 252
+        },
+        {
+          "config_id": "f2d4e66d3053b3615ca7",
+          "source_file": "results/m5/M5_H1_n300/f2d4e66d3053b3615ca7.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 10692,
+          "madds": 4413864000,
+          "fit_epoch": 343
+        },
+        {
+          "config_id": "7f9d37d773d7e3968a95",
+          "source_file": "results/m5/M5_H1_n300/7f9d37d773d7e3968a95.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 5346,
+          "madds": 4414070400,
+          "fit_epoch": 121
+        },
+        {
+          "config_id": "6957ea5f32971ce56361",
+          "source_file": "results/m5/M5_H1_n300/6957ea5f32971ce56361.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 5346,
+          "madds": 4414070400,
+          "fit_epoch": 133
+        },
+        {
+          "config_id": "ed1da79470929f2b50f4",
+          "source_file": "results/m5/M5_H1_n300/ed1da79470929f2b50f4.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 5346,
+          "madds": 4414070400,
+          "fit_epoch": 140
+        },
+        {
+          "config_id": "330e69fd85bc835859f5",
+          "source_file": "results/m5/M5_H1_n300/330e69fd85bc835859f5.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 5346,
+          "madds": 4414070400,
+          "fit_epoch": 140
+        },
+        {
+          "config_id": "1e09456cc460434ff00f",
+          "source_file": "results/m5/M5_H1_n300/1e09456cc460434ff00f.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 5346,
+          "madds": 4414070400,
+          "fit_epoch": 120
+        },
+        {
+          "config_id": "c2860f3120bde69f8bcd",
+          "source_file": "results/m5/M5_H1_n300/c2860f3120bde69f8bcd.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 5346,
+          "madds": 4414070400,
+          "fit_epoch": 135
+        },
+        {
+          "config_id": "168b330133c7176e2fda",
+          "source_file": "results/m5/M5_H1_n300/168b330133c7176e2fda.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 2672,
+          "madds": 4412832000,
+          "fit_epoch": 283
+        },
+        {
+          "config_id": "a3d9b63378e2e12957bd",
+          "source_file": "results/m5/M5_H1_n300/a3d9b63378e2e12957bd.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 2672,
+          "madds": 4412832000,
+          "fit_epoch": 324
+        },
+        {
+          "config_id": "404f4970e83f6b9d2606",
+          "source_file": "results/m5/M5_H1_n300/404f4970e83f6b9d2606.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 2672,
+          "madds": 4412832000,
+          "fit_epoch": 307
+        },
+        {
+          "config_id": "66735cb7b921f32cd80e",
+          "source_file": "results/m5/M5_H1_n300/66735cb7b921f32cd80e.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 2672,
+          "madds": 4412832000,
+          "fit_epoch": 319
+        },
+        {
+          "config_id": "5acf6af66c9e3d9b4d40",
+          "source_file": "results/m5/M5_H1_n300/5acf6af66c9e3d9b4d40.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 2672,
+          "madds": 4412832000,
+          "fit_epoch": 273
+        },
+        {
+          "config_id": "ba21d857d089cd0aa445",
+          "source_file": "results/m5/M5_H1_n300/ba21d857d089cd0aa445.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 2672,
+          "madds": 4412832000,
+          "fit_epoch": 265
+        },
+        {
+          "config_id": "74361b58d5d1557377d8",
+          "source_file": "results/m5/M5_H1_n300/74361b58d5d1557377d8.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 667,
+          "madds": 4408704000,
+          "fit_epoch": 366
+        },
+        {
+          "config_id": "e251d4dfac94a901ff29",
+          "source_file": "results/m5/M5_H1_n300/e251d4dfac94a901ff29.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 667,
+          "madds": 4408704000,
+          "fit_epoch": 372
+        },
+        {
+          "config_id": "5af28cb349e92509e7ff",
+          "source_file": "results/m5/M5_H1_n300/5af28cb349e92509e7ff.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 667,
+          "madds": 4408704000,
+          "fit_epoch": 380
+        },
+        {
+          "config_id": "cbfe149aea0324fb0988",
+          "source_file": "results/m5/M5_H1_n300/cbfe149aea0324fb0988.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 667,
+          "madds": 4408704000,
+          "fit_epoch": 377
+        },
+        {
+          "config_id": "a62504261aaee687f4b7",
+          "source_file": "results/m5/M5_H1_n300/a62504261aaee687f4b7.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 667,
+          "madds": 4408704000,
+          "fit_epoch": 321
+        },
+        {
+          "config_id": "c3603aed8f23d150b422",
+          "source_file": "results/m5/M5_H1_n300/c3603aed8f23d150b422.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 667,
+          "madds": 4408704000,
+          "fit_epoch": 325
+        }
+      ],
+      "method": "binary visitation on a finite log grid, then full-grid audit",
+      "note": "The bracket is the adjacent tested grid interval; it does not claim an exact continuous threshold.",
+      "grid_sha256": "d596572e0061b10c16230c00f778c22b802443d25ae4dc7d618e7b3811c9d325"
+    },
+    {
+      "n": 1000,
+      "task": "synthetic",
+      "fit_task": "regression",
+      "rho": 1.0,
+      "pass_rule": {
+        "minimum_fits": 5,
+        "total_runs": 6
+      },
+      "widths": [
+        1,
+        4,
+        16,
+        32,
+        64,
+        256
+      ],
+      "tested_widths": [
+        1,
+        4,
+        16,
+        32,
+        64,
+        256
+      ],
+      "last_failing_width": 32,
+      "first_passing_width": 64,
+      "threshold_bracket": [
+        32,
+        64
+      ],
+      "threshold_uncertainty": 32,
+      "bracket_status": "bracketed",
+      "non_monotonic": true,
+      "empirical_minimum": 64,
+      "counts": {
+        "1": {
+          "fit": 0,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": false
+        },
+        "4": {
+          "fit": 0,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": false
+        },
+        "16": {
+          "fit": 0,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": false
+        },
+        "32": {
+          "fit": 0,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": false
+        },
+        "64": {
+          "fit": 6,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": true
+        },
+        "256": {
+          "fit": 0,
+          "failed": 0,
+          "diverged": 0,
+          "capped": 6,
+          "total": 6,
+          "passes": false
+        }
+      },
+      "seed_pairs": [
+        {
+          "data_seed": 0,
+          "init_seed": 0
+        },
+        {
+          "data_seed": 0,
+          "init_seed": 1
+        },
+        {
+          "data_seed": 1,
+          "init_seed": 0
+        },
+        {
+          "data_seed": 1,
+          "init_seed": 1
+        },
+        {
+          "data_seed": 2,
+          "init_seed": 0
+        },
+        {
+          "data_seed": 2,
+          "init_seed": 1
+        }
+      ],
+      "base_config": {
+        "task": "synthetic",
+        "lr": 0.03,
+        "activation": "tanh",
+        "init_scale": 1.0,
+        "optimizer": "sgd",
+        "momentum": 0.9,
+        "batch_size": 64,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "patience": 20,
+        "stopping": "budget",
+        "max_epochs": null,
+        "budget_madds": 4414208000
+      },
+      "runs": [
+        {
+          "config_id": "7582a2cef10d3c785d8c",
+          "source_file": "results/m5/M5_H1_n1000/7582a2cef10d3c785d8c.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 51327,
+          "madds": 4414165000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "09c3b685ba6df3b6e495",
+          "source_file": "results/m5/M5_H1_n1000/09c3b685ba6df3b6e495.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 51327,
+          "madds": 4414165000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "d7f6daacf9a7aee64210",
+          "source_file": "results/m5/M5_H1_n1000/d7f6daacf9a7aee64210.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 51327,
+          "madds": 4414165000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "87e18a1efa177fadfa96",
+          "source_file": "results/m5/M5_H1_n1000/87e18a1efa177fadfa96.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 51327,
+          "madds": 4414165000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "e7a4c4bab674770369a9",
+          "source_file": "results/m5/M5_H1_n1000/e7a4c4bab674770369a9.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 51327,
+          "madds": 4414165000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "c962d66f5eb5e668ce77",
+          "source_file": "results/m5/M5_H1_n1000/c962d66f5eb5e668ce77.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 51327,
+          "madds": 4414165000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "45840d0314a1f4087547",
+          "source_file": "results/m5/M5_H1_n1000/45840d0314a1f4087547.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 12831,
+          "madds": 4414036000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "9cf1ab8f3c627ac704df",
+          "source_file": "results/m5/M5_H1_n1000/9cf1ab8f3c627ac704df.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 12831,
+          "madds": 4414036000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "af514cccc8dfed562940",
+          "source_file": "results/m5/M5_H1_n1000/af514cccc8dfed562940.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 12831,
+          "madds": 4414036000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "c7a4f0a483ab93f53cdf",
+          "source_file": "results/m5/M5_H1_n1000/c7a4f0a483ab93f53cdf.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 12831,
+          "madds": 4414036000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "b8da5cc880c34718b7a1",
+          "source_file": "results/m5/M5_H1_n1000/b8da5cc880c34718b7a1.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 12831,
+          "madds": 4414036000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "701bd6dd511cc2fd4ffb",
+          "source_file": "results/m5/M5_H1_n1000/701bd6dd511cc2fd4ffb.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 12831,
+          "madds": 4414036000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "3a8b65a1e36c3fb6215c",
+          "source_file": "results/m5/M5_H1_n1000/3a8b65a1e36c3fb6215c.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 3207,
+          "madds": 4413520000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "cd9b5bdcfac9741b289e",
+          "source_file": "results/m5/M5_H1_n1000/cd9b5bdcfac9741b289e.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 3207,
+          "madds": 4413520000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "5e4300e5e198c7f7776d",
+          "source_file": "results/m5/M5_H1_n1000/5e4300e5e198c7f7776d.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 3207,
+          "madds": 4413520000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "68cc2f99f60a1d208896",
+          "source_file": "results/m5/M5_H1_n1000/68cc2f99f60a1d208896.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 3207,
+          "madds": 4413520000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "7b1b5bac8f58d8f4f20c",
+          "source_file": "results/m5/M5_H1_n1000/7b1b5bac8f58d8f4f20c.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 3207,
+          "madds": 4413520000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "39006d9ddb2774693227",
+          "source_file": "results/m5/M5_H1_n1000/39006d9ddb2774693227.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 3207,
+          "madds": 4413520000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "3a68d09aff74ae4e41a7",
+          "source_file": "results/m5/M5_H1_n1000/3a68d09aff74ae4e41a7.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 1603,
+          "madds": 4412832000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "0214ada80e1a115c2333",
+          "source_file": "results/m5/M5_H1_n1000/0214ada80e1a115c2333.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 1603,
+          "madds": 4412832000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "c7b69005bb3a38a8c685",
+          "source_file": "results/m5/M5_H1_n1000/c7b69005bb3a38a8c685.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 1603,
+          "madds": 4412832000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "c49af339d41dfc8fa221",
+          "source_file": "results/m5/M5_H1_n1000/c49af339d41dfc8fa221.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 1603,
+          "madds": 4412832000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "0e7e0370c2d1940d6e5b",
+          "source_file": "results/m5/M5_H1_n1000/0e7e0370c2d1940d6e5b.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 1603,
+          "madds": 4412832000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "4a35185eae69b48378d8",
+          "source_file": "results/m5/M5_H1_n1000/4a35185eae69b48378d8.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 1603,
+          "madds": 4412832000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "71dc5b9087412db58048",
+          "source_file": "results/m5/M5_H1_n1000/71dc5b9087412db58048.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 801,
+          "madds": 4411456000,
+          "fit_epoch": 478
+        },
+        {
+          "config_id": "c12ebdfbafbf55b74989",
+          "source_file": "results/m5/M5_H1_n1000/c12ebdfbafbf55b74989.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 801,
+          "madds": 4411456000,
+          "fit_epoch": 529
+        },
+        {
+          "config_id": "411ab942ed52f2ff5c5e",
+          "source_file": "results/m5/M5_H1_n1000/411ab942ed52f2ff5c5e.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 801,
+          "madds": 4411456000,
+          "fit_epoch": 444
+        },
+        {
+          "config_id": "ddc87fd92b9d3f490b43",
+          "source_file": "results/m5/M5_H1_n1000/ddc87fd92b9d3f490b43.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 801,
+          "madds": 4411456000,
+          "fit_epoch": 506
+        },
+        {
+          "config_id": "2e623d6abf992ad18571",
+          "source_file": "results/m5/M5_H1_n1000/2e623d6abf992ad18571.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 801,
+          "madds": 4411456000,
+          "fit_epoch": 558
+        },
+        {
+          "config_id": "aa2d71efaa470276859f",
+          "source_file": "results/m5/M5_H1_n1000/aa2d71efaa470276859f.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 801,
+          "madds": 4411456000,
+          "fit_epoch": 550
+        },
+        {
+          "config_id": "9ae9bb36688326dc6dcb",
+          "source_file": "results/m5/M5_H1_n1000/9ae9bb36688326dc6dcb.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 0,
+          "epochs": 200,
+          "madds": 4414208000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "c29d9dbc2edc6769d4e7",
+          "source_file": "results/m5/M5_H1_n1000/c29d9dbc2edc6769d4e7.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 0,
+          "init_seed": 1,
+          "epochs": 200,
+          "madds": 4414208000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "ad5cb45361459d0445c6",
+          "source_file": "results/m5/M5_H1_n1000/ad5cb45361459d0445c6.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 0,
+          "epochs": 200,
+          "madds": 4414208000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "72fc237ebf75f7a3b7da",
+          "source_file": "results/m5/M5_H1_n1000/72fc237ebf75f7a3b7da.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 1,
+          "init_seed": 1,
+          "epochs": 200,
+          "madds": 4414208000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "7e1d12f5c16974419ae5",
+          "source_file": "results/m5/M5_H1_n1000/7e1d12f5c16974419ae5.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 0,
+          "epochs": 200,
+          "madds": 4414208000,
+          "fit_epoch": null
+        },
+        {
+          "config_id": "0143bc015822a2fcc54c",
+          "source_file": "results/m5/M5_H1_n1000/0143bc015822a2fcc54c.json",
+          "status": "ok",
+          "stop_reason": "max_budget",
+          "data_seed": 2,
+          "init_seed": 1,
+          "epochs": 200,
+          "madds": 4414208000,
+          "fit_epoch": null
+        }
+      ],
+      "method": "binary visitation on a finite log grid, then full-grid audit",
+      "note": "The bracket is the adjacent tested grid interval; it does not claim an exact continuous threshold.",
+      "grid_sha256": "88fa775b6c08fa0d29b59d241e81481e2b7642349c544b5c498d3b9ef7261e1a"
+    }
+  ]
+}

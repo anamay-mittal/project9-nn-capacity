@@ -152,7 +152,7 @@ const widths=sw.network.map(p=>String(p.width));
  const items=[['01','Width changes fitting','Better training fit can accompany worse test error.'],['02','More data can improve generalization','Fashion-MNIST improves across four sizes. The synthetic curve is irregular.'],['03','Diagnosis needs controls and optimization evidence','D1 widening lowers MSE. D5 widening improves accuracy, with uncertain test-loss change.']];
  items.forEach(([n,title,body],i)=>{const y=188+i*121;text(s,n,66,y,70,55,38,true,C.green);text(s,title,158,y,1038,44,30,true);text(s,body,160,y+49,1036,67,25,false,C.sub);});
  box(s,64,573,1152,70,C.amber);text(s,'Strict convergence: 0/72 original main networks and 0/24 extension networks',80,593,1118,42,25,true);
- foot(s,'These are finite-budget findings. Optional H2 still needs M5’s measured memorization thresholds.');
+ foot(s,'These are finite-budget findings. H2/F12 is dropped; M5’s measured H1 is integrated in the group report.');
  notes(s,'End of the main M3 presentation. Width expands available nonlinear features, but generalization depends on data and optimization. More Fashion-MNIST data helps this fitted pipeline at width 64; the synthetic size curve is non-monotonic. Diagnoses support useful interventions without proving representation is the sole cause. Strict convergence requires both relative loss improvement over 50 epochs below 0.0001 and full-gradient norm below 0.001 times its initial value. No original main or size-extension network met both. Backup slides retain M2 context and numerical evidence for viva questions.');
 }
 {

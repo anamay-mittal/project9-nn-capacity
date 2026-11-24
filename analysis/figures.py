@@ -131,17 +131,29 @@ def f1_gradcheck(path="results/gradcheck_study/study.json"):
 
 def f2_width():
     from analysis.capacity import plot_capacity
-    return plot_capacity("F2", RESULTS_DIR, FIGURES_DIR)
+    return plot_capacity("F2", "results/m3_complete", FIGURES_DIR)
 
 
 def f3_learning_curve():
     from analysis.capacity import plot_capacity
-    return plot_capacity("F3", RESULTS_DIR, FIGURES_DIR)
-def f4_heatmap():        raise NotImplementedError("M3: F4 width x n heatmap (full plan only)")
-def f5_reg_curves():     raise NotImplementedError("M4: F5 train/val curves per arm")
-def f6_paired_diffs():   raise NotImplementedError("M4: F6 paired test differences")
-def f7_true_vs_random(): raise NotImplementedError("M5: F7 true vs random targets")
-def f8_rho():            raise NotImplementedError("M5: F8 fit time and accuracy vs rho")
+    return plot_capacity("F3", "results/m3_complete", FIGURES_DIR)
+def f4_heatmap():
+    raise ValueError("F4 is excluded from the recorded reduced scope")
+
+_COMPLETION_GENERATED = False
+
+def _completion_figure(name):
+    global _COMPLETION_GENERATED
+    if not _COMPLETION_GENERATED:
+        from analysis.project_completion import generate
+        generate()
+        _COMPLETION_GENERATED = True
+    from pathlib import Path
+    return Path(FIGURES_DIR) / name
+def f5_reg_curves():     return _completion_figure("F5_reg_curves.png")
+def f6_paired_diffs():   return _completion_figure("F6_paired_test.png")
+def f7_true_vs_random(): return _completion_figure("F7_test.png")
+def f8_rho():            return _completion_figure("F8_test.png")
 
 
 def _budget_rows(manifest):
@@ -249,25 +261,35 @@ def f9_budgets():
     return figure, table
 
 
-def f10_diagnosis():     raise NotImplementedError("M1: F10 diagnosis panel")
-def f11_threshold():     raise NotImplementedError("M5: F11 m*(n) vs n")
-def f12_ruler():         raise NotImplementedError("M5: F12 test error vs m / m*(n)")
+def f10_diagnosis():     return _completion_figure("F10_diagnoses.png")
+def f11_threshold():
+    import json
+    from pathlib import Path
+    from analysis.m5 import plot_f11, h1_summary
+    rows = json.loads(Path("analysis/m5_thresholds.json").read_text(encoding="utf-8"))["thresholds"]
+    Path(FIGURES_DIR, "F11_h1.json").write_text(json.dumps(h1_summary(rows), indent=2) + "\n", encoding="utf-8")
+    return plot_f11(rows, FIGURES_DIR)
+def f12_ruler():
+    raise ValueError("H2/F12 is dropped from the recorded reduced scope")
 
 FIGURES = {
-    "F1": f1_gradcheck, "F2": f2_width, "F3": f3_learning_curve, "F4": f4_heatmap,
+    "F1": f1_gradcheck, "F2": f2_width, "F3": f3_learning_curve,
     "F5": f5_reg_curves, "F6": f6_paired_diffs, "F7": f7_true_vs_random, "F8": f8_rho,
-    "F9": f9_budgets, "F10": f10_diagnosis, "F11": f11_threshold, "F12": f12_ruler,
+    "F9": f9_budgets, "F10": f10_diagnosis, "F11": f11_threshold,
 }
 
 
 def main(argv=None):
     names = (sys.argv[1:] if argv is None else argv) or list(FIGURES)
+    excluded = {"F4": "width-by-size heatmap excluded by reduced scope", "F12": "H2/F12 dropped by recorded scope"}
     for name in names:
-        try:
-            FIGURES[name]()
-            print(f"{name}: written")
-        except NotImplementedError as e:
-            print(f"{name}: not implemented ({e})")
+        if name in excluded:
+            print(f"{name}: excluded ({excluded[name]})")
+            continue
+        if name not in FIGURES:
+            raise ValueError(f"Unknown figure: {name}")
+        FIGURES[name]()
+        print(f"{name}: written")
 
 
 if __name__ == "__main__":

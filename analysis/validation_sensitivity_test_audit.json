@@ -1,0 +1,8 @@
+{
+  "freeze_commit": "f1292ad0fa3b4ef780d3b70cc47f03b12b9e963b",
+  "timestamp_utc": "2026-11-24T17:29:28.250190+00:00",
+  "runs_evaluated": 6,
+  "manifest": "analysis/validation_sensitivity_frozen_runs.json",
+  "synthetic_test_size": 20000,
+  "synthetic_holdout_sha256": "f26a2a475c52d1e49fbcc425cec444895c0f0c9d29c158846f7c12a1e277ad99"
+}

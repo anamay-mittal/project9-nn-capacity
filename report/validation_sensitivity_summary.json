@@ -1,0 +1,104 @@
+{
+  "audit": {
+    "freeze_commit": "f1292ad0fa3b4ef780d3b70cc47f03b12b9e963b",
+    "timestamp_utc": "2026-11-24T17:29:28.250190+00:00",
+    "runs_evaluated": 6,
+    "manifest": "analysis/validation_sensitivity_frozen_runs.json",
+    "synthetic_test_size": 20000,
+    "synthetic_holdout_sha256": "f26a2a475c52d1e49fbcc425cec444895c0f0c9d29c158846f7c12a1e277ad99"
+  },
+  "reference": {
+    "mean": 0.17527847307776123,
+    "data_sd": 0.021288290721795756,
+    "init_sd": 0.005828774566992405,
+    "data_seed_means": {
+      "0": 0.18352100650801817,
+      "1": 0.1511013642251403,
+      "2": 0.19121304850012522
+    },
+    "n_data": 3,
+    "init_counts": {
+      "0": 2,
+      "1": 2,
+      "2": 2
+    },
+    "valid_seed_pairs": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "total_runs": 6,
+    "failed": 0,
+    "converged": 0,
+    "max_budget": 6
+  },
+  "smaller_validation": {
+    "mean": 0.17527847307776123,
+    "data_sd": 0.021288290721795756,
+    "init_sd": 0.005828774566992405,
+    "data_seed_means": {
+      "0": 0.18352100650801817,
+      "1": 0.1511013642251403,
+      "2": 0.19121304850012522
+    },
+    "n_data": 3,
+    "init_counts": {
+      "0": 2,
+      "1": 2,
+      "2": 2
+    },
+    "valid_seed_pairs": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "total_runs": 6,
+    "failed": 0,
+    "converged": 0,
+    "max_budget": 6
+  },
+  "max_abs_test_change": 0.0,
+  "fixed_hyperparameters": true
+}

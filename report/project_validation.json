@@ -1,0 +1,36 @@
+{
+  "charts_checked": 9,
+  "native_chart_points_checked": 116,
+  "slides": 22,
+  "pdf_pages": 20,
+  "indexed_final_runs": 816,
+  "pptx_sha256": "aaa1d8c8ee452d99fc4de482349d145dbaf26b37c9f3aea80d4c409b39182ca2",
+  "pdf_sha256": "bc329a3afb41d014cda17bb746188aff960ead165f149c6fbafe106040ab9a33",
+  "validated_utc": "2026-11-24T17:46:33.459041+00:00",
+  "tests": {
+    "passed": 82,
+    "skipped": 5,
+    "seconds": 27.88
+  },
+  "figures_reproduced": [
+    "F1",
+    "F2",
+    "F3",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11"
+  ],
+  "completion_attempts": 336,
+  "completion_models_scored": 234,
+  "validation_size_models_scored": 6,
+  "presentation_package_findings": 0,
+  "presentation_layout_findings": 0,
+  "presentation_layout_warnings": 0,
+  "original_frozen_records_unchanged": true,
+  "scope": "Complete retained reduced scope; F4/H2/F12 and recorded full-plan extras excluded",
+  "visual_review": "All final PDF pages and all reopened/exported slides inspected; no clipping/overlap found. Artifact Tool rendering, not native PowerPoint execution."
+}

@@ -81,7 +81,7 @@ from the exact execution driver above.
 
 The core M3 experiments are complete at the frozen budgets. None of the 72
 main network runs met the strict convergence rule, so pure-capacity conclusions
-remain limited. H2 is still conditional on M5's measured threshold brackets.
+remain limited. H2/F12 is dropped from the final reduced scope; H1 brackets are measured.
 
 The live presentation runtime failed, so the local Artifact Tool fallback
 generates the PowerPoint. `report/build_m3_slides.mjs` takes the bundled paths
@@ -139,7 +139,7 @@ fonts. Use fresh `M3_BUILD_DIR` and `M3_FINAL_PPTX` paths for revisions. The old
 * Pilot: 360 runs including synthetic m=32 for D1 and Fashion-MNIST m=2 for D5.
   All five candidate rates get all six seed attempts at the same epoch budget.
 * D1/D5: 42 runs, plus six if the optional D1 more-data control is requested.
-* F4 heatmap and ReLU comparison are excluded. H2 is optional and waits on M5.
+* F4 heatmap and ReLU comparison are excluded. H2/F12 is dropped from the final scope.
 
 The pilot and maximum budgets are intentionally required CLI inputs: the group
 must size them with M2's cost pilot. The commands below use illustrative
@@ -251,20 +251,11 @@ the configs, and counts. Failed or unpaired variants are refused. The negative
 control must also be examined; a confidence interval alone cannot identify a cause.
 M1 consumes this evidence for F10. M4 still owns report-wide statistical methods.
 
-### 5. Supply the H2 dense sweep if retained
+### 5. H2 scope
 
-Wait for M5's m*(n) brackets. Add the four chosen near-threshold widths to a
-copy of the spec, run their LR pilot, and select rates before using test data.
-The command refuses widths without a frozen rate. For example, if these widths
-have actually been piloted:
-
-```powershell
-python -m experiments.capacity plan dense --selection analysis/m3_learning_rates.json --max-epochs 1000 --widths 4 16 32 64 --sizes 100 300 1000 --output experiments/generated/m3/dense
-python -m experiments.capacity run experiments/generated/m3/dense/manifest.json
-```
-
-The numbers above illustrate syntax; use widths around the **measured** threshold.
-M5 owns the m/m*(n) figure and the scientific interpretation of H2.
+H2/F12 was dropped from the final reduced scope. The dense-sweep planner
+remains an unused utility, not a remaining deliverable. M5's measured H1
+threshold brackets are integrated separately in the group report.
 
 ## Handoff contract for M2
 

@@ -20,7 +20,11 @@ def expand(sweep_config):
 
 def _one(args):
     config, results_dir = args
-    result = run(config, results_dir)
+    if config.get("track_fit_time", False):
+        from experiments.m5_timed_run import run as timed_run
+        result = timed_run(config, results_dir)
+    else:
+        result = run(config, results_dir)
     return dict(experiment=config["experiment"], task=config["task"], n=config["n"], width=config["width"],
                 lr=config["lr"], data_seed=config["data_seed"], init_seed=config["init_seed"],
                 status=result["status"], epochs=result["epochs"], wall_seconds=round(result["wall_seconds"], 2),
