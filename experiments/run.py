@@ -14,7 +14,7 @@ from data import synthetic, fmnist
 from experiments.capacity import config_id
 from nn.init import init_params, init_linear
 from nn.model import loss_only, log_softmax, forward
-from nn.optim import train
+from nn.optim import train, EarlyStopping
 
 
 def load_config(path):
@@ -117,23 +117,22 @@ def run(config, results_dir="results", resume=True):
                   if name == "network" else init_linear(X.shape[1], Y.shape[1]))
         curves = {"val_loss": [], "w1_sqnorm": [], "w2_sqnorm": []}
         fit_epoch = None
-        best_val, best_epoch, best_params = float("inf"), 0, None
+        best_val, best_epoch = float("inf"), 0
+        stopper = EarlyStopping(config.get("patience", 20)) if config.get("early_stopping", False) else None
 
         def observe(epoch, current, history):
-            nonlocal fit_epoch, best_val, best_epoch, best_params
+            nonlocal fit_epoch, best_val, best_epoch
             val = float(loss_only(current, Xv, Yv, task, activation))
             curves["val_loss"].append(val)
             curves["w1_sqnorm"].append(float(np.sum(current.get("W1", np.zeros(0)) ** 2)))
             curves["w2_sqnorm"].append(float(np.sum(current["W2"] ** 2)))
             if val < best_val:
                 best_val, best_epoch = val, epoch
-                if config.get("early_stopping", False):
-                    best_params = {k: v.copy() for k, v in current.items()}
             if rho and fit_epoch is None:
                 m = metrics(current, X, Y, task, activation)
                 if m.get("accuracy") == 1 or (task == "regression" and m["mse"] < 0.01 * float(Y.var())):
                     fit_epoch = epoch
-            return config.get("early_stopping", False) and epoch - best_epoch >= config.get("patience", 20)
+            return stopper.update(val, current, epoch) if stopper else False
 
         if name == "linear" and task == "regression" and not config.get("iterative_linear", False):
             from baselines.ridge import fit
@@ -157,10 +156,11 @@ def run(config, results_dir="results", resume=True):
                                 stop_on_convergence=config.get("stopping", "convergence") == "convergence",
                                 trainable=("W2", "b2") if config.get("random_features", False) else None,
                                 callback=observe, budget_madds=config.get("budget_madds"))
-            if history["stop_reason"] == "callback":
-                history["stop_reason"] = "early_stopping"
-                for key in params:
-                    params[key][...] = best_params[key]
+            if stopper:
+                if history["stop_reason"] == "callback":
+                    history["stop_reason"] = "early_stopping"
+                if stopper.best_params is not None:
+                    stopper.restore(params)
         curves.update(train_loss=history["train_loss"], grad_norm=history["grad_norm"])
         while len(curves["val_loss"]) < len(curves["train_loss"]):
             for key in ("val_loss", "w1_sqnorm", "w2_sqnorm"):
@@ -169,7 +169,9 @@ def run(config, results_dir="results", resume=True):
         finite = all(np.all(np.isfinite(p)) for p in params.values()) and np.isfinite(history["train_loss"][-1])
         result["status"] = "ok" if finite else "diverged"
         if finite:
-            final = dict(best_epoch=best_epoch, fit_epoch=fit_epoch)
+            final = dict(best_epoch=best_epoch, fit_epoch=fit_epoch,
+                         selected_epoch=best_epoch if stopper else history["epochs"],
+                         trained_to_epoch=history["epochs"])
             for split, x, y in (("train", X, Y), ("val", Xv, Yv)):
                 final.update({f"{split}_{key}": value for key, value in metrics(params, x, y, task, activation).items()})
             if activation == "relu" and "W1" in params:

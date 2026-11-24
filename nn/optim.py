@@ -134,8 +134,26 @@ class EarlyStopping:
     restore the best weights (plan section 5.1, arm C; patience fixed at 20)."""
 
     def __init__(self, patience=20):
+        if not isinstance(patience, int) or patience < 1:
+            raise ValueError("patience must be a positive integer")
         self.patience = patience
+        self.best_loss = float("inf")
+        self.best_epoch = None
+        self.best_params = None
+        self.last_epoch = -1
 
     def update(self, val_loss, params, epoch):
-        """Return True when training should stop."""
-        raise NotImplementedError("M4: EarlyStopping.update")
+        """Observe validation only; copy the best state and signal patience exhaustion."""
+        if epoch < self.last_epoch or epoch < 0:
+            raise ValueError("epochs must be nonnegative and nondecreasing")
+        self.last_epoch = epoch
+        if np.isfinite(val_loss) and val_loss < self.best_loss:
+            self.best_loss, self.best_epoch = float(val_loss), epoch
+            self.best_params = {k: v.copy() for k, v in params.items()}
+        return self.best_epoch is not None and epoch - self.best_epoch >= self.patience
+
+    def restore(self, params):
+        if self.best_params is None:
+            raise ValueError("No finite validation checkpoint to restore")
+        for key in params:
+            params[key][...] = self.best_params[key]

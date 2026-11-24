@@ -26,6 +26,7 @@ def read_results(*roots, experiments=None):
                 continue
             if isinstance(payload, dict) and "config" in payload and "final" in payload:
                 payload = dict(payload)
+                payload.pop("curves", None)  # summarize one record at a time; H1 traces can be enormous
                 payload["_source"] = str(path)
                 records.append(payload)
     return records
@@ -493,13 +494,8 @@ def main(argv=None):
     if h2_exploratory["status"] != "pending":
         exploratory_figure = plot_f12(m3_records, thresholds, args.figures, split="val",
                                       experiments=("E2.1",), exploratory=True)
-    h2_status = {"status": "pending", "reason": "M3_H2 dense sweep or scored test metrics unavailable"}
-    try:
-        f12 = plot_f12(m3_records, thresholds, args.figures, split="test")
-        h2_status = {"status": "complete", "figure": str(f12)}
-    except ValueError as exc:
-        f12 = None
-        h2_status["reason"] = str(exc)
+    f12 = None
+    h2_status = {"status": "dropped", "reason": "H2/F12 is excluded from the recorded reduced scope"}
     payload = dict(
         part4_split="validation", part4=part4_summary(m5_records, split="val"),
         thresholds=thresholds, h1=h1, h2=h2_status,

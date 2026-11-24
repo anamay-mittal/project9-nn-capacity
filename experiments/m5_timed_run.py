@@ -15,14 +15,14 @@ import traceback
 import numpy as np
 
 from experiments.capacity import config_id
-from experiments.run import _json_safe, git_commit, load_training, metrics
+from experiments.run import _json_safe, git_commit, load_training, metrics, source_fingerprint
 from nn.init import init_params
 from nn.model import forward, loss_only
 from nn.optim import train
 
 
 def _fingerprint():
-    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    return source_fingerprint()
 
 
 def run(config, results_dir="results/m5"):
@@ -105,7 +105,7 @@ def run(config, results_dir="results/m5"):
                   and np.isfinite(history["train_loss"][-1]))
         result["status"] = "ok" if finite else "diverged"
         if finite:
-            final = dict(best_epoch=history["epochs"], fit_epoch=fit_epoch)
+            final = dict(best_epoch=history["epochs"], fit_epoch=fit_epoch, train_target_variance=float(Y.var()))
             for split, x, y in (("train", X, Y), ("val", Xv, Yv)):
                 final.update({f"{split}_{key}": value
                               for key, value in metrics(params, x, y, task, activation).items()})
