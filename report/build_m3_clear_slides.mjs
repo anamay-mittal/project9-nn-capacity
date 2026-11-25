@@ -148,14 +148,14 @@ const logisticCE=Number(logisticRow.split(',')[5]);
  const s=page('D1: Is the synthetic student too narrow?','Representation hypothesis: four hidden units may limit fit to a fixed 16-unit teacher.');
  text(s,'Setup: synthetic regression, n = 10,000, base width = 4',66,205,1140,42,25,true,C.green);
  const rows=[['Controlled condition','Train MSE','Test MSE'],...[
- ['D1_base','4 units, 1,000 epochs'],['D1_width16','16 units, same epochs'],['D1_width32','32 units, same epochs'],['D1_more_steps','4 units, 10,000 epochs'],['D1_more_data','4 units, 20,000 samples']].map(([k,label])=>[label,da[k].train.mean.toFixed(4),da[k].evaluation.mean.toFixed(4)])];
+ ['D1_base','4 units, 1,000 epochs'],['D1_width16','16 units, same epochs'],['D1_more_steps','4 units, 10,000 epochs'],['D1_more_data','4 units, 20,000 samples']].map(([k,label])=>[label,da[k].train.mean.toFixed(4),da[k].evaluation.mean.toFixed(4)])];
  table(s,rows,{y:266,w:776,h:282,widths:[416,180,180],size:24});
  rail(s);stat(s,'Widening from 4 to 16 units','0.0711 to 0.0528',262,{color:C.green,size:32});
- text(s,'Both widening variants improve test MSE.',900,384,300,90,24);
+ text(s,'Widening to 16 units improves test MSE.',900,384,300,90,24);
  text(s,'Extra epochs or data:\nno clear improvement',900,489,300,72,22,false,C.sub);
  takeaway(s,'Widening helps under these budgets. The representation diagnosis remains provisional.');
  foot(s,'The narrow-model rate stays fixed. Equal epochs do not equalize compute. Strict convergence is unmet.');
- notes(s,'D1 is a controlled diagnosis. The proposed cause is insufficient representation in a four-unit student learning a fixed 16-unit teacher. A width-16 student can express the teacher, but smaller networks may approximate it. Widening is compared against ten times the epochs and twice the samples. Rate is held at the narrow model choice. Widening to 16/32 lowers test MSE with paired intervals excluding zero. More-step and more-data intervals include zero, so their improvement is not established at three data replications, without proving the effects exactly zero. None of the diagnostic variants meets the full-gradient convergence criterion. Optimization is therefore not ruled out. Wider fixed-epoch models also spend more compute. The diagnosis is consistent with a representation limitation, not a proof of representation as the sole cause.');
+ notes(s,'D1 is a controlled diagnosis. The proposed cause is insufficient representation in a four-unit student learning a fixed 16-unit teacher. A width-16 student can express the teacher, but smaller networks may approximate it. Widening is compared against ten times the epochs and twice the samples. Rate is held at the narrow model choice. Widening to 16 lowers test MSE with a paired interval excluding zero. More-step and more-data intervals include zero, so their improvement is not established at three data replications, without proving the effects exactly zero. None of the diagnostic variants meets the full-gradient convergence criterion. Optimization is therefore not ruled out. Wider fixed-epoch models also spend more compute. The diagnosis is consistent with a representation limitation, not a proof of representation as the sole cause.');
 }
 {
  const s=page('D5: Is the classifier’s hidden layer too narrow?','Fashion-MNIST, n = 1,000: two hidden units, ten classes. Compare widening with 10 times more epochs.');
@@ -223,15 +223,15 @@ const logisticCE=Number(logisticRow.split(',')[5]);
 for(const [i,s] of presentation.slides.items.entries()){
  const p=await presentation.export({slide:s,format:'png',scale:1});await fs.writeFile(path.join(build,`slide-${i+1}.png`),new Uint8Array(await p.arrayBuffer()));
 }
-if(deckMode==='main')presentation.slides.delete(Array.from({length:6},(_,i)=>14-i));
+if(deckMode==='main')presentation.slides.delete(Array.from({length:7},(_,i)=>14-i));
 if(deckMode==='extra')presentation.slides.delete(Array.from({length:9},(_,i)=>8-i));
 const candidatePath=path.join(build,'candidate.pptx');await(await PresentationFile.exportPptx(presentation)).save(candidatePath);
 const finalPath=path.resolve(process.env.M3_FINAL_PPTX || 'report/slides/m3_capacity.pptx');await fs.mkdir(path.dirname(finalPath),{recursive:true});
 const unique=a=>[...new Set(a)];
-const first=deckMode==='extra'?10:1,last=deckMode==='main'?9:15,offset=deckMode==='extra'?9:0;
+const first=deckMode==='extra'?10:1,last=deckMode==='main'?8:15,offset=deckMode==='extra'?9:0;
 const selectedCharts=unique(chartOwners).filter(n=>n>=first&&n<=last).map(n=>n-offset);
 const selectedTables=unique(tableOwners).filter(n=>n>=first&&n<=last).map(n=>n-offset);
-const expectedCount=deckMode==='combined'?15:deckMode==='main'?9:6;
+const expectedCount=deckMode==='combined'?15:deckMode==='main'?8:6;
 const result=await finalizePresentation({workspaceDir,candidatePath,finalPath,pythonExecutable:process.env.M3_RUNTIME_PYTHON,
  integrityValidatorPath:path.join(SKILL_DIR,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(SKILL_DIR,'container_tools/inspect_presentation_layout_geometry.py'),
  layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--validate-heading-fit',...selectedTables.flatMap(n=>['--require-native-table-slide',String(n)])],
