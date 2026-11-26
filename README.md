@@ -58,7 +58,9 @@ training, selection and the committed test-evaluation gate.
 | Verification | 82 tests passed, 5 optional/shape-specific tests skipped; all retained figures reproduced; artifact checks passed |
 
 The [M3-specific slides](report/slides/m3_capacity.pptx) and
-[viva guide](docs/m3_viva.md) remain separate. See the
+[viva guide](docs/m3_viva.md) remain separate, as do the
+[M4-specific slides](report/slides/project9_m4_regularization.pptx) and
+[M4 viva guide](docs/m4_viva.md). See the
 [report index](report/README.md) for individual sections and numerical summaries.
 Original runs, including failed pilots, are preserved. New choices were selected
 using validation and committed with training digests before test scoring.

@@ -14,8 +14,39 @@ the value with the lowest average. Patience is fixed at 20 before any runs.
 
 ## Weight decay (Part 3, M4)
 
+Documentation clarification imported from M4 on 2026-11-26, after evaluation.
+The choices below were already frozen in `analysis/project_completion_selection.json`
+at commit `593f0dd`, before the evaluator freeze `d68bd11`. These added tables
+explain the existing choices; they do not constitute new tuning or an earlier
+preregistration. The original frozen completion section below is preserved.
+
+Penalty is 0.5 * lambda * (||W1||^2 + ||W2||^2), biases unpenalized. Candidates
+{0.0001, 0.001, 0.01, 0.1}; validation loss is averaged over the two inits within
+each data seed, then over the three data seeds; the lowest mean wins. Values are
+copied from `analysis/project_completion_selection.json` (created 2026-11-24T17:03:40Z,
+validation only). The Commit column points to the commit of that JSON file because the
+hash of this log's own commit cannot be written inside the log:
+find it with `git log --follow analysis/project_completion_selection.json`.
+
 | Task | Cell (m, n) | Arm | Selected lambda | Mean val loss | Date | Commit |
 |---|---|---|---|---|---|---|
+| synthetic | synthetic_overfit (256, 100) | B | 0.01 | 0.05543349 | 2026-11-24 | see JSON's git log |
+| synthetic | synthetic_balanced (64, 1000) | B | 0.01 | 0.03819535 | 2026-11-24 | see JSON's git log |
+| fmnist | fmnist_overfit (256, 300) | B | 0.1 | 0.80784653 | 2026-11-24 | see JSON's git log |
+| fmnist | fmnist_balanced (64, 1000) | B | 0.01 | 0.57191129 | 2026-11-24 | see JSON's git log |
+
+All candidates (mean validation loss), so the choice can be audited:
+
+| Cell | 0.0001 | 0.001 | 0.01 | 0.1 |
+|---|---|---|---|---|
+| synthetic_overfit | 0.05763 | 0.05619 | **0.05543** | 0.06180 |
+| synthetic_balanced | 0.07949 | 0.05047 | **0.03820** | 0.04657 |
+| fmnist_overfit | 1.10433 | 1.05246 | 0.93100 | **0.80785** |
+| fmnist_balanced | 0.83778 | 0.73334 | **0.57191** | 0.68876 |
+
+Note: fmnist_overfit selected the largest candidate (0.1), so its true optimum may lie
+above the searched grid. Arm C uses patience 20 with best-checkpoint restore and has no
+tuned value.
 
 ## Baseline penalties (M2)
 
