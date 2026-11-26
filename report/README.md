@@ -3,6 +3,7 @@
 - [Complete report PDF](project9_final_report.pdf), [Markdown source](REPORT.md), [LaTeX source](project9_final_report.tex).
 - [Editable group presentation](slides/project9_final.pptx): 22 slides with speaker notes, nine native charts and eleven native-table owner slides.
 - [M3 presentation](slides/m3_capacity.pptx): the separate capacity-focused deck.
+- [M4 presentation](slides/project9_m4_regularization.pptx) and [viva guide](../docs/m4_viva.md): the teammate's regularization/statistics contribution.
 - [Complete run index](project_run_index.csv): 816 frozen/original-M5 records with full hyperparameters, actual stopping/costs and available test metrics.
 - [Final validation summary](project_validation.json) and [environment](environment.json).
 - [Reproduction/training runbook](../docs/project_completion_runbook.md).
